@@ -1000,7 +1000,7 @@ Sesión nueva. Sigue el protocolo de CLAUDE.md con la etapa indicada en BITACORA
   - La leyenda «Red» solo nombra las categorías de los actores por efecto que tienen marcador (`src/actores/efectos.js`, `src/ui/flujos.js`). En el preajuste S1 la columna derecha cruzaba la ficha.
   - Validación (`scripts/lib/revisar-lentes-contenido.mjs`, en `npm run validar`): capas y anclas de lentes, contraste, capa histórica y conocimiento; destinos fuera de la maqueta; proporciones de cada año (`revisar-proporciones.mjs`).
   - Verificación (`scripts/lib/revisar-lentes.mjs`, desde `revisarFlujos`; `verificar.mjs` sigue con 300 líneas): cada paso de P14 con su capa, su ficha y su contraste; cambio de lente; cobertura distinta por año, ficha y leyenda; flujos de P17; rótulos y cruces con la interfaz. Ocho capturas (`lentes-*.jpg`, `historia-*.jpg`, `s1-conocimiento.jpg`).
-- Presupuesto gráfico (cuadro completo, 1600×900): lentes entre 1,26 y 1,31 M de triángulos y de 42 a 51 llamadas (el polígono de ② suma unos 52 mil triángulos y 3 llamadas); P17, 1,25 M y 42 llamadas.
+- Presupuesto gráfico (cuadro completo, 1600×900): lentes entre 1,26 y 1,31 M de triángulos y de 42 a 51 llamadas (② suma unos 52 mil triángulos más que ①, entre la EEP, que esa lente enciende, y el polígono; no se midió el polígono solo); P17, 1,25 M y 42 llamadas.
 - Criterios de aceptación:
   - Cambio de lente en un segundo o menos: cumplido (3 ms del estado a la ficha, sin vuelo de cámara; fundido de 0,8 s).
   - P14, P16 y P17 con dibujo propio y fuentes; contraste con la cita cotejada: cumplido.
