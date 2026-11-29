@@ -218,7 +218,7 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
 | A7 | Transformación en manos de la organización (economía propia) en el segundo paso de P21 | P21; `actores.json` | 11 |
 | A8 | Elemento «economía circular y solidaria» y dimensión económica de TAPE | P23 | 11 |
 | A9 | Cierre de P25: la política fija un objetivo territorial y prevé instancias territoriales; el instrumento predial solo no lo alcanza | P25 | 11 |
-| A10 | Lente ④ con Giraldo y Rosset (2018), ahora en carpeta | P14 | 11 |
+| A10 | Lente ④ con Giraldo y Rosset (2018), ahora en carpeta | P14 | 11.a (hecho) |
 | A11 | Pregunta orientadora con «excelencia predial» | `GUION.md` §1; P02; ficha de sesión | 12 |
 | A12 | Demostración en la actividad: desde S3, sin C8 el territorio vuelve a S2 y la red permanece | notas de P19 | 12 |
 | A13 | Tarea auténtica con «y con qué actores del territorio lo construirían» | P26 | 12 |
@@ -703,11 +703,15 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
     - Lente ④: Giraldo y Rosset (2018), tabla 1 («conform versus transform»), y cotejo de la cita de contraste de `GUION.md`, sección 7.
     - Vocabulario de la sección 6.3 en todas las fichas y notas nuevas.
 - Criterios de aceptación:
-  - [ ] Cambio de lente en un segundo o menos.
+  - [x] Cambio de lente en un segundo o menos (11.a).
   - [ ] Paradas P13 a P26 completas.
   - [ ] P13 con cuatro figuras territoriales y siete rótulos como máximo.
-  - [ ] Cero avisos de vocabulario de la sección 6.3 en `contenido/`.
-- Prompt de arranque: `Etapa 11 de PLAN.md. Sigue el protocolo de CLAUDE.md.`
+  - [x] Cero avisos de vocabulario de la sección 6.3 en `contenido/` (11.a; se vuelve a comprobar en la 11.b).
+- División (2026-11-29, decisión de Alejandro):
+  - 11.a (cerrada): P14, lentes ① a ④ con su capa (`lente_l1` a `lente_l4`, `src/actores/lentes.js`) y su ficha a la izquierda (`src/ui/lente.js`), y un quinto paso con el contraste del cierre (cita de Magrini et al. en traducción propia y tabla 1 de Giraldo y Rosset, cotejadas; A10). P16, capa histórica de 1957, 1986 y hoy, con un tipo de cobertura nuevo (cultivos anuales), cobertura por año (`src/coberturas/historia.js`) y ficha del año; 1986 con las cifras de Calle et al. (§11.2), el resto ilustrativo. P17, flujos de conocimiento desde la finca faro hacia fuera de la maqueta (`src/flujos/conocimiento.js`), que también ve el preajuste S1 de P19.
+  - 11.b (siguiente): P13 (zona de reserva campesina y campesinado sujeto de derechos, A5 y A6), P15 (mecanismos de bloqueo; la fuente de Magrini et al. ya está cotejada), P21 (A7), P23 (A8), P24 y P25 (IPPTA y cierre, A9). Si crece, 11.c.
+  - Criterios cumplidos en la 11.a: [x] cambio de lente en un segundo o menos; [x] cero avisos de vocabulario en `contenido/`. Los demás («P13 a P26 completas», «P13 con cuatro figuras») quedan para la 11.b.
+- Prompt de arranque: `Etapa 11.b de PLAN.md. Sigue el protocolo de CLAUDE.md.`
 
 ## Etapa 12. Ficha de sesión, actividad y tarea
 

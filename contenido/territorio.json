@@ -45,6 +45,11 @@
     { "id": "corredor_incompleto", "descripcion": "Corredor de conectividad interrumpido entre fincas vecinas" },
     { "id": "mecanismos_bloqueo", "descripcion": "Cinco mecanismos de retornos crecientes sobre el ingenio y la matriz" },
     { "id": "capa_historica", "descripcion": "Cobertura del plano en 1957, 1986 y hoy" },
+    { "id": "lente_l1", "descripcion": "Lente sociotécnica: régimen, nichos y arenas de transición" },
+    { "id": "lente_l2", "descripcion": "Lente agronómico-territorial: territorio delimitado y tres dominios" },
+    { "id": "lente_l3", "descripcion": "Lente de la agroecología política: sujeto plural y brecha metabólica" },
+    { "id": "lente_l4", "descripcion": "Lente territorial latinoamericana: territorio en disputa" },
+    { "id": "contraste_lentes", "descripcion": "Contraste entre la transición como ajuste y el territorio en disputa" },
     { "id": "flujos_conocimiento", "descripcion": "Flujos de conocimiento que salen del territorio desde la finca faro" },
     { "id": "mercados", "descripcion": "Mercados agroecológicos en las cabeceras" },
     { "id": "red_mercados", "descripcion": "Enlaces entre mercados y familias" },
@@ -68,7 +73,7 @@
       "titulo": "Coberturas",
       "nota": "Proporciones ilustrativas",
       "escalas": ["vereda", "cuenca", "territorio", "region"],
-      "ocultar_con_capas": ["escala_minima", "practicas_conservacion", "red_mercados", "actores"]
+      "ocultar_con_capas": ["escala_minima", "practicas_conservacion", "red_mercados", "actores", "lente_l1", "lente_l2", "lente_l3", "lente_l4"]
     },
     "tipos": [
       { "id": "cana", "nombre": "Caña en manejo convencional", "rotulo": "Caña convencional" },
@@ -83,7 +88,8 @@
       { "id": "cafe", "nombre": "Café con sombrío", "rotulo": "Café con sombrío" },
       { "id": "platano", "nombre": "Plátano", "rotulo": "Plátano" },
       { "id": "frutales", "nombre": "Frutales", "rotulo": "Frutales" },
-      { "id": "huerta", "nombre": "Huerta", "rotulo": "Huerta" }
+      { "id": "huerta", "nombre": "Huerta", "rotulo": "Huerta" },
+      { "id": "cultivos_anuales", "nombre": "Cultivos anuales (algodón, maíz, soya, arroz)", "rotulo": "Cultivos anuales" }
     ]
   },
   "entidades": [

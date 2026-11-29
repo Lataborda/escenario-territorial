@@ -81,6 +81,14 @@ export function revisarProporciones(datos) {
   const zonas = new Set((t?.entidades ?? []).filter((e) => e.tipo === 'zona').map((e) => e.id));
   const tipos = revisarTipos(t, escalas, errores);
   for (const s of datos.escenarios?.escenarios ?? []) revisarEscenario(s, zonas, tipos, errores, avisos);
+  // Capa histórica (etapa 11.a): coberturas de cada año sobre las del escenario base.
+  const h = datos.escenarios?.capa_historica;
+  const base = (datos.escenarios?.escenarios ?? []).find((e) => e.id === h?.base);
+  for (const a of h?.anios ?? []) {
+    if (!a.coberturas) continue;
+    if (!base) errores.push('escenarios.json · capa_historica: escenario base desconocido');
+    revisarEscenario({ id: `capa_historica · ${a.id}`, coberturas: { ...base?.coberturas, ...a.coberturas } }, zonas, tipos, errores, avisos);
+  }
   revisarEdades(datos.escenarios?.edades_cana, errores);
   return { errores, avisos };
 }

@@ -21,6 +21,11 @@ export const ESTILO = {
     color: 0x8fe38a, halo: 0x10360f, forma: 'rombo', tamano: 14, velocidad: 70, separacion: 64,
     linea: { color: 0x8fe38a, ancho: 2.6, halo: 0x10360f, borde: 2.4, encima: true, orden: 36 },
   },
+  // Conocimiento que sale del territorio desde la finca faro (etapa 11.a, vista S1).
+  conocimiento: {
+    color: 0xd8ccff, halo: 0x241a4a, forma: 'cuadrado', tamano: 12, velocidad: 60, separacion: 56,
+    linea: { color: 0xb9a8ff, ancho: 2.6, halo: 0x241a4a, borde: 2.4, encima: true, orden: 40 },
+  },
   semillas: {
     color: 0xf2c8ff, halo: 0x3b1450, forma: 'rombo', tamano: 12, velocidad: 34, separacion: 40,
     linea: { color: 0xd9a2f2, ancho: 2.6, halo: 0x3b1450, borde: 2.4, encima: true, orden: 38 },

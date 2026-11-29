@@ -28,8 +28,11 @@ function muestra(e) {
   return svg;
 }
 
-/** leyenda: { titulo, nota, notas, entradas }; estilo: tabla de estilos por id de entrada; clase: clase del panel. */
-export function crearLeyendaFlujos(columna, { leyenda = contenido.leyenda, estilo = ESTILO, clase = 'flujos' } = {}) {
+/**
+ * leyenda: { titulo, nota, notas, entradas }; estilo: tabla de estilos por id de entrada; clase: clase del panel.
+ * cuenta(capa, id, estado): si una capa encendida cuenta para la entrada (por omisión, siempre).
+ */
+export function crearLeyendaFlujos(columna, { leyenda = contenido.leyenda, estilo = ESTILO, clase = 'flujos', cuenta = () => true } = {}) {
   const panel = document.createElement('aside');
   panel.className = `capas ${clase}`;
   panel.setAttribute('aria-label', leyenda.titulo);
@@ -57,11 +60,12 @@ export function crearLeyendaFlujos(columna, { leyenda = contenido.leyenda, estil
   panel.append(cabeza, lista);
   columna.append(panel);
 
-  function pintar({ capas, escenario }) {
+  function pintar(e) {
+    const { capas, escenario } = e;
     let alguna = false;
     for (const f of entradas) {
       // Una entrada vale para una capa («capa») o para cualquiera de varias («capas»).
-      f.li.hidden = !(f.capas ?? [f.capa]).some((c) => capas.includes(c)) || (f.escenarios != null && !f.escenarios.includes(escenario));
+      f.li.hidden = !(f.capas ?? [f.capa]).some((c) => capas.includes(c) && cuenta(c, f.id, e)) || (f.escenarios != null && !f.escenarios.includes(escenario));
       alguna ||= !f.li.hidden;
     }
     panel.hidden = !alguna;
@@ -69,6 +73,6 @@ export function crearLeyendaFlujos(columna, { leyenda = contenido.leyenda, estil
     const propia = capas.map((c) => leyenda.notas?.[c]).find(Boolean);
     nota.textContent = propia ?? leyenda.nota ?? '';
   }
-  suscribir(['capas', 'escenario'], pintar);
+  suscribir(['capas', 'escenario', 'condiciones'], pintar);
   pintar(obtener());
 }

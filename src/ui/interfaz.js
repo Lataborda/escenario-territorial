@@ -13,9 +13,12 @@ import { crearEap } from './eap.js';
 import { crearMateria } from './materia.js';
 import { crearInteracciones } from './interacciones.js';
 import { crearLeyendaFlujos } from './flujos.js';
+import { CAPA_ACTORES_EFECTO, categoriasPorEfecto } from '../actores/efectos.js';
 import { crearEscalaMinima } from './escala-minima.js';
 import { crearCondiciones } from './condiciones.js';
 import { crearDiagrama } from './diagrama.js';
+import { crearLente } from './lente.js';
+import { crearHistoria } from './historia.js';
 import actores from '../../contenido/actores.json';
 import { ESTILO as ESTILO_RED } from '../actores/estilo.js';
 
@@ -62,6 +65,10 @@ export function crearInterfaz(raiz) {
   montar('botonera', crearBotonera, botonera);
   // Panel de condiciones de la teoría de cambio: ocupa el lugar de la botonera mientras está abierto.
   montar('condiciones', crearCondiciones, parte('condiciones', 'aside'));
+  // Ficha de la lente de lectura (P14), en el mismo lugar.
+  montar('lente', crearLente, parte('lente', 'aside'));
+  // Ficha del año de la capa histórica (P16), en el mismo lugar.
+  montar('historia', crearHistoria, parte('lente historia', 'aside'));
   const ficha = parte('ficha', 'aside');
   ficha.setAttribute('aria-live', 'polite');
   montar('ficha', crearFicha, ficha);
@@ -77,7 +84,9 @@ export function crearInterfaz(raiz) {
   montar('leyenda', crearLeyenda, enColumna('leyenda'));
   montar('capas', crearCapas, columna);
   montar('leyenda de flujos', crearLeyendaFlujos, columna);
-  montar('leyenda de la red', (c) => crearLeyendaFlujos(c, { leyenda: actores.red.leyenda, estilo: ESTILO_RED, clase: 'red' }), columna);
+  // La capa de actores por efecto solo cuenta para las categorías que tienen marcador (etapa 11.a).
+  const cuentaRed = (capa, id, e) => capa !== CAPA_ACTORES_EFECTO || categoriasPorEfecto(e.condiciones).has(id);
+  montar('leyenda de la red', (c) => crearLeyendaFlujos(c, { leyenda: actores.red.leyenda, estilo: ESTILO_RED, clase: 'red', cuenta: cuentaRed }), columna);
   montar('escala mínima', crearEscalaMinima, columna);
   montar('índice EAP', crearEap, columna);
   montar('interacciones', crearInteracciones, columna);

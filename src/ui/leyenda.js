@@ -1,11 +1,12 @@
-// Leyenda de coberturas: color, forma y rótulo de los tipos presentes en el escenario actual.
+// Leyenda de coberturas: color, forma y rótulo de los tipos presentes en el escenario actual (o en el año de la capa
+// histórica, etapa 11.a).
 // Visible en las escalas de contenido/territorio.json (coberturas.leyenda.escalas), salvo con una capa de
 // «ocultar_con_capas» encendida (el panel de esa capa ocupa su lugar en la columna).
 import territorio from '../../contenido/territorio.json';
-import contenido from '../../contenido/escenarios.json';
 import fincas from '../../contenido/fincas.json';
 import { obtener, suscribir } from '../estado.js';
 import { TIPOS, VEGETACION, HORTALIZAS, tiposPresentes } from '../coberturas/tipos.js';
+import { coberturaVigente, conjuntoDe } from '../coberturas/historia.js';
 
 const { leyenda, tipos } = territorio.coberturas;
 const USOS_FINCAS = fincas.fincas.flatMap((f) => f.lotes.map((l) => l.uso));
@@ -19,6 +20,7 @@ const copa = (t, x, y, r = 4.2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="$
 const punto = (x, y, r, hex) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${css(hex)}" stroke="rgba(43,42,39,.3)" stroke-width=".6"/>`;
 const FORMAS = {
   surcos: (t) => fondo(t) + [9, 16, 23].map((x) => `<line x1="${x}" y1="5" x2="${x}" y2="17" stroke="rgba(43,42,39,.35)" stroke-width="1.6"/>`).join(''),
+  franjas: (t) => fondo(t) + [8, 12, 16].map((y) => `<line x1="4" y1="${y}" x2="28" y2="${y}" stroke="rgba(43,42,39,.4)" stroke-width="1.6"/>`).join(''),
   surcos_puntos: (t) =>
     fondo(t) + [9, 16, 23].map((x) => `<line x1="${x}" y1="5" x2="${x}" y2="17" stroke="rgba(255,255,255,.75)" stroke-width="1.8" stroke-dasharray="2 2"/>`).join(''),
   pasto: (t) => fondo(t) + [7, 13, 19, 25].map((x) => `<path d="M${x} 15 l1.5 -4 l1.5 4" fill="none" stroke="rgba(43,42,39,.4)"/>`).join(''),
@@ -86,11 +88,12 @@ export function crearLeyenda(contenedor) {
   }
   contenedor.append(cabeza, lista);
 
-  function pintar({ escenario, escala, capas }) {
+  function pintar(e) {
+    const { escala, capas } = e;
     contenedor.hidden = !leyenda.escalas.includes(escala) || (leyenda.ocultar_con_capas ?? []).some((c) => capas.includes(c));
-    const presentes = tiposPresentes(contenido.escenarios.find((s) => s.id === escenario), USOS_FINCAS);
+    const presentes = tiposPresentes(conjuntoDe(coberturaVigente(e)), USOS_FINCAS);
     for (const [id, li] of entradas) li.hidden = !presentes.has(id);
   }
-  suscribir(['escenario', 'escala', 'capas'], pintar);
+  suscribir(['escenario', 'escala', 'capas', 'anio'], pintar);
   pintar(obtener());
 }

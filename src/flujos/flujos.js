@@ -1,5 +1,5 @@
 // Sistema de flujos (etapa 8): partículas sobre curvas en la superposición. Cada capa de flujo (agua.js,
-// nutrientes.js, semillas.js, practicas.js y las dos de radios.js) se enciende con su capa del estado y se arma para el escenario y la calidad actuales
+// nutrientes.js, semillas.js, practicas.js, conocimiento.js y las dos de radios.js) se enciende con su capa del estado y se arma para el escenario y la calidad actuales
 // (la liviana deja la mitad de las partículas). Un reloj propio mueve las partículas y pide cuadro mientras haya un
 // flujo visible (hasta 60 por segundo en la calidad alta y 30 en las demás); queda quieto en la verificación automática y con #captura=1, para que las capturas sean idénticas
 // en cada carga. Reacciona a «capas», «escenario» y «calidad».
@@ -12,6 +12,7 @@ import { crearNutrientes } from './nutrientes.js';
 import { crearSemillas } from './semillas.js';
 import { crearRadios } from './radios.js';
 import { crearPracticas } from './practicas.js';
+import { crearConocimiento } from './conocimiento.js';
 
 const DT_MAXIMO = 0.1; // s: un cuadro lento no hace saltar las partículas
 const FACTOR_LIVIANA = 0.5;
@@ -35,6 +36,7 @@ export function crearFlujos({ altura, superficie, ancla, coberturas, instantanea
     montar('semillas', () => crearSemillas({ altura, superficie, ancla })),
     montar('radios', () => crearRadios({ altura, superficie, ancla, coberturas })),
     montar('prácticas de conservación', () => crearPracticas({ altura, superficie })),
+    montar('conocimiento', () => crearConocimiento({ altura, superficie, ancla })),
   ]
     .flat()
     .filter(Boolean);

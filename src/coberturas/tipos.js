@@ -22,6 +22,8 @@ export const TIPOS = {
   platano: { color: 0x7d8f45, variacion: 0.05, altura: 0, forma: 'platano', mosaico: true },
   frutales: { color: 0x93a85a, variacion: 0.05, altura: 0, forma: 'frutales', mosaico: true },
   huerta: { color: 0x7a5a3e, variacion: 0.06, altura: 0, forma: 'huerta', mosaico: true },
+  // Cultivos anuales del plano (algodón, maíz, soya, arroz) en la capa histórica (etapa 11.a), sin vegetación alta.
+  cultivos_anuales: { color: 0xd6b56a, variacion: 0.07, altura: 0.2, forma: 'franjas' },
 };
 
 // Edades de la caña: identificador (las fracciones están en contenido/escenarios.json, edades_cana) y altura del
@@ -84,7 +86,7 @@ export const CLASES_POR_ZONA = {
 export const ZONAS_CON_TESELAS = ['plano', 'piedemonte', 'ladera'];
 
 export const TIPOS_POR_CLASE = {
-  parcelas: ['cana', 'cana_organica', 'pastura', 'silvopastoril', 'bosque_seco', 'humedal', 'cafe', 'platano', 'frutales', 'huerta'],
+  parcelas: ['cana', 'cana_organica', 'pastura', 'silvopastoril', 'bosque_seco', 'humedal', 'cafe', 'platano', 'frutales', 'huerta', 'cultivos_anuales'],
   orillas: ['ripario', 'cana', 'cana_organica', 'pastura', 'cafe', 'platano'],
   celdas: ['bosque_altoandino', 'paramo'],
   // Lotes de las fincas tipo (contenido/fincas.json): uso fijo en todos los escenarios.
@@ -111,6 +113,7 @@ export const ASIGNACION = [
   { tipo: 'cafe', criterio: 'cota', ruido: 30 },
   { tipo: 'platano', criterio: 'cota', ruido: 45, desfase: 5.1 },
   { tipo: 'frutales', criterio: 'manchas', escala: 90, desfase: 2.3 },
+  { tipo: 'cultivos_anuales', criterio: 'manchas', escala: 150, desfase: 4.2 },
   { tipo: 'silvopastoril', criterio: 'manchas' },
   { tipo: 'pastura', criterio: 'azar' },
 ];

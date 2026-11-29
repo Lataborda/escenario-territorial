@@ -1,6 +1,7 @@
 // Revisión de la etapa 8.b: radios de control biológico y polinización (P08, dos pasos), prácticas de conservación
 // en la finca de ladera (paso de ladera de P09) y panel de síntesis de la escala mínima (P12). Misma página que
 // revisar-procesos.mjs (#captura=1, reloj quieto, 1600×900). Presupuesto gráfico de cada capa nueva.
+import { revisarLentes, fallasLentes, seccionLentes } from './revisar-lentes.mjs';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { ir, leer, revisarProcesos, TOPE_TRIANGULOS } from './revisar-procesos.mjs';
@@ -115,10 +116,14 @@ export async function revisarSintesis(pagina, { dirCapturas }) {
 
 // Revisión de los flujos de la 8.a y, en la misma página, la de la 8.b (en «sintesis») y la red de actores de la
 // 9.a (en «actores»).
+// Con los datos del contenido, también M3 (etapa 11.a: lentes, capa histórica y vista S1; revisar-lentes.mjs).
 export async function revisarFlujos(pagina, opciones) {
   const procesos = await revisarProcesos(pagina, opciones);
-  return { ...procesos, sintesis: await revisarSintesis(pagina, opciones), actores: await revisarActores(pagina, opciones) };
+  const sintesis = await revisarSintesis(pagina, opciones);
+  const actores = await revisarActores(pagina, opciones);
+  return { ...procesos, sintesis, actores, lentes: opciones.datos ? await revisarLentes(pagina, opciones) : null };
 }
+export { fallasLentes, seccionLentes };
 
 export function fallasSintesis(r, procesos = PROCESOS) {
   if (!r?.panel) return ['Síntesis: sin datos de la revisión'];

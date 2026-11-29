@@ -17,6 +17,7 @@ import { crearLindero } from './lindero.js';
 import { crearMarcadores } from './marcadores.js';
 import { crearDetonantes } from './detonantes.js';
 import { crearCorredor } from './corredor.js';
+import { crearLentes } from './lentes.js';
 import contenido from '../../contenido/actores.json';
 import { ESTILO } from './estilo.js';
 
@@ -42,6 +43,8 @@ export function crearActores({ altura, superficie, ancla }) {
     montar('fincas como islas', () => crearLindero({ superficie, altura, bloque: contenido.red.efectos.islas, nombre: 'islas', estilo: ESTILO.islas })),
     montar('corredor incompleto', () => crearCorredor({ superficie, altura })),
     montar('detonantes', () => crearDetonantes({ nodos })),
+    // Lentes de lectura del territorio (etapa 11.a, P14).
+    montar('lentes', () => crearLentes({ superficie, altura, ancla })),
     montar('enlaces', () => crearEnlaces({ nodos, superficie, altura })),
     montar('mercados', () => crearMercados({ nodos })),
     montar('marcadores de actores', () => crearMarcadores({ nodos })),

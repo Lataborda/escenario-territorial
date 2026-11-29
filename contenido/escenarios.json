@@ -120,19 +120,35 @@
     }
   ],
   "capa_historica": {
+    "capa": "capa_historica",
+    "base": "S0",
+    "nota": "Coberturas del plano por año (etapa 11.a); las demás zonas toman las del escenario base. En 1986, la caña y los cultivos anuales siguen las cifras de la cuenca baja del Amaime (Calle et al. 2022, §11.2, con base en Murgueitio 2019); el resto de 1986 y todo 1957 son valores ilustrativos.",
+    "ilustrativo": "Valores ilustrativos, salvo la caña y los cultivos anuales de 1986",
     "fuentes": ["calle:§11.2", "leonsicard:presentación"],
     "anios": [
       {
         "id": "1957",
         "rotulo": "1957",
-        "texto": "Inicio del periodo de transformación documentado para la cobertura forestal de la cuenca alta del río Cauca.",
-        "fuentes": ["calle:§11.2"]
+        "texto": "La cuenca baja del Amaime conservó una cobertura forestal extensa hasta los años cincuenta. Los humedales ocuparon casi una cuarta parte del valle.",
+        "fuentes": ["calle:§11.2"],
+        "coberturas": {
+          "plano": {
+            "parcelas": { "bosque_seco": 0.32, "humedal": 0.23, "pastura": 0.3, "cultivos_anuales": 0.1, "cana": 0.05 },
+            "orillas": { "ripario": 0.6, "pastura": 0.35, "cana": 0.05 }
+          }
+        }
       },
       {
         "id": "1986",
         "rotulo": "1986",
-        "texto": "Transformado el 66 % de la cobertura forestal de la cuenca alta del río Cauca desde 1957.",
-        "fuentes": ["calle:§11.2"]
+        "texto": "Transformado el 66 % de la cobertura forestal de la cuenca alta del río Cauca desde 1957. En la cuenca baja del Amaime, cultivos perennes (sobre todo caña) en el 62,2 % y cultivos anuales en el 15,3 %.",
+        "fuentes": ["calle:§11.2"],
+        "coberturas": {
+          "plano": {
+            "parcelas": { "cana": 0.62, "cultivos_anuales": 0.15, "pastura": 0.15, "bosque_seco": 0.04, "humedal": 0.04 },
+            "orillas": { "ripario": 0.2, "cana": 0.45, "pastura": 0.35 }
+          }
+        }
       },
       {
         "id": "hoy",
@@ -150,15 +166,35 @@
       "nombre": "Sociotécnica francesa",
       "territorio": "Escala de coordinación de actores en torno a un régimen sociotécnico",
       "resalta": "Régimen (ingenio, insumos), nichos (fincas y mercados agroecológicos) y arenas de transición",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "magrini:verificar", "lamine:verificar"]
+      "fuentes": ["resumenes:ESTRATEGIA §4", "magrini:sección «Transitions Are Embedded in Lock-In Situations»", "lamine:verificar"],
+      "escena": {
+        "capa": "lente_l1",
+        "fincas": ["F1", "F2", "F3"],
+        "rotulos": [
+          { "id": "regimen", "titulo": "Régimen sociotécnico", "texto": "Ingenio, matriz cañera e insumos", "punto": [0.33, 0.15] },
+          { "id": "nichos", "titulo": "Nichos", "texto": "Fincas y mercados agroecológicos", "en": "F3" },
+          { "id": "arenas", "titulo": "Arenas de transición", "texto": "Coordinación entre actores", "en": "ciudad", "lado": "abajo" }
+        ]
+      }
     },
     {
       "id": "L2",
       "numero": "②",
       "nombre": "Agronómico-territorial europea",
       "territorio": "Área delimitada con transición en marcha: tres dominios y actores",
-      "resalta": "Polígono delimitado y tres dominios",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "wezel2016:verificar", "wezel2020:verificar", "lamine:verificar", "padro:verificar"]
+      "resalta": "Polígono delimitado y tres dominios: prácticas adaptadas, biodiversidad y recursos conservados, sistema alimentario arraigado",
+      "fuentes": ["resumenes:ESTRATEGIA §4", "wezel2016:verificar", "wezel2020:verificar", "lamine:verificar", "padro:verificar"],
+      "escena": {
+        "capa": "lente_l2",
+        "poligono": [[0.3, 0.16], [0.82, 0.13], [0.86, 0.5], [0.33, 0.57]],
+        "nota_poligono": "Polígono propuesto (x y z del plano, de 0 a 1) alrededor del piedemonte y la ladera con las fincas tipo.",
+        "rotulos": [
+          { "id": "delimitado", "titulo": "Territorio delimitado", "texto": "Transición en marcha", "punto": [0.5, 0.56], "lado": "abajo" },
+          { "id": "practicas", "titulo": "Prácticas adaptadas", "en": "F3" },
+          { "id": "biodiversidad", "titulo": "Biodiversidad y recursos conservados", "punto": [0.76, 0.5], "lado": "abajo" },
+          { "id": "sistema", "titulo": "Sistema alimentario arraigado", "en": "CAB4" }
+        ]
+      }
     },
     {
       "id": "L3",
@@ -166,7 +202,14 @@
       "nombre": "Agroecología política española",
       "territorio": "Esfera de agregación de fuerzas sociales en un sujeto plural",
       "resalta": "Sujeto plural, vínculos urbanos y rurales, brecha metabólica",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "lopezgdm:verificar", "lopez2025:verificar"]
+      "fuentes": ["resumenes:ESTRATEGIA §4", "lopezgdm:verificar", "lopez2025:verificar"],
+      "escena": {
+        "capa": "lente_l3",
+        "rotulos": [
+          { "id": "sujeto", "titulo": "Sujeto plural", "texto": "Fuerzas sociales del campo y la ciudad", "en": "escuela" },
+          { "id": "brecha", "titulo": "Brecha metabólica", "texto": "Los nutrientes no vuelven al suelo", "punto": [0.3, 0.62], "lado": "abajo" }
+        ]
+      }
     },
     {
       "id": "L4",
@@ -174,16 +217,34 @@
       "nombre": "Territorial latinoamericana",
       "territorio": "Espacio socialmente construido y en disputa",
       "resalta": "Expansión de la matriz frente a territorios campesinos y étnicos; desterritorialización y reterritorialización",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "levidow:verificar", "giraldorosset:verificar"]
+      "fuentes": ["resumenes:ESTRATEGIA §4", "levidow:verificar", "giraldorosset:tabla 1"],
+      "escena": {
+        "capa": "lente_l4",
+        "rotulos": [
+          { "id": "expansion", "titulo": "Expansión de la matriz", "texto": "Desterritorialización", "en": "ingenio" },
+          { "id": "territorios", "titulo": "Territorios campesinos y étnicos", "texto": "Reterritorialización", "en": "F3" }
+        ]
+      }
     }
   ],
+  "textos_lente": {
+    "territorio": "Territorio",
+    "resalta": "Resalta",
+    "contraste": "Contraste",
+    "frente_a": "frente a",
+    "estado_texto": "borrador"
+  },
   "contraste_lentes": {
-    "cita": "«es una transición y no una revolución, porque no implica explícitamente la necesidad de otros cambios relativos a los fundamentos capitalistas»",
+    "capa": "contraste_lentes",
+    "cita": "«es una transición y no una revolución, porque no implica explícitamente la necesidad de otros cambios relativos a los fundamentos capitalistas del modelo social que sostiene nuestra agricultura y alimentación»",
+    "traduccion": "traducción propia",
+    "original": "it is a transition and not a revolution, because it does not explicitly entail the need for other changes relative to the capitalist foundations of the societal model underpinning our agriculture and food",
     "autor_cita": "magrini",
     "titulo_contraste": "«Agroecology as a territory in dispute: between institutionality and social movements»",
+    "nota_contraste": "«Conform versus transform: the two camps of contemporary agroecology»",
     "autor_contraste": "giraldorosset",
-    "estado": "verificar",
-    "fuentes": ["magrini:verificar", "giraldorosset:verificar"],
-    "verificar": ["Cita textual de Magrini et al. y su página, antes de mostrarla (GUION, sección 7)."]
+    "fuentes": ["magrini:introducción", "giraldorosset:título y tabla 1"],
+    "nota": "Cita cotejada el 2026-11-29 en la introducción del capítulo («Introduction: What Agroecological Transition Are We Talking About?»); el archivo no marca páginas. Año de Magrini et al. por verificar.",
+    "estado_texto": "borrador"
   }
 }

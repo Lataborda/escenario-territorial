@@ -3,6 +3,7 @@
 // Etapa 7.c: la sombra se recalcula solo a pedido (pedidos.js) y el dibujo sigue el ritmo de ritmo.js.
 import * as THREE from 'three';
 import gsap from 'gsap';
+import { CAPA_HISTORICA } from '../coberturas/historia.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { obtener, suscribir } from '../estado.js';
 import { crearPosproceso } from './posproceso.js';
@@ -103,7 +104,8 @@ export function crearEscena(contenedor, opciones = {}) {
   controles.target.set(0, 0, 0);
   controles.enabled = false;
 
-  // Corrimiento de la vista en rem. Al abrir o cerrar el panel de condiciones cambia de forma gradual (sin
+  // Corrimiento de la vista en rem. Al abrir o cerrar el panel de condiciones o la ficha de una lente (etapa 11.a), ambos
+  // a la izquierda (también la ficha del año de la capa histórica), cambia de forma gradual (sin
   // #captura=1); al ocultar la interfaz (tecla H) y al cambiar el tamaño de la ventana, de inmediato.
   const corrimiento = { rem: null };
   let ajuste = null;
@@ -116,7 +118,9 @@ export function crearEscena(contenedor, opciones = {}) {
     else camara.clearViewOffset();
   }
   function desplazar() {
-    const objetivo = obtener().capas.includes(CAPA_PANEL) ? DESPLAZAMIENTO_PANEL_REM : DESPLAZAMIENTO_REM;
+    const e = obtener();
+    const izquierda = e.capas.includes(CAPA_PANEL) || e.lente || e.capas.includes(CAPA_HISTORICA);
+    const objetivo = izquierda ? DESPLAZAMIENTO_PANEL_REM : DESPLAZAMIENTO_REM;
     ajuste?.kill();
     ajuste = null;
     if (corrimiento.rem == null || opciones.captura || !obtener().interfaz) corrimiento.rem = objetivo;
@@ -137,7 +141,7 @@ export function crearEscena(contenedor, opciones = {}) {
     pedirCuadro();
   }
   window.addEventListener('resize', ajustarTamano);
-  suscribir(['interfaz', 'capas'], desplazar);
+  suscribir(['interfaz', 'capas', 'lente'], desplazar);
   desplazar();
 
   // Calidad (tecla V): relación de píxeles 1 por debajo de la alta; sin sombras en la liviana.

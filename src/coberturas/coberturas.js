@@ -1,5 +1,6 @@
 // Coberturas del paisaje (etapas 5.a a 5.c): teselas, vegetación, mosaico campesino y caña cercana según el
-// escenario del estado, con transición suave. Reacciona a «escenario» y «calidad»; el nivel de detalle, el descarte
+// escenario del estado (o del año de la capa histórica, etapa 11.a; historia.js), con transición suave. Reacciona a
+// «escenario», «capas», «anio» y «calidad»; el nivel de detalle, el descarte
 // por zonas y las matas de caña cercanas siguen a la cámara (cuadro(), antes de cada dibujo).
 // Ningún temporizador cambia el escenario: solo anima el cambio pedido.
 import * as THREE from 'three';
@@ -20,6 +21,7 @@ import { crearContornoEep } from './eep.js';
 import { rejillaTeselas, teselaDe, LADO } from './rejilla.js';
 import { crearTrazo } from '../escena/lineas.js';
 import { mostrar } from '../escena/aparicion.js';
+import { ESCENARIOS_HISTORICOS, coberturaVigente } from './historia.js';
 import { pedirSombra } from '../escena/pedidos.js';
 import { ESTILO, activa } from '../fincas/estilo.js';
 import { obtenerFincas } from '../fincas/trazado.js';
@@ -44,7 +46,7 @@ export function crearCoberturas({ altura, camara, instantanea = false }) {
   const datos = medir('unidades y vías', () => crearUnidades(altura));
   const asignaciones = medir('asignación', () => {
     asignarCana(datos, contenido.edades_cana?.fracciones);
-    return asignarEscenarios(datos, contenido.escenarios, altura);
+    return asignarEscenarios(datos, [...contenido.escenarios, ...ESCENARIOS_HISTORICOS], altura);
   });
   const teselas = medir('teselas', () => crearTeselas(datos, asignaciones, altura));
   const vegetacion = medir('vegetación', () => crearVegetacion(datos, asignaciones, altura));
@@ -134,7 +136,7 @@ export function crearCoberturas({ altura, camara, instantanea = false }) {
     });
   }
 
-  aplicar(obtener().escenario, true);
+  aplicar(coberturaVigente(obtener()), true);
   // Capa «eep»: contorno de la estructura ecológica principal del escenario actual y conexión de las fincas con
   // ella (superposición).
   const contornoEep = crearContornoEep(datos, rejillaTeselas().cauces);
@@ -166,7 +168,7 @@ export function crearCoberturas({ altura, camara, instantanea = false }) {
   };
   calidad(obtener().calidad);
   const ms = Math.round(performance.now() - comienzo);
-  suscribir('escenario', ({ escenario }) => aplicar(escenario, instantanea));
+  suscribir(['escenario', 'capas', 'anio'], (e) => aplicar(coberturaVigente(e), instantanea));
   suscribir('calidad', (e) => calidad(e.calidad));
   const arreglos = () => [...teselas.arreglos(), ...capas.flatMap((c) => c.arreglos()), ...cana.arreglos()];
 

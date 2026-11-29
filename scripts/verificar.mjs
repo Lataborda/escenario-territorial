@@ -21,7 +21,7 @@ import { revisarLote, fallasLote, seccionLote } from './lib/revisar-lote.mjs';
 import { revisarRendimiento, fallasRendimiento, seccionRendimiento } from './lib/revisar-rendimiento.mjs';
 import { revisarCalidad, fallasCalidad, seccionCalidad } from './lib/revisar-calidad.mjs';
 import { fallasProcesos, seccionProcesos } from './lib/revisar-procesos.mjs';
-import { revisarFlujos, fallasSintesis, seccionSintesis } from './lib/revisar-sintesis.mjs';
+import { revisarFlujos, fallasSintesis, seccionSintesis, fallasLentes, seccionLentes } from './lib/revisar-sintesis.mjs';
 import { fallasActores, seccionActores } from './lib/revisar-actores.mjs';
 import { revisarReglas, fallasReglas, seccionReglas, hashDeReglas } from './lib/revisar-reglas.mjs';
 import { validarContenido, escribirPendientes, ARCHIVOS as CONTENIDO } from './validar-contenido.mjs';
@@ -114,7 +114,7 @@ function escribirInforme({ fecha, version, principal, unico, terreno, coberturas
     ...seccionCoberturas(coberturas.extra, principal.estadisticas),
     ...seccionFincas(fincas.extra),
     ...seccionLote(lote.extra),
-    ...seccionProcesos(flujos.extra), ...seccionSintesis(flujos.extra?.sintesis), ...seccionActores(flujos.extra?.actores), ...seccionReglas(reglas.extra, contenido.reglas),
+    ...seccionProcesos(flujos.extra), ...seccionSintesis(flujos.extra?.sintesis), ...seccionActores(flujos.extra?.actores), ...seccionLentes(flujos.extra?.lentes), ...seccionReglas(reglas.extra, contenido.reglas),
     ...seccionLuz(luz.extra),
     ...seccionRendimiento(rendimiento.extra),
     ...seccionCalidad(calidad),
@@ -239,7 +239,7 @@ async function principal() {
       extra: (p) => revisarLote(p, { navegador, dirCapturas: DIR_CAPTURAS, raiz: RAIZ }),
     });
     avisar('Revisando los flujos de los procesos supraprediales y la red de actores ...');
-    const flujos = await revisarPagina(navegador, `${url}#p=P09&captura=1`, { origen, extra: (p) => revisarFlujos(p, { dirCapturas: DIR_CAPTURAS }) });
+    const flujos = await revisarPagina(navegador, `${url}#p=P09&captura=1`, { origen, extra: (p) => revisarFlujos(p, { dirCapturas: DIR_CAPTURAS, datos: contenido.datos }) });
     avisar('Revisando la teoría de cambio ...');
     const reglas = await revisarPagina(navegador, `${url}${hashDeReglas(contenido.datos)}`, { origen, extra: (p) => revisarReglas(p, { dirCapturas: DIR_CAPTURAS, datos: contenido.datos, raiz: RAIZ }) });
     avisar('Revisando luz, posproceso y textos a 1920×1080 ...');
@@ -268,7 +268,7 @@ async function principal() {
     ...fallasDe('Vista coberturas', resultado.coberturas), ...fallasCoberturas(resultado.coberturas.extra, resultado.principal.estadisticas),
     ...fallasDe('Vista fincas', resultado.fincas), ...fallasFincas(resultado.fincas.extra),
     ...fallasDe('Vista lote', resultado.lote), ...fallasLote(resultado.lote.extra),
-    ...fallasDe('Vista flujos', resultado.flujos), ...fallasProcesos(resultado.flujos.extra), ...fallasSintesis(resultado.flujos.extra?.sintesis), ...fallasActores(resultado.flujos.extra?.actores), ...fallasDe('Vista teoría de cambio', resultado.reglas), ...fallasReglas(resultado.reglas.extra),
+    ...fallasDe('Vista flujos', resultado.flujos), ...fallasProcesos(resultado.flujos.extra), ...fallasSintesis(resultado.flujos.extra?.sintesis), ...fallasActores(resultado.flujos.extra?.actores), ...fallasLentes(resultado.flujos.extra?.lentes), ...fallasDe('Vista teoría de cambio', resultado.reglas), ...fallasReglas(resultado.reglas.extra),
     ...fallasDe('Vista 1920×1080', resultado.luz),
     ...fallasLuz(resultado.luz.extra),
     ...fallasDe('Vista rendimiento', resultado.rendimiento),

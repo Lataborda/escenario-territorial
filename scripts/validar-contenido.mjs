@@ -12,6 +12,7 @@ import { revisarLote } from './lib/revisar-lote-contenido.mjs';
 import { revisarProcesos } from './lib/revisar-procesos-contenido.mjs';
 import { revisarActoresRed } from './lib/revisar-actores-contenido.mjs';
 import { revisarReglas } from './lib/revisar-reglas-contenido.mjs';
+import { revisarLentes } from './lib/revisar-lentes-contenido.mjs';
 
 export { ARCHIVOS };
 
@@ -30,9 +31,10 @@ export async function validarContenido(raiz = RAIZ) {
   const procesos = revisarProcesos(datos);
   const red = revisarActoresRed(datos);
   const reglas = revisarReglas(datos);
+  const lentes = revisarLentes(datos);
   return {
     datos,
-    errores: [...referencias.errores, ...proporciones.errores, ...fincas.errores, ...eap.errores, ...lote.errores, ...procesos.errores, ...red.errores, ...reglas.errores, ...textos.errores],
+    errores: [...referencias.errores, ...proporciones.errores, ...fincas.errores, ...eap.errores, ...lote.errores, ...procesos.errores, ...red.errores, ...reglas.errores, ...lentes.errores, ...textos.errores],
     avisos: [...referencias.avisos, ...proporciones.avisos, ...fincas.avisos, ...eap.avisos, ...lote.avisos, ...procesos.avisos, ...red.avisos, ...reglas.avisos, ...textos.avisos],
     pendientes: textos.pendientes,
     resumen: referencias.resumen,

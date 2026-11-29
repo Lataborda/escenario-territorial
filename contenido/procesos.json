@@ -17,7 +17,8 @@
       { "id": "nutrientes", "capa": "flujos_nutrientes", "rotulo": "Nutrientes en los alimentos" },
       { "id": "retorno", "capa": "flujos_nutrientes", "rotulo": "Retorno de nutrientes al suelo", "escenarios": ["S3"] },
       { "id": "semillas", "capa": "red_semillas", "rotulo": "Intercambio de semillas" },
-      { "id": "custodio", "capa": "red_semillas", "rotulo": "Familia custodia" }
+      { "id": "custodio", "capa": "red_semillas", "rotulo": "Familia custodia" },
+      { "id": "conocimiento", "capa": "flujos_conocimiento", "rotulo": "Conocimiento que sale del territorio" }
     ]
   },
   "radios": {
@@ -67,7 +68,7 @@
       {
         "id": "sedimento",
         "rotulo": "Escorrentía sin cobertura arbórea",
-        "coberturas": ["pastura", "cana", "cana_organica", "platano", "huerta"]
+        "coberturas": ["pastura", "cana", "cana_organica", "platano", "huerta", "cultivos_anuales"]
       }
     ],
     "sin_origen": ["paramo", "humedal"],
@@ -139,6 +140,23 @@
       { "id": "resguardo", "titulo": "Resguardo indígena", "texto": "Custodios en la red", "en": "K5", "lado": "abajo" }
     ],
     "fuentes": ["gliessman:cap. 11", "res331:lineamiento 4"]
+  },
+  "conocimiento": {
+    "capa": "flujos_conocimiento",
+    "nota": "Vista S1 (etapa 11.a): arcos desde la finca faro hacia fuera de la maqueta (x y z del plano, de 0 a 1; fuera del intervalo, más allá del borde). Escalamiento vertical: visitas, cursos, protocolos sectoriales y política nacional (Calle et al. 2022, §11.7 y §11.8). Destinos ilustrativos.",
+    "origen": "F1",
+    "destinos": [
+      { "id": "norte", "x": 0.42, "z": -0.14 },
+      { "id": "occidente", "x": -0.14, "z": 0.3 },
+      { "id": "noroccidente", "x": 0.05, "z": -0.1 }
+    ],
+    "rotulos": [
+      { "id": "visitas", "titulo": "Visitas, cursos y protocolos", "texto": "Escalamiento vertical", "ancla": "F1" },
+      { "id": "fuera", "titulo": "Hacia fuera del territorio", "punto": [0.3, 0.06] },
+      { "id": "matriz", "titulo": "Caña orgánica", "texto": "La geometría de la matriz permanece", "punto": [0.1, 0.8], "lado": "abajo", "escenarios": ["S1"] }
+    ],
+    "fuentes": ["calle:§11.7", "calle:§11.8"],
+    "estado_texto": "borrador"
   },
   "estado_texto": "borrador"
 }

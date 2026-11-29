@@ -11,7 +11,7 @@ import { crearNube } from '../flujos/particulas.js';
 import { crearRuta } from '../flujos/curvas.js';
 import { ESTILO } from './estilo.js';
 import { ALTO_NODO } from './mercados.js';
-import { motor } from '../reglas/reglas.js';
+import { actoresPorEfecto, CAPA_ACTORES_EFECTO } from './efectos.js';
 
 const ALTO_ROTULO = 22;
 const datos = contenido.red.marcadores;
@@ -61,15 +61,15 @@ function crearPorEfecto(nodos, lista) {
   grupo.add(...[...nubes.values()].map((n) => n.puntos));
   let mostrados = [];
   function aplicar(escenario, estado) {
-    const presentes = new Set(motor.evaluar(estado?.condiciones ?? []).efectos);
-    mostrados = conEfecto.filter((n) => nodos.en(n, escenario) && EFECTOS.get(n.actor).some((e) => presentes.has(e)));
+    const ids = new Set(actoresPorEfecto(estado?.condiciones).map((a) => a.id));
+    mostrados = conEfecto.filter((n) => nodos.en(n, escenario) && ids.has(n.actor));
     for (const [categoria, nube] of nubes) {
       nube.fijar(mostrados.filter((n) => n.tipo === categoria).map((n) => ({ ruta: crearRuta([[n.x, n.y + ALTO_NODO, n.z]]) })), 1);
       nube.avanzar(0);
     }
   }
   return {
-    capa: contenido.red.efectos.actores_efecto.capa,
+    capa: CAPA_ACTORES_EFECTO,
     grupo,
     nubes: [...nubes.values()],
     rotulos: [],

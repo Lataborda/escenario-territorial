@@ -1,0 +1,66 @@
+/* Ficha de la lente de lectura (src/ui/lente.js), a la izquierda, bajo el indicador de momento, en el lugar de la
+   botonera, como el panel de condiciones (src/ui/condiciones.css). Letra de 1 rem como mínimo. */
+
+.lente {
+  position: absolute;
+  top: 6rem;
+  left: var(--margen);
+  width: 19rem;
+  max-height: calc(100% - 8.9rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0.6rem 0.8rem 0.65rem;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 0.4rem;
+  box-shadow: var(--sombra);
+  line-height: 1.25;
+}
+
+.lente[hidden],
+.lente [hidden] {
+  display: none;
+}
+
+.interfaz:has(> .lente:not([hidden])) > .botonera {
+  display: none;
+}
+
+.lente-titulo {
+  margin: 0 0 0.4rem;
+  font: 600 1.15rem/1.2 var(--tipo-titulo);
+}
+
+.lente-campo {
+  margin: 0 0 0.35rem;
+}
+
+.lente-etiqueta {
+  display: block;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.lente-fuentes,
+.lente-fuente {
+  margin: 0.3rem 0 0;
+  color: var(--texto-suave);
+}
+
+.lente-contraste {
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--borde);
+}
+
+.lente-cita {
+  margin: 0.2rem 0 0;
+  padding-left: 0.5rem;
+  border-left: 0.2rem solid var(--acento);
+  font-style: italic;
+}
+
+.lente-frente {
+  margin: 0.35rem 0 0;
+  color: var(--texto-suave);
+}
