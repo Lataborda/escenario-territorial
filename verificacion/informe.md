@@ -1,13 +1,13 @@
 # Informe de verificación
 
-- Fecha: 2026-11-23T16:47:49.349Z
+- Fecha: 2026-11-29T15:27:01.916Z
 - Navegador: Chromium 153.0.8010.12
 - Resultado: correcto
 
 ## Vista compilada (servidor de vista previa)
 
 - Dirección: `http://localhost:4317/`
-- Carga: sí, 2826 ms hasta `escenario:listo`
+- Carga: sí, 2466 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Cuadros por segundo en la vista general: 0.8 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
@@ -16,16 +16,16 @@
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Captura: `capturas/general.png` (1600×900)
 - Avisos de consola (no bloquean):
-  - [.WebGL-0x2dbc0019c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x2dbc0019c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x2dbc0019c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x2dbc0019c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  - [.WebGL-0xc40018c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0xc40018c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0xc40018c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0xc40018c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 
 ## Archivo único (file://, sin servidor y sin red)
 
 - Dirección: `file:///home/user/escenario-territorial/dist-unico/index.html`
-- Carga: sí, 8079 ms hasta `escenario:listo`
-- Tamaño: 1140 kB
+- Carga: sí, 6430 ms hasta `escenario:listo`
+- Tamaño: 1150 kB
 - Errores de consola: ninguno
 - Solicitudes: 1 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -41,15 +41,15 @@
 - Huella del terreno: `fee3fa59`
 - Idéntico en dos cargas: huella sí; captura de la vista general sí
 - Archivo único con la misma huella: sí
-- Coberturas idénticas en la segunda carga y en el archivo único: sí (huella `546bf099-82168514-771bf183`)
+- Coberturas idénticas en la segunda carga y en el archivo único: sí (huella `95ef03bf-82168514-771bf183`)
 - Anclas sobre la superficie (rayo vertical): 33 de 33; desvío máximo 0.0003
 - Tecla A muestra los marcadores: sí
 - Capturas: `capturas/general.png`, `capturas/anclas.png`, `capturas/ladera.png`, `capturas/plano.png`
 
 ## Coberturas
 
-- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 741 ms (unidades y vías 246, asignación 19, teselas 210, vegetación 89, mosaico 74, caña cercana 9)
-- Instancias: saman 890 (170 en S0); seco 2682 (734 en S0); ceiba 254 (70 en S0); ribereno 1901 (498 en S0); guadua 563 (147 en S0); andino 1879 (1879 en S0); helecho 420 (420 en S0); frailejon 1308 (1308 en S0); junco 1066 (250 en S0); guamo 519 (449 en S0); cafeto 8944 (7111 en S0); platano 2531 (1473 en S0); citrico 552 (174 en S0); mango 548 (169 en S0); era 1605 (522 en S0); maiz 2271 (733 en S0); leucaena 10412 (551 en S0)
+- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 670 ms (unidades y vías 210, asignación 18, teselas 170, vegetación 82, mosaico 78, caña cercana 14)
+- Instancias: saman 992 (170 en S0); seco 5230 (734 en S0); ceiba 496 (70 en S0); ribereno 1976 (498 en S0); guadua 563 (147 en S0); andino 1879 (1879 en S0); helecho 420 (420 en S0); frailejon 1308 (1308 en S0); junco 2610 (250 en S0); guamo 519 (449 en S0); cafeto 8944 (7111 en S0); platano 2531 (1473 en S0); citrico 552 (174 en S0); mango 548 (169 en S0); era 1605 (522 en S0); maiz 2271 (733 en S0); leucaena 10412 (551 en S0)
 - S0: caña en el 85 % del plano (mínimo 60 %); relictos 8, aislados 7 (separación de 60 unidades o más), contiguos 0; separación mínima 53.1, mediana 97.2
 - Plano en S0: cana 0.845, ripario 0.018, bosque_seco 0.038, pastura 0.08, humedal 0.019
 - Plano en S1: cana 0.637, ripario 0.018, cana_organica 0.208, bosque_seco 0.038, pastura 0.08, humedal 0.019
@@ -57,9 +57,9 @@
 - Plano en S3: cana_organica 0.328, ripario 0.101, bosque_seco 0.129, silvopastoril 0.208, cana 0.112, pastura 0.041, humedal 0.082
 - S1 conserva la extensión de la caña de S0: sí
 - Salto máximo de un elemento por cuadro a 60 cuadros por segundo: 0.0227 (máximo 0.05)
-- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 3 cuadros (intervalo máximo 1.07 s); máximo de elementos a medio camino en un cuadro: 76; 2.14 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.56 s); máximo de elementos a medio camino en un cuadro: 17009; 3.02 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.41 s); máximo de elementos a medio camino en un cuadro: 14671; 2.82 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 4 cuadros (intervalo máximo 0.79 s); máximo de elementos a medio camino en un cuadro: 61; 2.33 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.11 s); máximo de elementos a medio camino en un cuadro: 23797; 2.15 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.23 s); máximo de elementos a medio camino en un cuadro: 18379; 2.19 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
 - Leyenda en S0: cana, cana_organica, pastura, silvopastoril, bosque_seco, humedal, ripario, bosque_altoandino, paramo, cafe, platano, frutales, huerta
 - Calidad liviana: 17180 instancias dibujadas en la alta, 8594 en la liviana; restaurado sí
 - Llamadas de dibujo en la vista general: 39 (máximo 200); triángulos 1253518
@@ -71,8 +71,8 @@
 - Ladera en S1: pastura 0.416, frutales 0.06, cafe 0.269, platano 0.088, ninguna 0.098, huerta 0.034, ripario 0.036
 - Ladera en S2: cafe 0.277, pastura 0.261, platano 0.111, huerta 0.098, ninguna 0.099, frutales 0.119, ripario 0.036
 - Ladera en S3: cafe 0.314, platano 0.105, huerta 0.112, pastura 0.05, ninguna 0.06, frutales 0.177, silvopastoril 0.106, ripario 0.076
-- Niveles de detalle por vista (general, finca, cerca, liviano, ciudad): general: 59 llamadas, 1267370 triángulos, 0 instancias cerca; finca: 61 llamadas, 946212 triángulos, 1438 instancias cerca; cerca: 54 llamadas, 942147 triángulos, 7079 instancias cerca; liviano: 49 llamadas, 566156 triángulos, 0 instancias cerca; ciudad: 53 llamadas, 1157034 triángulos, 190 instancias cerca
-- Instancias cerca a escala de planta: saman 81, seco 26, ceiba 22, ribereno 194, guadua 58, andino 450, helecho 62, frailejon 0, junco 0, guamo 427, cafeto 3179, platano 1239, citrico 174, mango 169, era 329, maiz 460, leucaena 209
+- Niveles de detalle por vista (general, finca, cerca, liviano, ciudad): general: 59 llamadas, 1267370 triángulos, 0 instancias cerca; finca: 61 llamadas, 941496 triángulos, 1438 instancias cerca; cerca: 54 llamadas, 942923 triángulos, 7078 instancias cerca; liviano: 49 llamadas, 566156 triángulos, 0 instancias cerca; ciudad: 54 llamadas, 1158826 triángulos, 199 instancias cerca
+- Instancias cerca a escala de planta: saman 78, seco 27, ceiba 22, ribereno 192, guadua 61, andino 450, helecho 62, frailejon 0, junco 0, guamo 427, cafeto 3179, platano 1239, citrico 174, mango 169, era 329, maiz 460, leucaena 209
 - Vías: 23 tramos (troncal 10, secundaria 5, veredal 8); 5019 unidades de largo; 7 puentes; 1478 teselas de corredor sin parcela; 9852 vértices
 - Asentamientos: ciudad 45 manzanas y 481 edificaciones; CAB1 9 manzanas y 69 edificaciones; CAB2 9 manzanas y 68 edificaciones; CAB3 9 manzanas y 66 edificaciones; CAB4 9 manzanas y 67 edificaciones; CAB5 9 manzanas y 66 edificaciones; CAB6 9 manzanas y 69 edificaciones; CAB7 9 manzanas y 67 edificaciones; CAB8 9 manzanas y 66 edificaciones; CAB9 9 manzanas y 68 edificaciones; instancias cajas 1339, tejados 1040, arboles 136
 - Capturas: `capturas/mosaico-cerca.jpg`, `capturas/ciudad.jpg`
@@ -85,13 +85,13 @@
 - Lotes con caña por edad en S1: cortado 61, crecimiento 101, maduro 157; alturas del bloque 0.3, 1.55, 2.7
 - Lotes con caña por edad en S3: cortado 30, crecimiento 48, maduro 72; alturas del bloque 0.3, 1.55, 2.7
 - Vista general: 59 llamadas, 1267370 triángulos; matas de caña 0 de dosel y 0 de borde (0 detalladas) en 0 celdas; tapa hundida hasta 0 unidades
-- Vista finca: 64 llamadas, 1198968 triángulos; matas de caña 15134 de dosel y 5054 de borde (0 detalladas) en 31 celdas; tapa hundida hasta 460 unidades
-- Vista planta: 70 llamadas, 1407180 triángulos; matas de caña 4299 de dosel y 1382 de borde (2202 detalladas) en 19 celdas; tapa hundida hasta 460 unidades
-- Vista liviano: 55 llamadas, 600232 triángulos; matas de caña 0 de dosel y 0 de borde (0 detalladas) en 0 celdas; tapa hundida hasta 0 unidades
-- Vista cana: 65 llamadas, 1528267 triángulos; matas de caña 13612 de dosel y 4053 de borde (1764 detalladas) en 38 celdas; tapa hundida hasta 460 unidades
-- Vista suelo: 72 llamadas, 1299394 triángulos; matas de caña 2603 de dosel y 814 de borde (1345 detalladas) en 14 celdas; tapa hundida hasta 460 unidades
-- Vista ribera: 63 llamadas, 1309072 triángulos; matas de caña 0 de dosel y 0 de borde (0 detalladas) en 0 celdas; tapa hundida hasta 0 unidades
-- Especies en nivel «cerca» a escala de finca: ceiba 3, guamo 71; a escala de planta: saman 77, seco 208, ceiba 34, ribereno 136, guadua 40, guamo 434, cafeto 1416, platano 1322, citrico 121, mango 102, era 40, maiz 57, leucaena 170
+- Vista finca: 65 llamadas, 1203192 triángulos; matas de caña 15134 de dosel y 5054 de borde (0 detalladas) en 31 celdas; tapa hundida hasta 460 unidades
+- Vista planta: 70 llamadas, 1410804 triángulos; matas de caña 4299 de dosel y 1382 de borde (2202 detalladas) en 19 celdas; tapa hundida hasta 460 unidades
+- Vista liviano: 55 llamadas, 600712 triángulos; matas de caña 0 de dosel y 0 de borde (0 detalladas) en 0 celdas; tapa hundida hasta 0 unidades
+- Vista cana: 65 llamadas, 1529967 triángulos; matas de caña 13612 de dosel y 4053 de borde (1764 detalladas) en 38 celdas; tapa hundida hasta 460 unidades
+- Vista suelo: 72 llamadas, 1301188 triángulos; matas de caña 2603 de dosel y 814 de borde (1345 detalladas) en 14 celdas; tapa hundida hasta 460 unidades
+- Vista ribera: 64 llamadas, 1312350 triángulos; matas de caña 0 de dosel y 0 de borde (0 detalladas) en 0 celdas; tapa hundida hasta 0 unidades
+- Especies en nivel «cerca» a escala de finca: ceiba 3, guamo 71; a escala de planta: saman 77, seco 211, ceiba 34, ribereno 136, guadua 41, guamo 434, cafeto 1416, platano 1322, citrico 121, mango 102, era 40, maiz 57, leucaena 170
 - Capturas: `capturas/cana-cerca.jpg`, `capturas/cana-suelo.jpg`, `capturas/vegetacion-ribera.jpg`
 
 ## Fincas
@@ -114,11 +114,11 @@
 ## Lote y corte de suelo
 
 - Plantas: maiz 72, frijol 42, guamo 9, platano 26, cafeto 242, cana 420
-- P03 organismo: nivel organismo; resaltadas maiz 0, frijol 0, guamo 0, platano 0, cafeto 1, cana 0; cámara a 24 (desvío 0.00); detalle cerca; rótulos de nivel 1, marcadores de interacción 0; anillo sí, contorno de los lotes no, lindero de la finca no; panel de interacciones oculto; rótulos sobre la interfaz 0, fuera 0; 33 llamadas, 750268 triángulos
-- P03 poblacion: nivel poblacion; resaltadas maiz 0, frijol 0, guamo 0, platano 0, cafeto 242, cana 420; cámara a 95 (desvío 0.00); detalle cerca; rótulos de nivel 2, marcadores de interacción 0; anillo no, contorno de los lotes no, lindero de la finca no; panel de interacciones oculto; rótulos sobre la interfaz 0, fuera 0; 37 llamadas, 1114835 triángulos
-- P03 comunidad: nivel comunidad; resaltadas maiz 72, frijol 42, guamo 9, platano 26, cafeto 242, cana 420; cámara a 125 (desvío 0.00); detalle cerca; rótulos de nivel 2, marcadores de interacción 6; anillo no, contorno de los lotes sí, lindero de la finca no; panel de interacciones 6; rótulos sobre la interfaz 0, fuera 0; 39 llamadas, 1222405 triángulos
-- P03 ecosistema: nivel ecosistema; resaltadas maiz 72, frijol 42, guamo 9, platano 26, cafeto 242, cana 420; cámara a 620 (desvío 0.00); detalle lejos; rótulos de nivel 1, marcadores de interacción 0; anillo no, contorno de los lotes no, lindero de la finca sí; panel de interacciones oculto; rótulos sobre la interfaz 0, fuera 0; 47 llamadas, 1010142 triángulos
-- P07: corte visible sí, en su lugar sí (base 3.5 sobre el terreno); rótulos 9 de 9; materia orgánica cana «de 2 % (1994) a 4 %», bosque «4,2 %»; rótulos sobre la interfaz 0, fuera 0; 63 llamadas, 1837566 triángulos
+- P03 organismo: nivel organismo; resaltadas maiz 0, frijol 0, guamo 0, platano 0, cafeto 1, cana 0; cámara a 24 (desvío 0.00); detalle cerca; rótulos de nivel 1, marcadores de interacción 0; anillo sí, contorno de los lotes no, lindero de la finca no; panel de interacciones oculto; rótulos sobre la interfaz 0, fuera 0; 33 llamadas, 753872 triángulos
+- P03 poblacion: nivel poblacion; resaltadas maiz 0, frijol 0, guamo 0, platano 0, cafeto 242, cana 420; cámara a 95 (desvío 0.00); detalle cerca; rótulos de nivel 2, marcadores de interacción 0; anillo no, contorno de los lotes no, lindero de la finca no; panel de interacciones oculto; rótulos sobre la interfaz 0, fuera 0; 37 llamadas, 1098791 triángulos
+- P03 comunidad: nivel comunidad; resaltadas maiz 72, frijol 42, guamo 9, platano 26, cafeto 242, cana 420; cámara a 125 (desvío 0.00); detalle cerca; rótulos de nivel 2, marcadores de interacción 6; anillo no, contorno de los lotes sí, lindero de la finca no; panel de interacciones 6; rótulos sobre la interfaz 0, fuera 0; 39 llamadas, 1220909 triángulos
+- P03 ecosistema: nivel ecosistema; resaltadas maiz 72, frijol 42, guamo 9, platano 26, cafeto 242, cana 420; cámara a 620 (desvío 0.00); detalle lejos; rótulos de nivel 1, marcadores de interacción 0; anillo no, contorno de los lotes no, lindero de la finca sí; panel de interacciones oculto; rótulos sobre la interfaz 0, fuera 0; 47 llamadas, 1010598 triángulos
+- P07: corte visible sí, en su lugar sí (base 3.5 sobre el terreno); rótulos 9 de 9; materia orgánica cana «de 2 % (1994) a 4 %», bosque «4,2 %»; rótulos sobre la interfaz 0, fuera 0; 63 llamadas, 1829886 triángulos
 - Corte oculto en P06 (con sus paneles): sí; visible con la escala de suelo: sí
 - Vuelos del descenso: P03.0→P03.1 70 u, razón 1.85; P03.1→P03.2 31 u, razón 1.99; P03.2→P03.3 495 u, razón 1.92; P03.3→P04.0 537 u, razón 1.97; P06.0→P07.0 307 u, razón 1.79 (máximo 4)
 - Capturas: `capturas/lote-niveles.jpg`, `capturas/suelo-corte.jpg`
@@ -161,6 +161,21 @@
 - Presupuesto gráfico por capa, triángulos y llamadas (tope 50000 triángulos): P13: lindero_territorio 5712 y 2; figuras_territoriales 8140 y 12; actores 0 y 6. P18: mercados 0 y 1; limites_administrativos 14280 y 4. P20: mercados 0 y 1; red_mercados 7728 y 4; poligono_red 18942 y 4; spg 3024 y 5; limites_administrativos 14280 y 4. P21: mercados 0 y 1; red_mercados 7728 y 4; spg 3024 y 5; actores 0 y 6; vinculos_actores 7056 y 9; segundo paso: mercados 0 y 1; actores 0 y 6; proximidades 2688 y 5; compras_publicas 1344 y 5
 - Capturas: `capturas/actores-P13.jpg`, `capturas/actores-P18.jpg`, `capturas/actores-P20.jpg`, `capturas/actores-P21-1.jpg`, `capturas/actores-P21-2.jpg`
 
+## Lentes, capa histórica y vista S1 (etapa 11.a)
+
+| Paso de P14 | Capa de la lente | Ficha | Contraste | Rótulos | Triángulos | Llamadas |
+|---|---|---|---|---|---|---|
+| L1 | sí | sí | sí | 4 (0 encimados) | 1257742 | 42 |
+| L2 | sí | sí | sí | 4 (0 encimados) | 1310158 | 45 |
+| L3 | sí | sí | sí | 3 (0 encimados) | 1257550 | 43 |
+| L4 | sí | sí | sí | 5 (0 encimados) | 1261658 | 51 |
+| contraste | sí | sí | sí | 5 (0 encimados) | 1261658 | 51 |
+
+- Cambio de lente: estado y ficha nuevos en 3 ms tras la tecla (máximo 1000); sin vuelo de cámara entre lentes: sí; las capas entran con un fundido de 0,8 s
+- Capa histórica: 1957 (huella 51ec54fe, cultivos anuales en la leyenda); 1986 (huella 62777690, cultivos anuales en la leyenda); hoy (huella 95ef03bf); coberturas distintas por año: sí
+- Vista S1 (P17): escenario S1; 3 arcos hacia fuera de la maqueta, 35 partículas; 3 rótulos; 1254526 triángulos y 42 llamadas en el cuadro
+- Capturas: `capturas/lentes-L1.jpg`, `capturas/lentes-L2.jpg`, `capturas/lentes-L3.jpg`, `capturas/lentes-L4.jpg`, `capturas/lentes-contraste.jpg`, `capturas/historia-1957.jpg`, `capturas/historia-1986.jpg`, `capturas/s1-conocimiento.jpg`
+
 ## Teoría de cambio (etapas 10.a, 10.b.a y 10.b.b)
 
 - Reglas (contenido/condiciones.json, 1024 combinaciones de condiciones): S0 704, S1 128, S2 180, S3 12; condiciones mínimas por escenario: S0 0, S1 2, S2 3, S3 7
@@ -169,11 +184,11 @@
 | Preajuste | Condiciones | Escenario | Capas derivadas | Rótulos de escena | Triángulos | Llamadas |
 |---|---|---|---|---|---|---|
 | S0 | ninguna | S0 («S0 · Situación de partida») | ninguna | 3 | 1267798 | 44 |
-| S1 | C3, C6 | S1 («S1 · Escalamiento vertical») | actores_efecto, flujos_conocimiento | 3 | 1267798 | 47 |
+| S1 | C3, C6 | S1 («S1 · Escalamiento vertical») | actores_efecto, flujos_conocimiento | 6 | 1268806 | 50 |
 | S2 | C3, C4, C5, C6, C7 | S2 («S2 · Territorio de la red») | actores_efecto, mercados, red_mercados, spg, poligono_red | 5 | 1394428 | 60 |
 | S3 | C1, C2, C3, C4, C5, C6, C7, C8, C9, C10 | S3 («S3 · Escenario de referencia») | detonantes, actores_efecto, mercados, red_mercados, spg, poligono_red, eep, flujos_nutrientes, compras_publicas | 7 | 2192632 | 75 |
 
-- Diferencia entre capturas de los preajustes (fracción de la maqueta que cambia; mínimo 2 %): S0 y S1 4.7 %; S0 y S2 42.8 %; S0 y S3 56.4 %; S1 y S2 44.3 %; S1 y S3 55.3 %; S2 y S3 38.1 %; coberturas distintas en todos los pares: sí
+- Diferencia entre capturas de los preajustes (fracción de la maqueta que cambia; mínimo 2 %): S0 y S1 7.4 %; S0 y S2 42.8 %; S0 y S3 56.3 %; S1 y S2 45.1 %; S1 y S3 55.9 %; S2 y S3 38.2 %; coberturas distintas en todos los pares: sí
 - Condición sola: escenario de base en 10 de 10; aviso con la condición que falta en 10 de 10 (C1 · Falta C5; C2 · Falta C5; C3 · Falta C9; C4 · Faltan C5 y C7; C5 · Faltan C7 y (C4 o C6); C6 · Faltan C5 y C7; C7 · Faltan C5 y (C4 o C6); C8 · Faltan C5 y C7; C9 · Falta C3; C10 · Falta C5)
 - Panel: dentro de la ventana y sin cortes en los 4 preajustes: sí; letra mínima 1.00 rem; botonera oculta con el panel abierto: sí
 - Carga directa con `#c=`: C3, C6 deja S1: sí; un segundo clic desactiva y borra `c` del hash: sí
@@ -216,20 +231,20 @@
 | C9+C3 | conectores_externos | — | — | 3 (0 encimados) | 2544 | 2 |
 
 - Capas derivadas encendidas y visibles en 12 de 12 casos; rótulos sin encimarse y 7 como máximo: sí
-- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.006328 y llega a 1: sí; al apagar, sigue visible con opacidad 1 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
+- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.0098 y llega a 1: sí; al apagar, sigue visible con opacidad 0.9998 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
 - Capturas: `capturas/efectos-islas.jpg`, `capturas/efectos-corredor.jpg`, `capturas/efectos-actores.jpg`
 
 ## Luz de diorama y legibilidad (1920×1080)
 
 - Efectos: oclusión ambiental sí, miniatura sí (intensidades 1 y 1; MSAA 4), viento sí (reloj quieto en la verificación: sí), sombra sí (PCF, radio 3, intensidad 0.85, mapa 2048)
 - Vista general: 43 llamadas de dibujo (máximo 200), 1.36 millones de triángulos
-- Vista finca: 48 llamadas de dibujo (máximo 200), 1.19 millones de triángulos
+- Vista finca: 49 llamadas de dibujo (máximo 200), 1.20 millones de triángulos
 - Vista planta: 54 llamadas de dibujo (máximo 200), 1.40 millones de triángulos
 - Vista suelo: 56 llamadas de dibujo (máximo 200), 1.34 millones de triángulos
 - Captura igual tras seis cuadros más: sí; viento visible con el reloj en 1,3 s: sí; vuelve con el reloj en 0: sí
 - Tecla M: miniatura no tras pulsarla, la imagen cambia sí, vuelve igual sí
 - Calidad liviana: oclusión no, miniatura no, viento no, sombra no, matas de caña 0; 36 llamadas; al salir, igual a la referencia: sí
-- Textos revisados: 374 en P01, P03 paso 2, P04 paso 1, P06, P07, P13, P14 paso 2, P22; letra mínima 24.0 px (mínimo 24); contraste mínimo 6.48 (mínimo 4.5); sin fondo propio: 0
+- Textos revisados: 362 en P01, P03 paso 2, P04 paso 1, P06, P07, P13, P14 paso 2, P22; letra mínima 24.0 px (mínimo 24); contraste mínimo 6.48 (mínimo 4.5); sin fondo propio: 0
 - Excepciones (marca de borrador): «borrador» 16.8 px
 - Filtros sobre la interfaz: 0; lienzo fuera de la interfaz: sí
 - Captura: `capturas/luz-finca.jpg`
@@ -241,11 +256,11 @@ Triángulos por cuadro con la cámara quieta (todas las pasadas; la sombra no se
 | Vista | Línea base | Ahora | Límite | Llamadas | Instancias de vegetación | Matas de caña dibujadas (del cupo) | Sombra fija igual a la recalculada |
 |---|---|---|---|---|---|---|---|
 | General (P01) | 1,93 M | 1,25 M (65 %) | 1,3 M | 39 | 17180 | 0 (0) | sí |
-| Finca faro (P06) | 3,71 M | 1,24 M (33 %) | 2,8 M | 48 | 2162 | 18412 (23119) | sí |
-| Lote (P03, comunidad) | 5,3 M | 1,22 M (23 %) | 3 M | 39 | 1074 | 1222 (3516) | sí |
-| Suelo (P07) | 5,42 M | 1,84 M (34 %) | 3,5 M | 63 | 7359 | 6001 (10699) | sí |
+| Finca faro (P06) | 3,71 M | 1,24 M (33 %) | 2,8 M | 49 | 2169 | 18412 (23119) | sí |
+| Lote (P03, comunidad) | 5,3 M | 1,22 M (23 %) | 3 M | 39 | 1075 | 1222 (3516) | sí |
+| Suelo (P07) | 5,42 M | 1,83 M (34 %) | 3,5 M | 63 | 7306 | 6001 (10699) | sí |
 
-- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 4,0 s (3 cuadros del navegador)
+- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 3,1 s (3 cuadros del navegador)
 - Los cuadros por segundo reales se miden en el equipo de la prueba con la tecla R (sin tope mientras el medidor está visible).
 
 ## Calidad
@@ -255,9 +270,9 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 | Vista | Alta | Media | Liviana |
 |---|---|---|---|
 | General (P01) | 1,25 M, 39 llamadas, 0 matas | 1,25 M, 35 llamadas, 0 matas | 0,89 M, 35 llamadas, 0 matas |
-| Finca faro (P06) | 1,24 M, 48 llamadas, 23119 matas | 0,69 M, 44 llamadas, 899 matas | 0,57 M, 35 llamadas, 0 matas |
+| Finca faro (P06) | 1,24 M, 49 llamadas, 23119 matas | 0,69 M, 45 llamadas, 899 matas | 0,57 M, 35 llamadas, 0 matas |
 | Lote (P03, comunidad) | 1,22 M, 39 llamadas, 3516 matas | 1,19 M, 35 llamadas, 3516 matas | 0,57 M, 33 llamadas, 0 matas |
-| Suelo (P07) | 1,84 M, 63 llamadas, 10699 matas | 1,62 M, 59 llamadas, 6728 matas | 0,67 M, 41 llamadas, 0 matas |
+| Suelo (P07) | 1,83 M, 63 llamadas, 10699 matas | 1,61 M, 59 llamadas, 6728 matas | 0,66 M, 41 llamadas, 0 matas |
 
 - Calidad alta: efectos oclusión, miniatura, sombra, viento; 17180 instancias de vegetación en la vista general; radio de la caña cercana en P07 460; indicador «Parada 7 de 26»; hash `calidad=null`
 - Calidad media: efectos sombra, viento; 17180 instancias de vegetación en la vista general; radio de la caña cercana en P07 230; indicador «Parada 7 de 26 · Calidad media»; hash `calidad=media`
@@ -265,8 +280,8 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Tecla V: recorre los tres niveles sí; al volver a la alta, imagen igual a la inicial: sí
 - Pantalla densa (dos píxeles por punto): relación de píxeles 1,5 (alta), 1 (media), 1 (liviana)
 - Hash: `#p=P07&captura=1&calidad=media`; tras la recarga, calidad media y detección inactiva; cambio manual de `#calidad=` aplicado: sí; carga directa con `#calidad=liviana`: liviana
-- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 2 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
-- Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,5 cuadros por segundo en 3 cuadros (umbral 0.001); calidad alta; aviso: ninguno
+- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,7 cuadros por segundo en 3 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
+- Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,6 cuadros por segundo en 3 cuadros (umbral 0.001); calidad alta; aviso: ninguno
 - Detección con la tecla V durante la medida: cancelada; calidad media
 - En la verificación automática, sin `#deteccion=`: detección inactiva. Los cuadros por segundo de la detección corresponden a un equipo sin tarjeta gráfica.
 - Aviso de carga: «Cargando…» visible antes de `escenario:listo` (cuadros del navegador con el aviso a la vista: 1); oculto al quedar lista: sí
@@ -276,7 +291,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1920×1080 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 2670 ms hasta `escenario:listo`
+- Carga: sí, 2735 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 55; triángulos: 1925730; relación de píxeles: 1
@@ -287,7 +302,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Recorrido de paradas (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 6888 ms hasta `escenario:listo`
+- Carga: sí, 5731 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -298,7 +313,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Transiciones (vista compilada, sin #captura)
 
 - Dirección: `http://localhost:4317/#p=P05&paso=2`
-- Carga: sí, 2586 ms hasta `escenario:listo`
+- Carga: sí, 2344 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 74; triángulos: 2792858; relación de píxeles: 1
@@ -309,10 +324,10 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1280×720 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P14&paso=2&captura=1`
-- Carga: sí, 6991 ms hasta `escenario:listo`
+- Carga: sí, 7114 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
+- Llamadas de dibujo: 43; triángulos: 1257550; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Avisos de consola (no bloquean): ninguno
@@ -321,11 +336,11 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 
 - Paradas por hash (`#p=ID&captura=1`): cargan 26 de 26; ficha correcta 26; con fuente 26; cámara en su lugar 26; escala 26
 - Capturas: `capturas/paradas/P01.jpg` a `P26.jpg`
-- Flechas, espacio y Av Pág/Re Pág (40 estados con pasos): adelante sí; atrás sí
+- Flechas, espacio y Av Pág/Re Pág (41 estados con pasos): adelante sí; atrás sí
 - Teclas: 0 a 6 sí; O sí; H sí; V sí
 - Tecla C: sí, `"camara": { "ancla": "F2", "distancia": 640, "azimut": -47, "elevacion": 33, "duracion": 2.5 }`; desvío al aplicarlo 0
 - Botonera: sí; clic en una finca: sí
-- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 3 s (intervalo máximo entre cuadros 0.7 s); botonera declarada 2 s, medida 2.46 s (intervalo máximo entre cuadros 0.83 s); doble clic en modo libre declarada 1.6 s, medida 2.21 s (intervalo máximo entre cuadros 1.13 s); correctas sí
+- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.88 s (intervalo máximo entre cuadros 0.65 s); botonera declarada 2 s, medida 2.19 s (intervalo máximo entre cuadros 0.7 s); doble clic en modo libre declarada 1.6 s, medida 2.09 s (intervalo máximo entre cuadros 1.05 s); correctas sí
 - Modo libre: correcto sí; captura `capturas/libre.jpg`
   - Doble clic: en el recorrido sin efecto sí; fuera de la maqueta sin efecto sí; vuelo al punto sí (error 1.1, distancias 2500 → 1250 → 625, duración 1.5 s)
   - Marcha con W: 328.1 unidades, dirección 1, salto 0.26, detenida sí, cámara a 389.1 o más sobre el relieve, dentro sí
@@ -333,14 +348,14 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
   - Borde (Mayús + A, 30 s): dentro sí; holgura final 0; salto 0.27; cámara a 382.3 o más sobre el relieve
   - Cámara bajo el relieve: -42.9 → 6 en el primer cuadro → 14 (sí)
   - Botonera desde el objetivo actual sí; tecla O de vuelta a la parada sí
-- Trayectorias muestreadas: 39 tramos (26 con movimiento); razón máxima entre paso mayor y paso medio 2.59 (límite 4); extremos exactos sí
+- Trayectorias muestreadas: 40 tramos (26 con movimiento); razón máxima entre paso mayor y paso medio 2.59 (límite 4); extremos exactos sí
 - Hash directo `#p=P14&paso=2`: sí
-- Fichas a 1280×720: legibles 26 de 26 (sin desborde, dentro de la ventana, sin superposición, letra ≥ 16 px); letra mínima 16 px; ficha más alta P14 (488 px de 720); captura `capturas/ficha-1280.png`
+- Fichas a 1280×720: legibles 26 de 26 (sin desborde, dentro de la ventana, sin superposición, letra ≥ 16 px); letra mínima 16 px; ficha más alta P14 (509 px de 720); captura `capturas/ficha-1280.png`
 
 ## Vista del presentador (dos pestañas del mismo navegador)
 
 - Dirección: `http://localhost:4317/presentador.html`
-- Conexión con la vista principal: sí, 106 ms
+- Conexión con la vista principal: sí, 85 ms
 - Pruebas de sincronía y cronómetro: 25 de 25 correctas
   - sí: estado inicial P01 en las dos vistas
   - sí: botón Siguiente del presentador mueve la principal a P02
@@ -376,8 +391,8 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Respaldo en imágenes (file://, sin servidor y sin red)
 
 - Dirección: `respaldo/index.html`
-- Carga: sí, 43 ms
-- Imágenes: 44 de 44 cargan (1920×1080); estados del recorrido: 44
+- Carga: sí, 52 ms
+- Imágenes: 45 de 45 cargan (1920×1080); estados del recorrido: 45
 - Teclado (flechas, Fin, tecla 3, hash): sí
 - Contenido igual al de la generación: sí
 - Errores de consola: ninguno
@@ -400,4 +415,4 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
   - redmac (falta)
   - ley2294 (falta)
   - al012023 (falta)
-- Pendientes de fuente: 65 localizadores y 24 datos (`pendientes-de-fuente.md`)
+- Pendientes de fuente: 60 localizadores y 23 datos (`pendientes-de-fuente.md`)
