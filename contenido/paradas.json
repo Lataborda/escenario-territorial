@@ -3,19 +3,43 @@
   "duracion_total": 40,
   "ensayo_objetivo": 36,
   "tolerancia_minutos": 1,
+  "aviso_previo_minutos": 0.5,
   "nota": "Las paradas con «saltable» se recortan si el ensayo excede 36 minutos (decisión D6). Los «pasos» de una parada avanzan solo por acción del presentador.",
   "ficha_sesion": {
     "decision": "D4",
     "estado_texto": "borrador",
+    "titulo": "Ficha de sesión",
     "curso": "Agroecología y territorio (curso hipotético de posgrado)",
     "nivel": "Posgrado: maestría y doctorado",
     "sesion": "Transición hacia sistemas alimentarios agroecológicos: del agroecosistema al territorio",
-    "pregunta_orientadora": "¿Por qué la excelencia agroecológica en la finca no produce por sí sola transición territorial?",
+    "pregunta_orientadora": "¿Por qué la excelencia predial no produce por sí sola transición territorial?",
     "resultado_aprendizaje": "Al finalizar la sesión, el estudiante explica qué procesos de la transición exigen escalas supraprediales, distingue agroecosistema mayor y territorio por el límite y el sujeto de decisión, e identifica en un territorio concreto las condiciones de territorialización ausentes.",
     "evaluacion": "Tarea auténtica: diagnóstico de un territorio en dos páginas y defensa oral de cinco minutos.",
     "prerrequisitos": "Ecología de agroecosistemas y fundamentos de sistemas alimentarios.",
+    "campos": [
+      { "clave": "curso", "rotulo": "Curso" },
+      { "clave": "nivel", "rotulo": "Nivel" },
+      { "clave": "sesion", "rotulo": "Sesión" },
+      { "clave": "pregunta_orientadora", "rotulo": "Pregunta orientadora" },
+      { "clave": "resultado_aprendizaje", "rotulo": "Resultado de aprendizaje" },
+      { "clave": "evaluacion", "rotulo": "Evaluación" },
+      { "clave": "prerrequisitos", "rotulo": "Prerrequisitos" }
+    ],
     "fuentes": ["res356:art. 11", "resumenes:ESTRATEGIA §11"],
     "verificar": ["Curso hipotético y prerrequisitos redactados sin Alejandro en la sesión en la nube (decisión D4)."]
+  },
+  "tarea": {
+    "estado_texto": "borrador",
+    "titulo": "Tarea auténtica",
+    "consigna": [
+      "Elijan un territorio.",
+      "Diagnostiquen en qué nivel está su sistema productivo dominante.",
+      "Identifiquen qué mecanismo de territorialización está ausente.",
+      "Propongan un instrumento de la Política Pública de Agroecología (Res. 331 de 2024) que lo active, y con qué actores del territorio lo construirían."
+    ],
+    "producto": "Dos páginas y defensa oral de cinco minutos.",
+    "fuentes": ["resumenes:ESTRATEGIA §11"],
+    "nota": "Consigna de RESUMEN-ESTRATEGIA, §11, con el ajuste A13 del 2026-11-22 («y con qué actores del territorio lo construirían»). «Política 0331» se escribe con el nombre de la política (Res. 331 de 2024) y «Dos páginas + defensa oral de 5 minutos» como la evaluación de la ficha de sesión."
   },
   "momentos": [
     { "id": "M0", "nombre": "Encuadre", "meta": 3, "escala": "territorio", "escenarios": ["S0"] },
@@ -32,12 +56,12 @@
       "momento": "M0",
       "minutos": 1.5,
       "saltable": false,
-      "titulo": "Ficha de sesión",
+      "titulo": "Ficha y secuencia de la sesión",
       "escala": "territorio",
-      "camara": { "ancla": "general", "distancia": 2500, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
+      "camara": { "ancla": "general", "distancia": 3300, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
       "estado": { "escenario": "S0", "capas": ["ficha_sesion"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
-      "ficha": "Sesión de posgrado (maestría y doctorado). Resultado de aprendizaje: explicar qué procesos de la transición exigen escalas supraprediales, distinguir agroecosistema mayor y territorio por el límite y el sujeto de decisión, e identificar en un territorio concreto las condiciones de territorialización ausentes. Evaluación: tarea auténtica con diagnóstico territorial.",
-      "notas": "Abrir sobre la vista aérea. Presentar curso, nivel, resultado de aprendizaje, evaluación y prerrequisitos según la ficha de sesión. La maqueta es la herramienta pedagógica de la clase.",
+      "ficha": "Siete momentos en 40 minutos: encuadre (3), agroecosistema y estructura (6), procesos supraprediales (7), cambio de objeto (8), territorialización (8), medición (5) y cierre (3). La maqueta acompaña cada momento con su escala dominante, del suelo a la región.",
+      "notas": "Abrir sobre la vista aérea. Presentar curso, nivel, resultado de aprendizaje, evaluación y prerrequisitos en el panel de la izquierda; la ficha resume la secuencia de momentos. La maqueta es la herramienta pedagógica de la clase.",
       "fuentes": ["res356:art. 11", "resumenes:ESTRATEGIA §11"],
       "estado_texto": "borrador"
     },
@@ -50,8 +74,8 @@
       "escala": "territorio",
       "camara": { "ancla": "general", "distancia": 2500, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
       "estado": { "escenario": "S0", "capas": ["pregunta_detonante", "rotulos_zonas"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
-      "ficha": "¿Por qué la excelencia agroecológica en la finca no produce por sí sola transición territorial? En Colombia, 61.435,70 ha de 4.617.116 ha del área agrícola están en producción alternativa (1,33 %). El país cuenta con 104 escuelas agroecológicas: Cauca 16, Valle del Cauca 10, Nariño 8.",
-      "notas": "Formular la pregunta y dejarla abierta hasta el cierre. Recorrer con la mirada el plano de caña, la ladera y los mercados. Las cifras provienen de la Res. 331 de 2024, con base en ENA 2019 y MADR-AICD 2023.",
+      "ficha": "En Colombia, 61.435,70 ha de 4.617.116 ha del área agrícola están en producción alternativa (1,33 %). El país cuenta con 104 escuelas agroecológicas: Cauca 16, Valle del Cauca 10, Nariño 8.",
+      "notas": "Formular la pregunta orientadora, que queda arriba en pantalla, y dejarla abierta hasta el cierre. Recorrer con la mirada el plano de caña, la ladera y los mercados. Las cifras provienen de la Res. 331 de 2024, con base en ENA 2019 y MADR-AICD 2023.",
       "fuentes": ["res331:verificar"],
       "verificar": ["Página de la Res. 331 de 2024 con el área en producción alternativa (61.435,70 ha de 4.617.116 ha) y el conteo de escuelas agroecológicas por departamento."],
       "estado_texto": "borrador"
@@ -350,9 +374,15 @@
       "escala": "territorio",
       "camara": { "ancla": "general", "distancia": 3100, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
       "estado": { "escenario": "S0", "capas": ["mercados", "limites_administrativos", "teoria_cambio"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "actividad" },
-      "ficha": "¿Qué tuvo que ocurrir para que siete mercados que no se hablaban se volvieran una red? Activen las condiciones una por una y observen el efecto en la maqueta. Cuando una condición activa no produce efecto territorial, la maqueta indica qué condición falta.",
-      "notas": "Los estudiantes proponen condiciones y el presentador las activa. Las reglas son didácticas y carecen de calibración empírica; decirlo al jurado.",
-      "fuentes": ["zollet:§4"],
+      "ficha": "Activen las condiciones una por una y observen el efecto en la maqueta. Cuando una condición activa no produce efecto territorial, la maqueta indica qué condición falta.",
+      "notas": "Los estudiantes proponen condiciones y el presentador las activa desde su vista (preajustes, interruptores y «Activar la siguiente», con la secuencia sugerida). Respuesta esperada: la red aparece con organización social (C5) y mercados favorables (C7), junto con campesino a campesino (C4) o alianzas externas (C6) (regla V3). Las prácticas eficaces solas (C3) dejan fincas como islas; los mercados sin organización quedan aislados. Demostración final: desde el preajuste S3, apagar C8; el territorio vuelve a S2 y la red permanece, porque la regla de S3 exige C8 y la de S2 no. Las reglas son didácticas y carecen de calibración empírica; decirlo al jurado.",
+      "fuentes": ["zollet:§4", "mieryteran:pp. 644 a 654"],
+      "actividad": {
+        "rotulo": "Actividad",
+        "pregunta": "¿Qué tuvo que ocurrir para que siete mercados que no se hablaban se volvieran una red?",
+        "secuencia": ["C3", "C7", "C5", "C4", "C6", "C1", "C2", "C9", "C10", "C8"],
+        "nota": "Secuencia sugerida para la activación progresiva desde la vista del presentador: prácticas eficaces solas (islas), mercados sin organización (aislados), organización (falta C4 o C6), campesino a campesino (S2, red) y el resto hasta S3 con C8 al final. Los estudiantes pueden proponer otro orden."
+      },
       "estado_texto": "borrador"
     },
     {
@@ -456,11 +486,11 @@
       "saltable": false,
       "titulo": "Tarea auténtica y retorno a la pregunta",
       "escala": "territorio",
-      "camara": { "ancla": "general", "distancia": 2500, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
+      "camara": { "ancla": "general", "distancia": 3100, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
       "estado": { "escenario": "S3", "capas": ["tarea", "pregunta_detonante"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
-      "ficha": "Tarea: «Elijan un territorio. Diagnostiquen en qué nivel está su sistema productivo dominante, identifiquen qué mecanismo de territorialización está ausente, y propongan un instrumento de la Política 0331 que lo active. Dos páginas + defensa oral de 5 minutos.» ¿Por qué la excelencia agroecológica en la finca no produce por sí sola transición territorial?",
-      "notas": "Volver a la pregunta detonante con la maqueta en S3 y cerrar con la tarea.",
-      "fuentes": ["resumenes:ESTRATEGIA §11"],
+      "ficha": "Con las prácticas eficaces solas (C3), la maqueta deja fincas como islas en la matriz. El escenario de referencia (S3) exige además organización social, mercados favorables, campesino a campesino o alianzas externas, políticas públicas, conectividad ecológica y gobernanza territorial: condiciones del territorio.",
+      "notas": "Volver a la pregunta orientadora, arriba en pantalla, con la maqueta en S3. Leer la tarea del panel de la izquierda, con los actores del territorio que construirían el instrumento.",
+      "fuentes": ["resumenes:ESTRATEGIA §11", "mieryteran:pp. 644 a 654"],
       "estado_texto": "borrador"
     }
   ]

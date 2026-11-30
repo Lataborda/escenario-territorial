@@ -219,9 +219,9 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
 | A8 | Elemento «economía circular y solidaria» y dimensión económica de TAPE | P23 | 11 |
 | A9 | Cierre de P25: la política fija un objetivo territorial y prevé instancias territoriales; el instrumento predial solo no lo alcanza | P25 | 11 |
 | A10 | Lente ④ con Giraldo y Rosset (2018), ahora en carpeta | P14 | 11.a (hecho) |
-| A11 | Pregunta orientadora con «excelencia predial» | `GUION.md` §1; P02; ficha de sesión | 12 |
-| A12 | Demostración en la actividad: desde S3, sin C8 el territorio vuelve a S2 y la red permanece | notas de P19 | 12 |
-| A13 | Tarea auténtica con «y con qué actores del territorio lo construirían» | P26 | 12 |
+| A11 | Pregunta orientadora con «excelencia predial» | `GUION.md` §1; P02; ficha de sesión | 12 (hecho) |
+| A12 | Demostración en la actividad: desde S3, sin C8 el territorio vuelve a S2 y la red permanece | notas de P19 | 12 (hecho) |
+| A13 | Tarea auténtica con «y con qué actores del territorio lo construirían» | P26 | 12 (hecho) |
 | A14 | Banco de respuestas para el jurado | notas del presentador; `respaldo/notas.md` | 14 |
 | O7 | Planta comunitaria o trapiche en la ladera frente al ingenio, en S2 y S3 | maqueta | opcional, solo con fuente |
 
@@ -704,7 +704,7 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
     - Vocabulario de la sección 6.3 en todas las fichas y notas nuevas.
 - Criterios de aceptación:
   - [x] Cambio de lente en un segundo o menos (11.a).
-  - [ ] Paradas P13 a P26 completas (P13 a P25 hechas en la 11.a, la 11.b y la 11.c; P26 queda para la etapa 12).
+  - [x] Paradas P13 a P26 completas (P13 a P25 hechas en la 11.a, la 11.b y la 11.c; P26 en la etapa 12).
   - [x] P13 con cuatro figuras territoriales y siete rótulos como máximo (11.b).
   - [x] Cero avisos de vocabulario de la sección 6.3 en `contenido/` (11.a; comprobado de nuevo en la 11.b y la 11.c).
 - División (2026-11-29, decisión de Alejandro):
@@ -728,9 +728,9 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
     - Notas de P19: demostración final de la actividad; desde el preajuste S3, al apagar C8 el territorio vuelve a S2 y la red permanece (la regla de S3 exige C8; la de S2, no).
     - Tarea auténtica de P26 con «y con qué actores del territorio lo construirían» (`GUION.md`, sección 8).
 - Criterios de aceptación:
-  - [ ] Recorrido M0 a M6 completo en un ensayo de 36 a 40 minutos.
-  - [ ] La actividad funciona solo desde la vista del presentador, sin tocar la vista compartida.
-  - [ ] Desde S3, apagar C8 deja S2 con la red visible (comprobación automática).
+  - [ ] Recorrido M0 a M6 completo en un ensayo de 36 a 40 minutos (ensayo de Alejandro; el guion suma 40 minutos y 37 sin las saltables).
+  - [x] La actividad funciona solo desde la vista del presentador, sin tocar la vista compartida (comprobación automática con dos pestañas: ningún clic en la vista principal).
+  - [x] Desde S3, apagar C8 deja S2 con la red visible (comprobación automática, desde el panel y desde el presentador).
 - Prompt de arranque: `Etapa 12 de PLAN.md. Sigue el protocolo de CLAUDE.md.`
 
 ## Etapa 13. Rendimiento y prueba en videoconferencia
