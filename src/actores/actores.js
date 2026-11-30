@@ -18,6 +18,7 @@ import { crearMarcadores } from './marcadores.js';
 import { crearDetonantes } from './detonantes.js';
 import { crearCorredor } from './corredor.js';
 import { crearLentes } from './lentes.js';
+import { crearBloqueo } from './bloqueo.js';
 import contenido from '../../contenido/actores.json';
 import { ESTILO } from './estilo.js';
 
@@ -45,6 +46,8 @@ export function crearActores({ altura, superficie, ancla }) {
     montar('detonantes', () => crearDetonantes({ nodos })),
     // Lentes de lectura del territorio (etapa 11.a, P14).
     montar('lentes', () => crearLentes({ superficie, altura, ancla })),
+    // Mecanismos de bloqueo del régimen (etapa 11.b, P15).
+    montar('mecanismos de bloqueo', () => crearBloqueo({ superficie, altura, ancla })),
     montar('enlaces', () => crearEnlaces({ nodos, superficie, altura })),
     montar('mercados', () => crearMercados({ nodos })),
     montar('marcadores de actores', () => crearMarcadores({ nodos })),

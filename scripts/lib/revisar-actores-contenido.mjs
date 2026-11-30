@@ -44,10 +44,10 @@ export function revisarActoresRed(datos) {
   const conocidos = (lista, donde) => {
     for (const e of lista ?? []) if (!escenarios.has(e)) errores.push(`${donde}: escenario desconocido «${e}»`);
   };
-  const rotulos = (lista, donde, existe) => {
+  const rotulos = (lista, donde, existe, maximo = MAXIMO_ROTULOS) => {
     for (const e of escenarios) {
       const n = (lista ?? []).filter((r) => !r.escenarios || r.escenarios.includes(e)).length;
-      if (n > MAXIMO_ROTULOS) errores.push(`${donde}: ${n} rótulos en ${e} (máximo ${MAXIMO_ROTULOS})`);
+      if (n > maximo) errores.push(`${donde}: ${n} rótulos en ${e} (máximo ${maximo})`);
     }
     for (const r of lista ?? []) {
       corto(r.titulo, `${donde} · ${r.id} (título)`);
@@ -98,7 +98,8 @@ export function revisarActoresRed(datos) {
   capa(red.marcadores?.capa, 'actores.json · red · marcadores');
   rotulos(red.marcadores?.rotulos, 'actores.json · red · marcadores', (r) => Boolean(nodos.get(r.en)?.actor));
 
-  // Figuras territoriales: genéricas (ancla, radio y posición propuesta) o sobre una finca.
+  // Figuras territoriales: genéricas (ancla con radio o con extensión [mínimo, máximo] en x y z, y posición
+  // propuesta) o sobre una finca. Un rótulo por figura como máximo (cuatro desde la etapa 11.b).
   const fincas = new Set(datos.fincas.fincas.map((f) => f.id));
   const figuras = new Set();
   capa(red.figuras?.capa, 'actores.json · red · figuras');
@@ -108,9 +109,13 @@ export function revisarActoresRed(datos) {
     if (!ESTILO[f.estilo]?.linea || !(ESTILO[f.estilo].relleno > 0)) errores.push(`${donde}: estilo desconocido «${f.estilo}»`);
     if (f.finca) {
       if (!fincas.has(f.finca)) errores.push(`${donde}: finca desconocida «${f.finca}»`);
-    } else if (!entidades.has(f.ancla) || !(f.radio > 0) || f.posicion !== 'propuesta') errores.push(`${donde}: figura sin finca ni ancla, radio y posición propuesta`);
+    } else {
+      const e = entidades.get(f.ancla);
+      const extension = Array.isArray(e?.x) && Array.isArray(e?.z);
+      if (!e || !(f.radio > 0 || extension) || f.posicion !== 'propuesta') errores.push(`${donde}: figura sin finca ni ancla, radio o extensión, y posición propuesta`);
+    }
   }
-  rotulos(red.figuras?.rotulos, 'actores.json · red · figuras', (r) => figuras.has(r.en));
+  rotulos(red.figuras?.rotulos, 'actores.json · red · figuras', (r) => figuras.has(r.en), Math.max(MAXIMO_ROTULOS, figuras.size));
 
   // Lindero resaltado de las fincas.
   capa(red.lindero?.capa, 'actores.json · red · lindero');

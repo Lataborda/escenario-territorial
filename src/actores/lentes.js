@@ -12,15 +12,19 @@ import { ESTILO } from './estilo.js';
 const ALTO_ROTULO = 20;
 const ALTO_POLIGONO = 1.8;
 
+const enPlano = ([u, v]) => ({ x: aMundoX(u), z: aMundoZ(v) });
+
+/** Sitio (x, z) de un rótulo: punto del plano, ancla «en» o punto medio de las anclas «entre». También en bloqueo.js. */
+export function sitioRotulo(r, ancla) {
+  if (r.punto) return enPlano(r.punto);
+  const anclas = (r.entre ?? [r.en]).map((id) => ancla(id));
+  if (anclas.some((a) => !a)) return null;
+  return { x: anclas.reduce((s, a) => s + a.x, 0) / anclas.length, z: anclas.reduce((s, a) => s + a.z, 0) / anclas.length };
+}
+
 /** superficie, altura y ancla: consultas del terreno. Devuelve una capa por lente con escena. */
 export function crearLentes({ superficie, altura, ancla }) {
-  const enPlano = ([u, v]) => ({ x: aMundoX(u), z: aMundoZ(v) });
-  const sitio = (r) => {
-    if (r.punto) return enPlano(r.punto);
-    const anclas = (r.entre ?? [r.en]).map((id) => ancla(id));
-    if (anclas.some((a) => !a)) return null;
-    return { x: anclas.reduce((s, a) => s + a.x, 0) / anclas.length, z: anclas.reduce((s, a) => s + a.z, 0) / anclas.length };
-  };
+  const sitio = (r) => sitioRotulo(r, ancla);
   return contenido.lentes
     .filter((l) => l.escena)
     .map((l) => {

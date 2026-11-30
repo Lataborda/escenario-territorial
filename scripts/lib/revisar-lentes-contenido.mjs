@@ -1,6 +1,8 @@
 // Lentes, capa histórica y flujos de conocimiento (etapa 11.a) en contenido/: capas conocidas, anclas de los rótulos,
-// puntos del plano, textos de la ficha de la lente y del contraste, y años con texto y fuente.
+// puntos del plano, textos de la ficha de la lente y del contraste, y años con texto y fuente. Etapa 11.b: mecanismos
+// de bloqueo de actores.json (cinco rótulos con título y texto, fincas, destino y proveedores del abastecimiento).
 const MAXIMO_ROTULOS = 7;
+const MECANISMOS = 5; // retornos crecientes de adopción (Magrini et al.)
 
 export function revisarLentes(datos) {
   const errores = [];
@@ -55,6 +57,24 @@ export function revisarLentes(datos) {
       if (!fuera) errores.push(`${donde} · ${d.id}: el destino debe quedar fuera de la maqueta`);
     }
     rotulos(k.rotulos, donde);
+  }
+  const b = datos.actores?.bloqueo;
+  if (b) {
+    const donde = 'actores.json · bloqueo';
+    capa(b.capa, donde);
+    if ((b.mecanismos ?? []).length !== MECANISMOS) errores.push(`${donde}: ${(b.mecanismos ?? []).length} mecanismos (se esperan ${MECANISMOS})`);
+    for (const m of b.mecanismos ?? []) if (!m.texto?.trim()) errores.push(`${donde} · ${m.id}: rótulo sin texto`);
+    rotulos(b.mecanismos, donde);
+    for (const f of b.fincas ?? []) if (!anclas.has(f)) errores.push(`${donde}: finca desconocida «${f}»`);
+    const ab = b.abastecimiento ?? {};
+    if (!anclas.has(ab.destino)) errores.push(`${donde}: destino del abastecimiento desconocido «${ab.destino}»`);
+    if (!(ab.proveedores ?? []).length) errores.push(`${donde}: sin proveedores`);
+    for (const p of ab.proveedores ?? []) {
+      const enPlano = [p.x, p.z].every((v) => typeof v === 'number' && v >= 0 && v <= 1);
+      if (p.ancla ? !anclas.has(p.ancla) : !enPlano || p.posicion !== 'propuesta') errores.push(`${donde} · ${p.id}: proveedor sin ancla conocida ni punto del plano con posición propuesta`);
+    }
+    if (!/ilustrativ/.test(b.nota ?? '')) errores.push(`${donde}: falta la nota de disposición ilustrativa`);
+    if (!b.fuentes?.length) errores.push(`${donde}: sin fuentes`);
   }
   return { errores, avisos: [] };
 }

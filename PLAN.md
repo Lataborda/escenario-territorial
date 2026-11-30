@@ -687,7 +687,7 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
 
 ## Etapa 11. Lentes, capa histórica y cierre
 
-- Tamaño: grande tras el ajuste del 2026-11-22; previsible división en 11.a (lentes, capa histórica y vista S1) y 11.b (ajustes de P13, P21, P23 y P25). Fuentes: sí, puntuales (Calle et al. 2022, §11.2 y §11.7; Res. 331; Decreto 1406 de 2023; Giraldo y Rosset 2018; Mottet et al. 2020; Wezel et al. 2020).
+- Tamaño: grande tras el ajuste del 2026-11-22; dividida en 11.a (lentes, capa histórica y vista S1), 11.b (P13, P15 y P21) y 11.c (P23, P24 y P25). Fuentes: sí, puntuales (Calle et al. 2022, §11.2 y §11.7; Res. 331; Decreto 1406 de 2023; Giraldo y Rosset 2018; Mottet et al. 2020; Wezel et al. 2020).
 - Objetivo: M3 a M6 recorribles (hito C).
 - Trabajo:
   - Lentes ① a ④ sobre la misma maqueta (resaltados, rótulos y polígonos propios), según `GUION.md`, sección 7.
@@ -705,13 +705,14 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
 - Criterios de aceptación:
   - [x] Cambio de lente en un segundo o menos (11.a).
   - [ ] Paradas P13 a P26 completas.
-  - [ ] P13 con cuatro figuras territoriales y siete rótulos como máximo.
+  - [x] P13 con cuatro figuras territoriales y siete rótulos como máximo (11.b).
   - [x] Cero avisos de vocabulario de la sección 6.3 en `contenido/` (11.a; se vuelve a comprobar en la 11.b).
 - División (2026-11-29, decisión de Alejandro):
   - 11.a (cerrada): P14, lentes ① a ④ con su capa (`lente_l1` a `lente_l4`, `src/actores/lentes.js`) y su ficha a la izquierda (`src/ui/lente.js`), y un quinto paso con el contraste del cierre (cita de Magrini et al. en traducción propia y tabla 1 de Giraldo y Rosset, cotejadas; A10). P16, capa histórica de 1957, 1986 y hoy, con un tipo de cobertura nuevo (cultivos anuales), cobertura por año (`src/coberturas/historia.js`) y ficha del año; 1986 con las cifras de Calle et al. (§11.2), el resto ilustrativo. P17, flujos de conocimiento desde la finca faro hacia fuera de la maqueta (`src/flujos/conocimiento.js`), que también ve el preajuste S1 de P19.
-  - 11.b (siguiente): P13 (zona de reserva campesina y campesinado sujeto de derechos, A5 y A6), P15 (mecanismos de bloqueo; la fuente de Magrini et al. ya está cotejada), P21 (A7), P23 (A8), P24 y P25 (IPPTA y cierre, A9). Si crece, 11.c.
-  - Criterios cumplidos en la 11.a: [x] cambio de lente en un segundo o menos; [x] cero avisos de vocabulario en `contenido/`. Los demás («P13 a P26 completas», «P13 con cuatro figuras») quedan para la 11.b.
-- Prompt de arranque: `Etapa 11.b de PLAN.md. Sigue el protocolo de CLAUDE.md.`
+  - 11.b (2026-11-30, al abrir la sesión, aprobada por Alejandro): P13 (zona de reserva campesina como cuarta figura y campesinado sujeto de derechos, A5 y A6), P15 (mecanismos de bloqueo con el abastecimiento del ingenio, `src/actores/bloqueo.js`) y P21 (organización de familias que transforma y vende, economía propia, A7). Las tres viven en la red de actores y comparten cotejo (Res. 331, Decreto 1406 de 2023, Magrini et al.).
+  - 11.c (siguiente): P23 (MESMIS y TAPE, con «economía circular y solidaria» y la dimensión económica, A8), P24 (registro de iniciativas) y P25 (objetivo territorial e IPPTA, con instancias territoriales, A9). Cotejos: Mottet et al. (2020), Wezel et al. (2020), principio 7, y Res. 331 (líneas 1.1, 1.6 y 2.2, art. 3, num. 3, art. 6 y art. 7).
+  - Criterios cumplidos en la 11.a: [x] cambio de lente en un segundo o menos; [x] cero avisos de vocabulario en `contenido/`. En la 11.b: [x] P13 con cuatro figuras territoriales y siete rótulos como máximo. «P13 a P26 completas» queda para la 11.c (P23 a P25) y la etapa 12 (P26).
+- Prompt de arranque: `Etapa 11.c de PLAN.md. Sigue el protocolo de CLAUDE.md.`
 
 ## Etapa 12. Ficha de sesión, actividad y tarea
 

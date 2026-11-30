@@ -1,8 +1,9 @@
 // Revisión de la red de actores (etapas 9.a y 9.b): mercados aislados en S0 (P18) y en red en S2 (P20), polígono del
 // territorio de la red a ambos lados del límite departamental y límites administrativos; lindero, figuras
 // territoriales y marcadores de actores sin enlaces en S0 (P13); enlaces de los cinco tipos de relación y, en el
-// segundo paso, proximidades y compras públicas (P21). Leyenda, rótulos y presupuesto gráfico de cada capa. Misma
-// página que revisar-procesos.mjs (#captura=1, 1600×900).
+// segundo paso, proximidades, compras públicas y economía propia (P21). Etapa 11.b: zona de reserva campesina como
+// cuarta figura (P13) y mecanismos de bloqueo con el abastecimiento del ingenio (P15). Leyenda, rótulos y presupuesto
+// gráfico de cada capa. Misma página que revisar-procesos.mjs (#captura=1, 1600×900).
 import path from 'node:path';
 import { ir, TOPE_TRIANGULOS } from './revisar-procesos.mjs';
 
@@ -11,7 +12,9 @@ const MAXIMO_ROTULOS = 7;
 const DE_RED = ['red_mercados', 'spg', 'poligono_red', 'vinculos_actores', 'proximidades', 'compras_publicas'];
 const TIPOS = ['comercio', 'garantia', 'conocimiento', 'semillas', 'gobernanza']; // PLAN, etapa 9
 const SIN_MARCADOR = 4; // actores sin nodo propio (contenido/actores.json, red.sin_marcador)
-const ACTORES = 18;
+const ACTORES = 19;
+const SOLO_RED = 1; // actores con nodo solo en S2 y S3 (organización de familias de la ladera, etapa 11.b)
+const MECANISMOS = 5; // mecanismos de retornos crecientes de adopción (Magrini et al.)
 
 // Cifras del cuadro, capas de actores, leyenda de la red y rótulos visibles.
 function leer() {
@@ -31,6 +34,7 @@ function leer() {
     capas: window.escenario.actores().capas,
     leyenda: visibles('.red .capas-entrada').map((x) => x.dataset.flujo),
     nota: visibles('.red .leyenda-nota')[0]?.textContent ?? '',
+    leyendaCoberturas: visibles('.leyenda').length > 0,
     columnaSobreFicha: visibles('.columna-derecha > *').map(caja).filter((r) => visibles('.ficha').map(caja).some((i) => cruzan(r, i))).length,
     rotulos: rotulos.map((x) => x.dataset.rotulo),
     enEscena: visibles('.rotulos-finca > *').length,
@@ -71,6 +75,11 @@ export async function revisarActores(pagina, { dirCapturas }) {
   r.limite = await medir(pagina);
   await foto('actores-P13.jpg');
 
+  // P15 (S0): mecanismos de bloqueo, lindero del predio cañero y abastecimiento del ingenio.
+  await ir(pagina, 'P15');
+  r.bloqueo = await medir(pagina);
+  await foto('bloqueo-P15.jpg');
+
   // P18 (S0): siete mercados sin enlaces; con las capas de la red forzadas, siguen sin enlaces ni polígono.
   await ir(pagina, 'P18');
   r.aislados = await medir(pagina);
@@ -110,13 +119,21 @@ export function fallasActores(r) {
     if (m.columnaSobreFicha) f.push(`${nombre}: ${m.columnaSobreFicha} paneles de la columna derecha cruzan la ficha`);
     if (!/ilustrativ/.test(m.nota)) f.push(`${nombre}: la leyenda no lleva la nota de disposición ilustrativa («${m.nota}»)`);
   };
-  const { limite: l, aislados: a, forzadas: z, red: d, sujeto: s, circuitos: c } = r;
+  const { limite: l, bloqueo: b, aislados: a, forzadas: z, red: d, sujeto: s, circuitos: c } = r;
 
   comun('Actores P13', l, 'S0');
   const { figuras_territoriales: fig, lindero_territorio: lin, actores: mar } = l.capas;
-  if (!fig.visible || fig.figuras.length !== 3 || !fig.sobreFinca.includes('F1')) f.push(`Actores P13: figuras territoriales ${fig.figuras.join(', ')} (se esperan tres, una sobre la finca faro)`);
+  if (!fig.visible || fig.figuras.length !== 4 || !fig.figuras.includes('zrc') || !fig.sobreFinca.includes('F1')) f.push(`Actores P13: figuras territoriales ${fig.figuras.join(', ')} (se esperan cuatro, con la zona de reserva campesina y una sobre la finca faro)`);
   if (!lin.visible || lin.fincas.length !== 4) f.push(`Actores P13: lindero resaltado en ${lin.fincas.length} fincas (se esperan cuatro)`);
-  if (!mar.visible || mar.actores.length !== ACTORES - SIN_MARCADOR) f.push(`Actores P13: ${mar.actores.length} actores con marcador (se esperan ${ACTORES - SIN_MARCADOR})`);
+  if (!mar.visible || mar.actores.length !== ACTORES - SIN_MARCADOR - SOLO_RED) f.push(`Actores P13: ${mar.actores.length} actores con marcador (se esperan ${ACTORES - SIN_MARCADOR - SOLO_RED} en S0)`);
+  if (!l.rotulos.includes('zrc')) f.push('Actores P13: falta el rótulo de la zona de reserva campesina');
+
+  comun('Bloqueo P15', b, 'S0');
+  const blo = b.capas.mecanismos_bloqueo;
+  if (!blo?.visible || blo.mecanismos.length !== MECANISMOS || !blo.fincas.includes('F4') || !blo.arcos || blo.arcos !== blo.proveedores) f.push(`Bloqueo P15: ${blo?.mecanismos.length} mecanismos, ${blo?.arcos} arcos de ${blo?.proveedores} proveedores (se esperan ${MECANISMOS} mecanismos, F4 resaltada y un arco por proveedor)`);
+  if (blo && blo.mecanismos.some((id) => !b.rotulos.includes(id))) f.push(`Bloqueo P15: rótulos ${b.rotulos.join(', ')} (se espera uno por mecanismo)`);
+  for (const id of ['regimen', 'lindero', 'abastecimiento']) if (!b.leyenda.includes(id)) f.push(`Bloqueo P15: «${id}» falta en la leyenda`);
+  if (b.leyendaCoberturas) f.push('Bloqueo P15: la leyenda de coberturas sigue visible');
   if (enlaces(l).some(([, x]) => x.visible)) f.push('Actores P13: hay enlaces visibles en S0');
   for (const id of ['lindero', 'figura_territorial', 'reserva_natural', 'comunitario']) if (!l.leyenda.includes(id)) f.push(`Actores P13: «${id}» falta en la leyenda`);
 
@@ -151,13 +168,18 @@ export function fallasActores(r) {
   if (!pro.visible || !pro.enlaces || !pro.mercados) f.push('Actores P21: sin enlaces de proximidad con los mercados en el segundo paso');
   if (!cmp.visible || !cmp.enlaces) f.push('Actores P21: sin enlaces de compras públicas en el segundo paso');
   if (TIPOS.some((t) => c.capas[`enlaces_${t}`].visible)) f.push('Actores P21: los enlaces del sujeto plural siguen visibles en el segundo paso');
-  for (const id of ['proximidad', 'compras', 'consumo']) if (!c.leyenda.includes(id)) f.push(`Actores P21: «${id}» falta en la leyenda del segundo paso`);
+  for (const id of ['proximidad', 'compras', 'consumo', 'economia_propia']) if (!c.leyenda.includes(id)) f.push(`Actores P21: «${id}» falta en la leyenda del segundo paso`);
+  const eco = c.capas.enlaces_economia_propia;
+  if (!eco?.visible || !eco.enlaces || !eco.mercados) f.push('Actores P21: sin enlaces de economía propia de la organización con los mercados en el segundo paso');
+  if (!c.capas.actores.actores.includes('organizacion_ladera') || !c.rotulos.includes('organizacion')) f.push('Actores P21: falta la organización de familias de la ladera (marcador o rótulo) en el segundo paso');
+  if (c.enEscena !== 4) f.push(`Actores P21: ${c.enEscena} rótulos en el segundo paso (se esperan cuatro)`);
   return f;
 }
 
 export function seccionActores(r) {
   if (!r?.circuitos) return ['## Actores y red', '', '- Sin datos', ''];
-  const { limite: l, aislados: a, forzadas: z, red: d, sujeto: s, circuitos: c } = r;
+  const { limite: l, bloqueo: b, aislados: a, forzadas: z, red: d, sujeto: s, circuitos: c } = r;
+  const blo = b.capas.mecanismos_bloqueo;
   const { mercados, enlaces_comercio: com, enlaces_garantia: gar, poligono_red: p, limites_administrativos: lim } = d.capas;
   const gasto = (m) => Object.entries(m.presupuesto).map(([id, x]) => `${id} ${x.triangulos} y ${x.llamadas}`).join('; ');
   const cuenta = (m, ids) => ids.map((t) => `${t} ${m.capas[`enlaces_${t}`].enlaces}`).join(', ');
@@ -168,15 +190,16 @@ export function seccionActores(r) {
     '',
     `- Capas de la red apagadas en P01: ${r.apagadasEnP01 ? 'sí' : 'no'}`,
     `- P13 (${l.escenario}): lindero resaltado de ${l.capas.lindero_territorio.fincas.join(', ')}; figuras territoriales ${l.capas.figuras_territoriales.figuras.join(', ')} (sobre la finca ${l.capas.figuras_territoriales.sobreFinca.join(', ')}); ${l.capas.actores.marcadores} marcadores de ${l.capas.actores.actores.length} actores (${Object.entries(cat).map(([k, n]) => `${k} ${n}`).join(', ')}); enlaces visibles: ${enlaces(l).filter(([, x]) => x.visible).length}`,
+    `- P15 (${b.escenario}): mecanismos ${blo.mecanismos.join(', ')}; lindero de ${blo.fincas.join(', ')}; ${blo.arcos} arcos de abastecimiento desde ${blo.proveedores} proveedores; leyenda de coberturas ${b.leyendaCoberturas ? 'visible' : 'oculta'}`,
     `- P18 (${a.escenario}): ${a.capas.mercados.mercados} mercados (${a.capas.mercados.ids.join(', ')}), sin capas de enlaces; con todas las capas de la red forzadas en S0: ${enlaces(z).reduce((n, [, x]) => n + x.enlaces, 0)} enlaces y ${z.capas.poligono_red.vertices} vértices de polígono`,
     `- P20 (${d.escenario}): ${mercados.mercados} mercados; comercio: ${com.enlaces} enlaces entre ${com.nodos} nodos, ${com.mercados} mercados en ${com.componentes} red, ${com.cruzanLimite} enlaces cruzan el límite departamental; garantía: ${gar.enlaces} enlaces entre ${gar.nodos} nodos`,
     `- Polígono de la red: ${p.nodos} nodos (${p.nodosNorte} al norte y ${p.nodosSur} al sur del límite departamental), ${p.vertices} vértices (${p.verticesNorte} al norte y ${p.verticesSur} al sur) y ${p.cruces} cruces con el límite`,
     `- Límites administrativos: ${lim.municipios} municipios esquemáticos (${lim.norte} al norte y ${lim.sur} al sur) y ${lim.ladosMunicipales} lados de límite municipal`,
     `- P21, sujeto plural (${s.escenario}): enlaces por tipo de relación: ${cuenta(s, TIPOS)}; ${s.capas.actores.marcadores} marcadores de actores`,
-    `- P21, circuitos cortos: enlaces de ${cuenta(c, ['proximidad', 'compras'])}; mercados enlazados por proximidad: ${c.capas.enlaces_proximidad.mercados}`,
-    `- Rótulos (máximo ${MAXIMO_ROTULOS}): P13 ${rotulos(l)}; P18 ${rotulos(a)}; P20 ${rotulos(d)}; P21 ${rotulos(s)} y ${rotulos(c)}`,
-    `- Leyenda («${d.nota}»): P13 ${l.leyenda.join(', ')}; P18 ${a.leyenda.join(', ')}; P20 ${d.leyenda.join(', ')}; P21 ${s.leyenda.join(', ')} y ${c.leyenda.join(', ')}`,
-    `- Presupuesto gráfico por capa, triángulos y llamadas (tope ${TOPE_TRIANGULOS} triángulos): P13: ${gasto(l)}. P18: ${gasto(a)}. P20: ${gasto(d)}. P21: ${gasto(s)}; segundo paso: ${gasto(c)}`,
+    `- P21, circuitos cortos: enlaces de ${cuenta(c, ['proximidad', 'compras', 'economia_propia'])}; mercados enlazados por proximidad: ${c.capas.enlaces_proximidad.mercados}; organización de familias con marcador: ${c.capas.actores.actores.includes('organizacion_ladera') ? 'sí' : 'no'}`,
+    `- Rótulos (máximo ${MAXIMO_ROTULOS}): P13 ${rotulos(l)}; P15 ${rotulos(b)}; P18 ${rotulos(a)}; P20 ${rotulos(d)}; P21 ${rotulos(s)} y ${rotulos(c)}`,
+    `- Leyenda («${d.nota}»): P13 ${l.leyenda.join(', ')}; P15 ${b.leyenda.join(', ')}; P18 ${a.leyenda.join(', ')}; P20 ${d.leyenda.join(', ')}; P21 ${s.leyenda.join(', ')} y ${c.leyenda.join(', ')}`,
+    `- Presupuesto gráfico por capa, triángulos y llamadas (tope ${TOPE_TRIANGULOS} triángulos): P13: ${gasto(l)}. P15: ${gasto(b)}. P18: ${gasto(a)}. P20: ${gasto(d)}. P21: ${gasto(s)}; segundo paso: ${gasto(c)}`,
     `- Capturas: ${r.capturas.map((x) => `\`capturas/${x}\``).join(', ')}`,
     '',
   ];

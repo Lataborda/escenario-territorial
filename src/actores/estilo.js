@@ -53,6 +53,20 @@ export const ESTILO = {
     arco: { flecha: 0.2, lado: 1, comba: 0.14 },
     nodos: true,
   },
+  // Etapa 11.b: economía propia (P21, la organización de familias transforma y vende) y abastecimiento del ingenio
+  // (P15, régimen); dibujan también sus nodos.
+  economia_propia: {
+    color: 0xd8f59a, halo: 0x24400c, forma: 'rombo', tamano: 12, velocidad: 0, separacion: 24,
+    linea: { color: 0xb6e86a, ancho: 3.8, halo: 0x24400c, borde: 2.6, encima: true, orden: 50 },
+    arco: { flecha: 0.16, lado: -1, comba: 0.1 },
+    nodos: true,
+  },
+  abastecimiento: {
+    color: 0xf7b8a6, halo: 0x4a1408, forma: 'cuadrado', tamano: 9, velocidad: 0, separacion: 22,
+    linea: { color: 0xf08a70, ancho: 3.4, halo: 0x4a1408, borde: 2.4, encima: true, orden: 36 },
+    arco: { flecha: 0.1 },
+    nodos: true,
+  },
   // Polígono del territorio de la red: «relleno» es la opacidad de la superficie.
   poligono: { color: 0xfff1c9, relleno: 0.26, linea: { color: 0xfff7e0, ancho: 4.5, halo: 0x2b2118, borde: 3, encima: true, orden: 26 } },
   // Figuras territoriales y lindero resaltado de las fincas (etapa 9.b).
