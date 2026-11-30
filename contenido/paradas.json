@@ -410,10 +410,10 @@
       "titulo": "MESMIS y TAPE",
       "escala": "finca",
       "camara": { "ancla": "F2", "distancia": 600, "azimut": -30, "elevacion": 45, "duracion": 2.5 },
-      "estado": { "escenario": "S2", "capas": ["mesmis_tape"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
-      "ficha": "MESMIS, marco de evaluación de sustentabilidad, aplicado en fincas de ladera de Ayacucho (Palmira), entre 1.400 y 1.800 m. TAPE caracteriza la transición con los diez elementos de la agroecología (CAET) y evalúa el desempeño de la finca.",
-      "notas": "Romero et al. (2023) falta en la carpeta. Mottet et al. (2020) presentan TAPE.",
-      "fuentes": ["romero:verificar", "mottet:verificar"],
+      "estado": { "escenario": "S2", "capas": ["mesmis_tape", "economia_propia"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
+      "ficha": "MESMIS evalúa la sustentabilidad en fincas de ladera de Ayacucho (Palmira), entre 1.400 y 1.800 m. TAPE caracteriza la transición con los diez elementos de la agroecología y mide el desempeño en cinco dimensiones. El elemento economía circular y solidaria considera la venta local y las redes de productores; la dimensión económica, el ingreso y el valor agregado.",
+      "notas": "Romero et al. (2023) falta en la carpeta. TAPE (Mottet et al. 2020) tiene dos pasos centrales: la caracterización de la transición con los diez elementos (CAET, tabla 3) y los criterios de desempeño en cinco dimensiones (tabla 4). Índices del elemento economía circular y solidaria: productos y servicios vendidos localmente o en comercio justo; redes de productores, relación con los consumidores y presencia de intermediarios; sistema alimentario local. Dimensión económica: productividad, ingreso y valor agregado. Wezel et al. (2020), principio 7 (diversificación económica), incluye las oportunidades de agregación de valor. El panel no lleva puntajes: la finca no tiene medición. En la escena, la finca evaluada (F2) y sus enlaces con la organización de familias de la ladera, que transforma y vende (economía propia, P21); el valor agregado queda en el territorio.",
+      "fuentes": ["romero:verificar", "mottet:tabla 3", "mottet:tabla 4", "wezel2020:tabla 1, principio 7"],
       "verificar": ["Aplicación de MESMIS en Ayacucho y altitudes de 1.400 a 1.800 m (Romero et al. 2023, falta en la carpeta)."],
       "estado_texto": "borrador"
     },
@@ -425,11 +425,10 @@
       "titulo": "Soberanía de los datos",
       "escala": "territorio",
       "camara": { "ancla": "general", "distancia": 2500, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
-      "estado": { "escenario": "S2", "capas": ["registro_iniciativas"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
+      "estado": { "escenario": "S2", "capas": ["limites_administrativos", "registro_iniciativas"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
       "ficha": "El registro de iniciativas agroecológicas implicaba acceso a internet. En Amazonas, Guainía, San Andrés y Providencia y Vaupés no se registraron procesos, «debido, posiblemente, a la carencia de conectividad a internet y/o información, y no por falta de procesos agroecológicos». Líneas 1.1 y 1.6 de la política.",
-      "notas": "Pregunta para el grupo: quién mide y con qué medios. La Res. 331 de 2024 se apoya en MADR-FAO (2024a).",
-      "fuentes": ["res331:verificar"],
-      "verificar": ["Página de la cita textual en la Res. 331 de 2024 y contenido de las líneas 1.1 y 1.6."],
+      "notas": "Pregunta para el grupo: quién mide y con qué medios. La Res. 331 de 2024 se apoya en MADR-FAO (2024a): registros en 29 departamentos, entre ellos Valle del Cauca (84) y Cauca (50); 714 iniciativas que cubren 86.759 familias; sin registros en Amazonas, Guainía, San Andrés y Providencia y Vaupés, porque la metodología implicaba contar con acceso a internet (anexo, p. 19). Línea 1.1: sistemas territoriales de gestión del conocimiento agroecológico (p. 48). Línea 1.6: sistematización y divulgación para visibilizar las experiencias agroecológicas (p. 49).",
+      "fuentes": ["res331:anexo, p. 19", "res331:línea 1.1, p. 48", "res331:línea 1.6, p. 49"],
       "estado_texto": "borrador"
     },
     {
@@ -440,10 +439,14 @@
       "titulo": "Objetivo territorial e instrumento predial",
       "escala": "territorio",
       "camara": { "ancla": "general", "distancia": 2500, "azimut": -30, "elevacion": 38, "duracion": 2.5 },
-      "estado": { "escenario": "S3", "capas": ["horizonte_territorial", "ippta"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
-      "ficha": "La Política Pública de Agroecología fija un objetivo general de alcance territorial. Su línea 2.2 propone un instrumento de planificación predial (IPPTA). Sobre el horizonte territorial, el instrumento ilumina una sola finca. Un objetivo territorial requiere instrumentos de escala territorial.",
-      "notas": "Mostrar el horizonte territorial y, sobre él, el IPPTA en una sola finca. El argumento corresponde al supuesto H5.",
-      "fuentes": ["res331:objetivo general", "res331:línea 2.2"],
+      "estado": { "escenario": "S3", "capas": ["figuras_territoriales", "horizonte_territorial"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
+      "pasos": [
+        { "id": "objetivo", "rotulo": "Objetivo territorial" },
+        { "id": "instrumento", "rotulo": "Instrumento predial", "estado": { "capas": ["ippta"] } }
+      ],
+      "ficha": "La política fija un objetivo territorial: sistemas alimentarios territoriales sustentables, resilientes y equitativos. Prevé instancias territoriales, como la territorialización con zonas de reserva campesina y la Mesa Nacional de Agroecología, y se construyó de forma participativa con las organizaciones sociales. Su línea 2.2 adopta un instrumento predial, el IPPTA. El instrumento predial solo no alcanza el objetivo territorial.",
+      "notas": "Dos pasos con la flecha. Primero el objetivo territorial: escenario S3 y figuras territoriales, con la zona de reserva campesina. Objetivo general (anexo, p. 47; misma redacción que el art. 4): «sistemas alimentarios territoriales sustentables, resilientes y equitativos que contribuyan a la transformación productiva, la soberanía alimentaria, la conservación de la biodiversidad y el buen vivir». Instancias territoriales: el art. 6 prevé la territorialización de la política con las territorialidades campesinas, entre ellas las zonas de reserva campesina y los territorios campesinos agroalimentarios; el art. 7 crea la Mesa Nacional de Agroecología (p. 6). Construcción participativa: el MADR asumió en 2023 el compromiso con las organizaciones sociales de construir la política de forma participativa, con encuentros regionales, nodos de actores y encuentros autónomos de organizaciones y movimientos agroecológicos (anexo, p. 38). Después el instrumento predial: el IPPTA (art. 3, num. 8, p. 4; línea 2.2, p. 50) permite a promotores, extensionistas y sabedores realizar un plan de acción con las familias, a partir de indicadores; ilumina una sola finca (F2). El argumento corresponde al supuesto H5.",
+      "fuentes": ["res331:anexo, p. 47", "res331:art. 6, p. 6", "res331:art. 7, p. 6", "res331:anexo, p. 38", "res331:línea 2.2, p. 50"],
       "estado_texto": "borrador"
     },
     {

@@ -4,8 +4,8 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 - Guion: 40 min; ensayo objetivo: 36 min; tolerancia: 1 min.
 - Paradas saltables (decisión D6): P12, P15, P23.
-- Respaldo: 45 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
-- Generado: 2026-11-30; huella del contenido: `634b4f0f2ab1`.
+- Respaldo: 46 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
+- Generado: 2026-11-30; huella del contenido: `13c87f723a0a`.
 
 ## M0 · Encuadre (3 min, 0:00 a 3:00)
 
@@ -251,37 +251,38 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 - inicio previsto 34:00 · 1,5 min · escala finca · diapositiva 42 · **saltable** · texto en borrador
 
-**Notas.** Romero et al. (2023) falta en la carpeta. Mottet et al. (2020) presentan TAPE.
+**Notas.** Romero et al. (2023) falta en la carpeta. TAPE (Mottet et al. 2020) tiene dos pasos centrales: la caracterización de la transición con los diez elementos (CAET, tabla 3) y los criterios de desempeño en cinco dimensiones (tabla 4). Índices del elemento economía circular y solidaria: productos y servicios vendidos localmente o en comercio justo; redes de productores, relación con los consumidores y presencia de intermediarios; sistema alimentario local. Dimensión económica: productividad, ingreso y valor agregado. Wezel et al. (2020), principio 7 (diversificación económica), incluye las oportunidades de agregación de valor. El panel no lleva puntajes: la finca no tiene medición. En la escena, la finca evaluada (F2) y sus enlaces con la organización de familias de la ladera, que transforma y vende (economía propia, P21); el valor agregado queda en el territorio.
 
-**Ficha en pantalla.** MESMIS, marco de evaluación de sustentabilidad, aplicado en fincas de ladera de Ayacucho (Palmira), entre 1.400 y 1.800 m. TAPE caracteriza la transición con los diez elementos de la agroecología (CAET) y evalúa el desempeño de la finca.
+**Ficha en pantalla.** MESMIS evalúa la sustentabilidad en fincas de ladera de Ayacucho (Palmira), entre 1.400 y 1.800 m. TAPE caracteriza la transición con los diez elementos de la agroecología y mide el desempeño en cinco dimensiones. El elemento economía circular y solidaria considera la venta local y las redes de productores; la dimensión económica, el ingreso y el valor agregado.
 
-**Fuentes.** Romero et al. (2023) (por verificar) · Mottet et al. (2020) (por verificar)
+**Fuentes.** Romero et al. (2023) (por verificar) · Mottet et al. (2020), tabla 3, tabla 4 · Wezel et al. (2020), tabla 1, principio 7
 
 ### P24 · Soberanía de los datos
 
 - inicio previsto 35:30 · 1,5 min · escala territorio · diapositiva 43 · texto en borrador
 
-**Notas.** Pregunta para el grupo: quién mide y con qué medios. La Res. 331 de 2024 se apoya en MADR-FAO (2024a).
+**Notas.** Pregunta para el grupo: quién mide y con qué medios. La Res. 331 de 2024 se apoya en MADR-FAO (2024a): registros en 29 departamentos, entre ellos Valle del Cauca (84) y Cauca (50); 714 iniciativas que cubren 86.759 familias; sin registros en Amazonas, Guainía, San Andrés y Providencia y Vaupés, porque la metodología implicaba contar con acceso a internet (anexo, p. 19). Línea 1.1: sistemas territoriales de gestión del conocimiento agroecológico (p. 48). Línea 1.6: sistematización y divulgación para visibilizar las experiencias agroecológicas (p. 49).
 
 **Ficha en pantalla.** El registro de iniciativas agroecológicas implicaba acceso a internet. En Amazonas, Guainía, San Andrés y Providencia y Vaupés no se registraron procesos, «debido, posiblemente, a la carencia de conectividad a internet y/o información, y no por falta de procesos agroecológicos». Líneas 1.1 y 1.6 de la política.
 
-**Fuentes.** Res. 331 de 2024 (por verificar)
+**Fuentes.** Res. 331 de 2024, anexo, p. 19, línea 1.1, p. 48, línea 1.6, p. 49
 
 ## M6 · Cierre (3 min, 37:00 a 40:00)
 
 ### P25 · Objetivo territorial e instrumento predial
 
-- inicio previsto 37:00 · 1,5 min · escala territorio · diapositiva 44 · texto en borrador
+- inicio previsto 37:00 · 1,5 min · escala territorio · diapositivas 44 a 45 · texto en borrador
+- Pasos: Objetivo territorial · Instrumento predial
 
-**Notas.** Mostrar el horizonte territorial y, sobre él, el IPPTA en una sola finca. El argumento corresponde al supuesto H5.
+**Notas.** Dos pasos con la flecha. Primero el objetivo territorial: escenario S3 y figuras territoriales, con la zona de reserva campesina. Objetivo general (anexo, p. 47; misma redacción que el art. 4): «sistemas alimentarios territoriales sustentables, resilientes y equitativos que contribuyan a la transformación productiva, la soberanía alimentaria, la conservación de la biodiversidad y el buen vivir». Instancias territoriales: el art. 6 prevé la territorialización de la política con las territorialidades campesinas, entre ellas las zonas de reserva campesina y los territorios campesinos agroalimentarios; el art. 7 crea la Mesa Nacional de Agroecología (p. 6). Construcción participativa: el MADR asumió en 2023 el compromiso con las organizaciones sociales de construir la política de forma participativa, con encuentros regionales, nodos de actores y encuentros autónomos de organizaciones y movimientos agroecológicos (anexo, p. 38). Después el instrumento predial: el IPPTA (art. 3, num. 8, p. 4; línea 2.2, p. 50) permite a promotores, extensionistas y sabedores realizar un plan de acción con las familias, a partir de indicadores; ilumina una sola finca (F2). El argumento corresponde al supuesto H5.
 
-**Ficha en pantalla.** La Política Pública de Agroecología fija un objetivo general de alcance territorial. Su línea 2.2 propone un instrumento de planificación predial (IPPTA). Sobre el horizonte territorial, el instrumento ilumina una sola finca. Un objetivo territorial requiere instrumentos de escala territorial.
+**Ficha en pantalla.** La política fija un objetivo territorial: sistemas alimentarios territoriales sustentables, resilientes y equitativos. Prevé instancias territoriales, como la territorialización con zonas de reserva campesina y la Mesa Nacional de Agroecología, y se construyó de forma participativa con las organizaciones sociales. Su línea 2.2 adopta un instrumento predial, el IPPTA. El instrumento predial solo no alcanza el objetivo territorial.
 
-**Fuentes.** Res. 331 de 2024, objetivo general, línea 2.2
+**Fuentes.** Res. 331 de 2024, anexo, p. 47, art. 6, p. 6, art. 7, p. 6, anexo, p. 38, línea 2.2, p. 50
 
 ### P26 · Tarea auténtica y retorno a la pregunta
 
-- inicio previsto 38:30 · 1,5 min · escala territorio · diapositiva 45 · texto en borrador
+- inicio previsto 38:30 · 1,5 min · escala territorio · diapositiva 46 · texto en borrador
 
 **Notas.** Volver a la pregunta detonante con la maqueta en S3 y cerrar con la tarea.
 

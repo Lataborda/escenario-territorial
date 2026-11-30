@@ -30,7 +30,6 @@ export function crearTape(panel) {
   }
   panel.append(
     elemento('h2', 'lente-titulo', T.titulo),
-    elemento('p', 'lente-campo', T.subtitulo),
     elemento('p', 'lente-etiqueta', T.paso1.titulo),
     lista,
     elemento('p', 'tape-indices', T.paso1.indices),

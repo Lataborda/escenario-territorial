@@ -62,9 +62,9 @@
     { "id": "compras_publicas", "descripcion": "Compras públicas de colegios" },
     { "id": "economia_propia", "descripcion": "Organización de familias de la ladera que transforma y vende (economía propia)" },
     { "id": "indices_eap", "descripcion": "Índice EAP de tres fincas tipo" },
-    { "id": "mesmis_tape", "descripcion": "Marcos de evaluación MESMIS y TAPE" },
-    { "id": "registro_iniciativas", "descripcion": "Departamentos sin procesos registrados" },
-    { "id": "horizonte_territorial", "descripcion": "Horizonte territorial de la política" },
+    { "id": "mesmis_tape", "descripcion": "Panel de TAPE y finca evaluada (MESMIS y TAPE)" },
+    { "id": "registro_iniciativas", "descripcion": "Registro de iniciativas agroecológicas en los dos departamentos de la maqueta" },
+    { "id": "horizonte_territorial", "descripcion": "Objetivo territorial de la política sobre el paisaje de S3" },
     { "id": "ippta", "descripcion": "Instrumento de planificación predial sobre una sola finca" },
     { "id": "tarea", "descripcion": "Enunciado de la tarea auténtica" }
   ],
@@ -74,7 +74,7 @@
       "titulo": "Coberturas",
       "nota": "Proporciones ilustrativas",
       "escalas": ["vereda", "cuenca", "territorio", "region"],
-      "ocultar_con_capas": ["escala_minima", "practicas_conservacion", "red_mercados", "actores", "lente_l1", "lente_l2", "lente_l3", "lente_l4", "mecanismos_bloqueo"]
+      "ocultar_con_capas": ["escala_minima", "practicas_conservacion", "red_mercados", "actores", "lente_l1", "lente_l2", "lente_l3", "lente_l4", "mecanismos_bloqueo", "registro_iniciativas", "horizonte_territorial", "ippta"]
     },
     "tipos": [
       { "id": "cana", "nombre": "Caña en manejo convencional", "rotulo": "Caña convencional" },

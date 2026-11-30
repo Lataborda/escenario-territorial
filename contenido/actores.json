@@ -227,7 +227,8 @@
         { "id": "aliado", "capas": ["spg", "actores", "actores_efecto"], "rotulo": "Aliado externo" },
         { "id": "regimen", "capas": ["actores", "mecanismos_bloqueo"], "rotulo": "Actor del régimen" },
         { "id": "consumo", "capa": "actores", "rotulo": "Consumidores" },
-        { "id": "lindero", "capas": ["lindero_territorio", "mecanismos_bloqueo"], "rotulo": "Lindero de propiedad" },
+        { "id": "lindero", "capas": ["lindero_territorio", "mecanismos_bloqueo", "mesmis_tape"], "rotulo": "Lindero de propiedad" },
+        { "id": "ippta", "capa": "ippta", "rotulo": "Instrumento predial (IPPTA)" },
         { "id": "islas", "capa": "fincas_islas", "rotulo": "Finca diversificada" },
         { "id": "corredor_incompleto", "capa": "corredor_incompleto", "rotulo": "Corredor incompleto" },
         { "id": "figura_territorial", "capa": "figuras_territoriales", "rotulo": "Figura territorial" },
@@ -511,5 +512,45 @@
     ],
     "fuentes": ["magrini:sección «Transitions Are Embedded in Lock-In Situations»"],
     "estado_texto": "borrador"
-  }
+  },
+  "escenas": [
+    {
+      "capa": "mesmis_tape",
+      "nota": "Finca evaluada en P23, con el panel de TAPE (src/ui/tape.js).",
+      "fincas": ["F2"],
+      "estilo": "lindero",
+      "rotulos": [
+        { "id": "evaluada", "titulo": "Finca evaluada", "texto": "Ladera en sustitución de insumos", "en": "F2", "lado": "abajo" }
+      ],
+      "fuentes": ["mottet:tabla 3"]
+    },
+    {
+      "capa": "registro_iniciativas",
+      "nota": "Registro de iniciativas agroecológicas (MADR-FAO 2024a, citado en la Res. 331): registros en los dos departamentos de la maqueta y total nacional. Posición de los rótulos propuesta.",
+      "rotulos": [
+        { "id": "valle", "titulo": "84 registros en el Valle del Cauca", "texto": "Registro de iniciativas en línea", "punto": [0.42, 0.5] },
+        { "id": "cauca", "titulo": "50 registros en el Cauca", "texto": "Registro de iniciativas en línea", "punto": [0.42, 0.86] },
+        { "id": "nacional", "titulo": "714 iniciativas en 29 departamentos", "texto": "86.759 familias en el registro", "punto": [0.92, 0.18] }
+      ],
+      "fuentes": ["res331:anexo, p. 19"]
+    },
+    {
+      "capa": "horizonte_territorial",
+      "nota": "Objetivo general de la política sobre el paisaje de S3, con las figuras territoriales (P25, primer paso). Posición del rótulo propuesta.",
+      "rotulos": [
+        { "id": "objetivo", "titulo": "Objetivo territorial", "texto": "Sistemas alimentarios territoriales sustentables", "punto": [0.25, 0.25] }
+      ],
+      "fuentes": ["res331:anexo, p. 47"]
+    },
+    {
+      "capa": "ippta",
+      "nota": "Instrumento de Planificación Predial para la Transición Agroecológica sobre una sola finca (P25, segundo paso). Finca propuesta: F2, en sustitución de insumos.",
+      "fincas": ["F2"],
+      "estilo": "ippta",
+      "rotulos": [
+        { "id": "ippta", "titulo": "IPPTA", "texto": "Planificación predial con la familia", "en": "F2" }
+      ],
+      "fuentes": ["res331:art. 3, num. 8, p. 4", "res331:línea 2.2, p. 50"]
+    }
+  ]
 }

@@ -3,7 +3,7 @@
 // territoriales y marcadores de actores sin enlaces en S0 (P13); enlaces de los cinco tipos de relación y, en el
 // segundo paso, proximidades, compras públicas y economía propia (P21). Etapa 11.b: zona de reserva campesina como
 // cuarta figura (P13) y mecanismos de bloqueo con el abastecimiento del ingenio (P15). Etapa 11.c: panel de TAPE con la
-// finca evaluada y la economía propia (P23), registro de iniciativas (P24), objetivo territorial e IPPTA (P25). Leyenda, rótulos y presupuesto
+// finca evaluada y la economía propia (P23), registro de iniciativas (P24), objetivo territorial con las figuras e IPPTA (P25). Leyenda, rótulos y presupuesto
 // gráfico de cada capa. Misma página que revisar-procesos.mjs (#captura=1, 1600×900).
 import path from 'node:path';
 import { ir, TOPE_TRIANGULOS } from './revisar-procesos.mjs';
@@ -39,6 +39,7 @@ function leer() {
     // Panel de TAPE (P23) y su cruce con la ficha.
     tape: visibles('.tape').length > 0,
     tapeSobreFicha: visibles('.tape').map(caja).filter((r) => visibles('.ficha').map(caja).some((i) => cruzan(r, i))).length,
+    tapeRecortado: visibles('.tape').some((x) => x.scrollHeight > x.clientHeight + 1),
     columnaSobreFicha: visibles('.columna-derecha > *').map(caja).filter((r) => visibles('.ficha').map(caja).some((i) => cruzan(r, i))).length,
     rotulos: rotulos.map((x) => x.dataset.rotulo),
     enEscena: visibles('.rotulos-finca > *').length,
@@ -113,7 +114,7 @@ export async function revisarActores(pagina, { dirCapturas }) {
   await ir(pagina, 'P24');
   r.registro = await medir(pagina);
   await foto('registro-P24.jpg');
-  // P25 (S3): objetivo territorial con el territorio de la red y las figuras; después, el IPPTA en una sola finca.
+  // P25 (S3): objetivo territorial con las figuras territoriales; después, el IPPTA en una sola finca.
   await ir(pagina, 'P25', 0);
   r.horizonte = await medir(pagina);
   await foto('cierre-P25-1.jpg');
@@ -196,15 +197,15 @@ export function fallasActores(r) {
   if (c.enEscena !== 4) f.push(`Actores P21: ${c.enEscena} rótulos en el segundo paso (se esperan cuatro)`);
 
   comun('Medición P23', m, 'S2');
-  if (!m.tape || m.tapeSobreFicha) f.push(`Medición P23: panel de TAPE ${m.tape ? 'cruza la ficha' : 'no visible'}`);
+  if (!m.tape || m.tapeSobreFicha || m.tapeRecortado) f.push(`Medición P23: panel de TAPE ${m.tape ? 'cruza la ficha o queda recortado' : 'no visible'}`);
   if (!m.capas.mesmis_tape?.visible || !m.capas.mesmis_tape.fincas.includes('F2')) f.push('Medición P23: sin la finca evaluada (F2) resaltada');
   if (!m.capas.enlaces_economia_propia?.visible || !m.capas.enlaces_economia_propia.enlaces) f.push('Medición P23: sin los enlaces de economía propia');
   comun('Registro P24', g, 'S2');
   if (!g.capas.registro_iniciativas?.visible || g.capas.registro_iniciativas.rotulos < 2) f.push('Registro P24: sin los rótulos del registro de iniciativas');
   if (!g.capas.limites_administrativos?.visible) f.push('Registro P24: sin límites administrativos');
   comun('Cierre P25 (objetivo territorial)', h, 'S3');
-  const { poligono_red: pol, figuras_territoriales: fi, horizonte_territorial: hor } = h.capas;
-  if (!pol?.visible || !pol.vertices || !fi?.visible || !fi.figuras.includes('zrc') || !hor?.visible) f.push('Cierre P25: el primer paso no muestra el territorio de la red, las figuras con la zona de reserva campesina y el objetivo territorial');
+  const { figuras_territoriales: fi, horizonte_territorial: hor } = h.capas;
+  if (!fi?.visible || !fi.figuras.includes('zrc') || !hor?.visible) f.push('Cierre P25: el primer paso no muestra las figuras con la zona de reserva campesina y el objetivo territorial');
   comun('Cierre P25 (instrumento predial)', ip, 'S3');
   const ipp = ip.capas.ippta;
   if (!ipp?.visible || ipp.fincas.length !== 1) f.push(`Cierre P25: el IPPTA resalta ${ipp?.fincas.length ?? 0} fincas (se espera una sola)`);
@@ -236,7 +237,7 @@ export function seccionActores(r) {
     `- P21, circuitos cortos: enlaces de ${cuenta(c, ['proximidad', 'compras', 'economia_propia'])}; mercados enlazados por proximidad: ${c.capas.enlaces_proximidad.mercados}; organización de familias con marcador: ${c.capas.actores.actores.includes('organizacion_ladera') ? 'sí' : 'no'}`,
     `- P23 (${m.escenario}): panel de TAPE ${m.tape ? 'visible' : 'oculto'} (cruza la ficha: ${m.tapeSobreFicha ? 'sí' : 'no'}); finca evaluada ${m.capas.mesmis_tape?.fincas.join(', ')}; enlaces de economía propia ${m.capas.enlaces_economia_propia?.enlaces}`,
     `- P24 (${g.escenario}): ${g.capas.registro_iniciativas?.rotulos} rótulos del registro de iniciativas; límites administrativos ${g.capas.limites_administrativos?.visible ? 'visibles' : 'ocultos'}`,
-    `- P25 (${h.escenario}): objetivo territorial con el polígono de la red (${h.capas.poligono_red.vertices} vértices) y las figuras ${h.capas.figuras_territoriales.figuras.join(', ')}; IPPTA sobre ${ip.capas.ippta?.fincas.join(', ')}`,
+    `- P25 (${h.escenario}): objetivo territorial con las figuras ${h.capas.figuras_territoriales.figuras.join(', ')}; IPPTA sobre ${ip.capas.ippta?.fincas.join(', ')}`,
     `- Rótulos (máximo ${MAXIMO_ROTULOS}): P13 ${rotulos(l)}; P15 ${rotulos(b)}; P18 ${rotulos(a)}; P20 ${rotulos(d)}; P21 ${rotulos(s)} y ${rotulos(c)}; P23 ${rotulos(m)}; P24 ${rotulos(g)}; P25 ${rotulos(h)} y ${rotulos(ip)}`,
     `- Leyenda («${d.nota}»): P13 ${l.leyenda.join(', ')}; P15 ${b.leyenda.join(', ')}; P18 ${a.leyenda.join(', ')}; P20 ${d.leyenda.join(', ')}; P21 ${s.leyenda.join(', ')} y ${c.leyenda.join(', ')}; P23 ${m.leyenda.join(', ')}; P24 ${g.leyenda.join(', ')}; P25 ${h.leyenda.join(', ')} y ${ip.leyenda.join(', ')}`,
     `- Presupuesto gráfico por capa, triángulos y llamadas (tope ${TOPE_TRIANGULOS} triángulos): P13: ${gasto(l)}. P15: ${gasto(b)}. P18: ${gasto(a)}. P20: ${gasto(d)}. P21: ${gasto(s)}; segundo paso: ${gasto(c)}. P23: ${gasto(m)}. P24: ${gasto(g)}. P25: ${gasto(h)}; segundo paso: ${gasto(ip)}`,
