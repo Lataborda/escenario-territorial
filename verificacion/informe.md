@@ -1,31 +1,31 @@
 # Informe de verificación
 
-- Fecha: 2026-11-30T08:40:45.567Z
+- Fecha: 2026-11-30T09:54:49.942Z
 - Navegador: Chromium 153.0.8010.12
 - Resultado: correcto
 
 ## Vista compilada (servidor de vista previa)
 
 - Dirección: `http://localhost:4317/`
-- Carga: sí, 8598 ms hasta `escenario:listo`
+- Carga: sí, 3426 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Cuadros por segundo en la vista general: 0.8 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
+- Cuadros por segundo en la vista general: 0.7 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Captura: `capturas/general.png` (1600×900)
 - Avisos de consola (no bloquean):
-  - [.WebGL-0x24ac01485800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x24ac01485800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x24ac01485800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x24ac01485800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 
 ## Archivo único (file://, sin servidor y sin red)
 
 - Dirección: `file:///home/user/escenario-territorial/dist-unico/index.html`
-- Carga: sí, 8029 ms hasta `escenario:listo`
-- Tamaño: 1159 kB
+- Carga: sí, 8381 ms hasta `escenario:listo`
+- Tamaño: 1166 kB
 - Errores de consola: ninguno
 - Solicitudes: 1 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -48,7 +48,7 @@
 
 ## Coberturas
 
-- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 700 ms (unidades y vías 234, asignación 22, teselas 189, vegetación 91, mosaico 75, caña cercana 9)
+- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 849 ms (unidades y vías 260, asignación 31, teselas 224, vegetación 121, mosaico 112, caña cercana 14)
 - Instancias: saman 992 (170 en S0); seco 5230 (734 en S0); ceiba 496 (70 en S0); ribereno 1976 (498 en S0); guadua 563 (147 en S0); andino 1879 (1879 en S0); helecho 420 (420 en S0); frailejon 1308 (1308 en S0); junco 2610 (250 en S0); guamo 519 (449 en S0); cafeto 8944 (7111 en S0); platano 2531 (1473 en S0); citrico 552 (174 en S0); mango 548 (169 en S0); era 1605 (522 en S0); maiz 2271 (733 en S0); leucaena 10412 (551 en S0)
 - S0: caña en el 85 % del plano (mínimo 60 %); relictos 8, aislados 7 (separación de 60 unidades o más), contiguos 0; separación mínima 53.1, mediana 97.2
 - Plano en S0: cana 0.845, ripario 0.018, bosque_seco 0.038, pastura 0.08, humedal 0.019
@@ -57,9 +57,9 @@
 - Plano en S3: cana_organica 0.328, ripario 0.101, bosque_seco 0.129, silvopastoril 0.208, cana 0.112, pastura 0.041, humedal 0.082
 - S1 conserva la extensión de la caña de S0: sí
 - Salto máximo de un elemento por cuadro a 60 cuadros por segundo: 0.0227 (máximo 0.05)
-- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 4 cuadros (intervalo máximo 0.96 s); máximo de elementos a medio camino en un cuadro: 76; 2.82 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.39 s); máximo de elementos a medio camino en un cuadro: 21133; 2.71 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.36 s); máximo de elementos a medio camino en un cuadro: 15989; 2.61 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 3 cuadros (intervalo máximo 1.09 s); máximo de elementos a medio camino en un cuadro: 76; 2.16 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.57 s); máximo de elementos a medio camino en un cuadro: 12727; 3.08 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.48 s); máximo de elementos a medio camino en un cuadro: 13075; 2.9 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
 - Leyenda en S0: cana, cana_organica, pastura, silvopastoril, bosque_seco, humedal, ripario, bosque_altoandino, paramo, cafe, platano, frutales, huerta
 - Calidad liviana: 17180 instancias dibujadas en la alta, 8594 en la liviana; restaurado sí
 - Llamadas de dibujo en la vista general: 39 (máximo 200); triángulos 1253518
@@ -157,10 +157,13 @@
 - Límites administrativos: 10 municipios esquemáticos (8 al norte y 2 al sur) y 16 lados de límite municipal
 - P21, sujeto plural (S2): enlaces por tipo de relación: comercio 23, garantia 9, conocimiento 6, semillas 6, gobernanza 9; 16 marcadores de actores
 - P21, circuitos cortos: enlaces de proximidad 8, compras 4, economia_propia 5; mercados enlazados por proximidad: 3; organización de familias con marcador: sí
-- Rótulos (máximo 7): P13 resguardo, consejo, zrc, reserva, lindero, ingenio, acueducto (7 en escena); P15 escala, aprendizaje_uso, externalidades_red, informacionales, interrelacion (5 en escena); P18 valle, cauca, mercado_aislado (3 en escena); P20 valle, cauca, territorio_red, mercados_sur, universidad (5 en escena); P21 universidad, escuela, consumidores (3 en escena) y proximidad, compras, organizacion, consumidores (4 en escena)
-- Leyenda («Disposición ilustrativa»): P13 familia, comunitario, institucional, aliado, regimen, consumo, lindero, figura_territorial, reserva_natural; P15 abastecimiento, regimen, lindero; P18 mercado, limite_departamental, limite_municipal; P20 mercado, comercio, garantia, familia, aliado, poligono, limite_departamental, limite_municipal; P21 mercado, comercio, garantia, conocimiento, semillas, gobernanza, familia, comunitario, institucional, aliado, regimen, consumo y mercado, proximidad, compras, economia_propia, familia, comunitario, institucional, aliado, regimen, consumo
-- Presupuesto gráfico por capa, triángulos y llamadas (tope 50000 triángulos): P13: lindero_territorio 5712 y 2; figuras_territoriales 11164 y 16; actores 0 y 6. P15: mecanismos_bloqueo 3504 y 6. P18: mercados 0 y 1; limites_administrativos 14280 y 4. P20: mercados 0 y 1; red_mercados 7728 y 4; poligono_red 18942 y 4; spg 3024 y 5; limites_administrativos 14280 y 4. P21: mercados 0 y 1; red_mercados 7728 y 4; spg 3024 y 5; actores 0 y 6; vinculos_actores 7056 y 9; segundo paso: mercados 0 y 1; actores 0 y 6; proximidades 2688 y 5; compras_publicas 1344 y 5; economia_propia 1680 y 6
-- Capturas: `capturas/actores-P13.jpg`, `capturas/bloqueo-P15.jpg`, `capturas/actores-P18.jpg`, `capturas/actores-P20.jpg`, `capturas/actores-P21-1.jpg`, `capturas/actores-P21-2.jpg`
+- P23 (S2): panel de TAPE visible (cruza la ficha: no); finca evaluada F2; enlaces de economía propia 5
+- P24 (S2): 3 rótulos del registro de iniciativas; límites administrativos visibles
+- P25 (S3): objetivo territorial con las figuras resguardo, consejo, zrc, reserva; IPPTA sobre F2
+- Rótulos (máximo 7): P13 resguardo, consejo, zrc, reserva, lindero, ingenio, acueducto (7 en escena); P15 escala, aprendizaje_uso, externalidades_red, informacionales, interrelacion (5 en escena); P18 valle, cauca, mercado_aislado (3 en escena); P20 valle, cauca, territorio_red, mercados_sur, universidad (5 en escena); P21 universidad, escuela, consumidores (3 en escena) y proximidad, compras, organizacion, consumidores (4 en escena); P23 evaluada, organizacion (2 en escena); P24 valle, cauca, valle, cauca, nacional (5 en escena); P25 resguardo, consejo, zrc, reserva, objetivo (5 en escena) y ippta (1 en escena)
+- Leyenda («Disposición ilustrativa»): P13 familia, comunitario, institucional, aliado, regimen, consumo, lindero, figura_territorial, reserva_natural; P15 abastecimiento, regimen, lindero; P18 mercado, limite_departamental, limite_municipal; P20 mercado, comercio, garantia, familia, aliado, poligono, limite_departamental, limite_municipal; P21 mercado, comercio, garantia, conocimiento, semillas, gobernanza, familia, comunitario, institucional, aliado, regimen, consumo y mercado, proximidad, compras, economia_propia, familia, comunitario, institucional, aliado, regimen, consumo; P23 economia_propia, familia, comunitario, lindero; P24 limite_departamental, limite_municipal; P25 figura_territorial, reserva_natural y ippta
+- Presupuesto gráfico por capa, triángulos y llamadas (tope 50000 triángulos): P13: lindero_territorio 5712 y 2; figuras_territoriales 11164 y 16; actores 0 y 6. P15: mecanismos_bloqueo 3504 y 6. P18: mercados 0 y 1; limites_administrativos 14280 y 4. P20: mercados 0 y 1; red_mercados 7728 y 4; poligono_red 18942 y 4; spg 3024 y 5; limites_administrativos 14280 y 4. P21: mercados 0 y 1; red_mercados 7728 y 4; spg 3024 y 5; actores 0 y 6; vinculos_actores 7056 y 9; segundo paso: mercados 0 y 1; actores 0 y 6; proximidades 2688 y 5; compras_publicas 1344 y 5; economia_propia 1680 y 6. P23: mesmis_tape -17174 y 2; economia_propia 1680 y 6. P24: limites_administrativos 14280 y 4; registro_iniciativas 0 y 0. P25: figuras_territoriales 11164 y 16; horizonte_territorial 0 y 0; segundo paso: ippta 1344 y 2
+- Capturas: `capturas/actores-P13.jpg`, `capturas/bloqueo-P15.jpg`, `capturas/actores-P18.jpg`, `capturas/actores-P20.jpg`, `capturas/actores-P21-1.jpg`, `capturas/actores-P21-2.jpg`, `capturas/medicion-P23.jpg`, `capturas/registro-P24.jpg`, `capturas/cierre-P25-1.jpg`, `capturas/cierre-P25-2.jpg`
 
 ## Lentes, capa histórica y vista S1 (etapa 11.a)
 
@@ -225,14 +228,14 @@
 | C5 | actores_efecto | — | familias_ladera | 3 (0 encimados) | 0 | 3 |
 | C6 | actores_efecto | — | ong_tecnica, universidad | 3 (0 encimados) | 0 | 3 |
 | C7 | mercados | — | — | 3 (0 encimados) | 0 | 0 |
-| C8 | ippta | — | — | 3 (0 encimados) | 0 | 0 |
+| C8 | ippta | — | — | 4 (0 encimados) | 1344 | 2 |
 | C9 | corredor_incompleto | — | — | 4 (0 encimados) | 912 | 2 |
 | C10 | actores_efecto | — | cabildo, consejo_comunitario, jac_acueducto | 3 (0 encimados) | 0 | 3 |
 | C7+C5 | actores_efecto, mercados | — | familias_ladera | 3 (0 encimados) | 0 | 3 |
 | C9+C3 | conectores_externos | — | — | 3 (0 encimados) | 2544 | 2 |
 
 - Capas derivadas encendidas y visibles en 12 de 12 casos; rótulos sin encimarse y 7 como máximo: sí
-- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.00605 y llega a 1: sí; al apagar, sigue visible con opacidad 0.999992 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
+- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.011628 y llega a 1: sí; al apagar, sigue visible con opacidad 1 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
 - Capturas: `capturas/efectos-islas.jpg`, `capturas/efectos-corredor.jpg`, `capturas/efectos-actores.jpg`
 
 ## Luz de diorama y legibilidad (1920×1080)
@@ -261,7 +264,7 @@ Triángulos por cuadro con la cámara quieta (todas las pasadas; la sombra no se
 | Lote (P03, comunidad) | 5,3 M | 1,22 M (23 %) | 3 M | 39 | 1075 | 1222 (3516) | sí |
 | Suelo (P07) | 5,42 M | 1,83 M (34 %) | 3,5 M | 63 | 7306 | 6001 (10699) | sí |
 
-- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 3,5 s (3 cuadros del navegador)
+- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 3,8 s (3 cuadros del navegador)
 - Los cuadros por segundo reales se miden en el equipo de la prueba con la tecla R (sin tope mientras el medidor está visible).
 
 ## Calidad
@@ -281,8 +284,8 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Tecla V: recorre los tres niveles sí; al volver a la alta, imagen igual a la inicial: sí
 - Pantalla densa (dos píxeles por punto): relación de píxeles 1,5 (alta), 1 (media), 1 (liviana)
 - Hash: `#p=P07&captura=1&calidad=media`; tras la recarga, calidad media y detección inactiva; cambio manual de `#calidad=` aplicado: sí; carga directa con `#calidad=liviana`: liviana
-- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 2 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
-- Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,5 cuadros por segundo en 3 cuadros (umbral 0.001); calidad alta; aviso: ninguno
+- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 3 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
+- Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,5 cuadros por segundo en 2 cuadros (umbral 0.001); calidad alta; aviso: ninguno
 - Detección con la tecla V durante la medida: cancelada; calidad media
 - En la verificación automática, sin `#deteccion=`: detección inactiva. Los cuadros por segundo de la detección corresponden a un equipo sin tarjeta gráfica.
 - Aviso de carga: «Cargando…» visible antes de `escenario:listo` (cuadros del navegador con el aviso a la vista: 1); oculto al quedar lista: sí
@@ -292,10 +295,10 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1920×1080 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 8434 ms hasta `escenario:listo`
+- Carga: sí, 3221 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
+- Llamadas de dibujo: 55; triángulos: 1925730; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Avisos de consola (no bloquean): ninguno
@@ -303,7 +306,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Recorrido de paradas (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 6295 ms hasta `escenario:listo`
+- Carga: sí, 7603 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -314,7 +317,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Transiciones (vista compilada, sin #captura)
 
 - Dirección: `http://localhost:4317/#p=P05&paso=2`
-- Carga: sí, 2885 ms hasta `escenario:listo`
+- Carga: sí, 3001 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 74; triángulos: 2792858; relación de píxeles: 1
@@ -325,7 +328,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1280×720 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P14&paso=2&captura=1`
-- Carga: sí, 7542 ms hasta `escenario:listo`
+- Carga: sí, 7516 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 43; triángulos: 1257550; relación de píxeles: 1
@@ -337,11 +340,11 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 
 - Paradas por hash (`#p=ID&captura=1`): cargan 26 de 26; ficha correcta 26; con fuente 26; cámara en su lugar 26; escala 26
 - Capturas: `capturas/paradas/P01.jpg` a `P26.jpg`
-- Flechas, espacio y Av Pág/Re Pág (41 estados con pasos): adelante sí; atrás sí
+- Flechas, espacio y Av Pág/Re Pág (42 estados con pasos): adelante sí; atrás sí
 - Teclas: 0 a 6 sí; O sí; H sí; V sí
 - Tecla C: sí, `"camara": { "ancla": "F2", "distancia": 640, "azimut": -47, "elevacion": 33, "duracion": 2.5 }`; desvío al aplicarlo 0
 - Botonera: sí; clic en una finca: sí
-- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.57 s (intervalo máximo entre cuadros 0.73 s); botonera declarada 2 s, medida 2.35 s (intervalo máximo entre cuadros 0.78 s); doble clic en modo libre declarada 1.6 s, medida 2.17 s (intervalo máximo entre cuadros 1.1 s); correctas sí
+- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.93 s (intervalo máximo entre cuadros 0.63 s); botonera declarada 2 s, medida 2.38 s (intervalo máximo entre cuadros 0.85 s); doble clic en modo libre declarada 1.6 s, medida 2.21 s (intervalo máximo entre cuadros 1.12 s); correctas sí
 - Modo libre: correcto sí; captura `capturas/libre.jpg`
   - Doble clic: en el recorrido sin efecto sí; fuera de la maqueta sin efecto sí; vuelo al punto sí (error 1.1, distancias 2500 → 1250 → 625, duración 1.5 s)
   - Marcha con W: 328.1 unidades, dirección 1, salto 0.26, detenida sí, cámara a 389.1 o más sobre el relieve, dentro sí
@@ -349,14 +352,14 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
   - Borde (Mayús + A, 30 s): dentro sí; holgura final 0; salto 0.27; cámara a 382.3 o más sobre el relieve
   - Cámara bajo el relieve: -42.9 → 6 en el primer cuadro → 14 (sí)
   - Botonera desde el objetivo actual sí; tecla O de vuelta a la parada sí
-- Trayectorias muestreadas: 40 tramos (26 con movimiento); razón máxima entre paso mayor y paso medio 2.59 (límite 4); extremos exactos sí
+- Trayectorias muestreadas: 41 tramos (26 con movimiento); razón máxima entre paso mayor y paso medio 2.59 (límite 4); extremos exactos sí
 - Hash directo `#p=P14&paso=2`: sí
 - Fichas a 1280×720: legibles 26 de 26 (sin desborde, dentro de la ventana, sin superposición, letra ≥ 16 px); letra mínima 16 px; ficha más alta P14 (509 px de 720); captura `capturas/ficha-1280.png`
 
 ## Vista del presentador (dos pestañas del mismo navegador)
 
 - Dirección: `http://localhost:4317/presentador.html`
-- Conexión con la vista principal: sí, 123 ms
+- Conexión con la vista principal: sí, 87 ms
 - Pruebas de sincronía y cronómetro: 25 de 25 correctas
   - sí: estado inicial P01 en las dos vistas
   - sí: botón Siguiente del presentador mueve la principal a P02
@@ -392,8 +395,8 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Respaldo en imágenes (file://, sin servidor y sin red)
 
 - Dirección: `respaldo/index.html`
-- Carga: sí, 181 ms
-- Imágenes: 45 de 45 cargan (1920×1080); estados del recorrido: 45
+- Carga: sí, 55 ms
+- Imágenes: 46 de 46 cargan (1920×1080); estados del recorrido: 46
 - Teclado (flechas, Fin, tecla 3, hash): sí
 - Contenido igual al de la generación: sí
 - Errores de consola: ninguno
@@ -401,7 +404,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 
 ## Contenido
 
-- JSON válidos: 11 de 11
+- JSON válidos: 12 de 12
 - Paradas: 26; minutos: 40; saltables: P12, P15, P23
 - Errores de contenido: ninguno
 - Avisos de redacción: ninguno
@@ -416,4 +419,4 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
   - redmac (falta)
   - ley2294 (falta)
   - al012023 (falta)
-- Pendientes de fuente: 59 localizadores y 23 datos (`pendientes-de-fuente.md`)
+- Pendientes de fuente: 57 localizadores y 22 datos (`pendientes-de-fuente.md`)
