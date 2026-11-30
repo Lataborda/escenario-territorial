@@ -5,17 +5,19 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 - Guion: 40 min; ensayo objetivo: 36 min; tolerancia: 1 min.
 - Paradas saltables (decisión D6): P12, P15, P23.
 - Respaldo: 46 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
-- Generado: 2026-11-30; huella del contenido: `13c87f723a0a`.
+- Generado: 2026-11-30; huella del contenido: `44042f9450af`.
 
 ## M0 · Encuadre (3 min, 0:00 a 3:00)
 
-### P01 · Ficha de sesión
+### P01 · Ficha y secuencia de la sesión
 
 - inicio previsto 0:00 · 1,5 min · escala territorio · diapositiva 1 · texto en borrador
 
-**Notas.** Abrir sobre la vista aérea. Presentar curso, nivel, resultado de aprendizaje, evaluación y prerrequisitos según la ficha de sesión. La maqueta es la herramienta pedagógica de la clase.
+**Notas.** Abrir sobre la vista aérea. Presentar curso, nivel, resultado de aprendizaje, evaluación y prerrequisitos en el panel de la izquierda; la ficha resume la secuencia de momentos. La maqueta es la herramienta pedagógica de la clase.
 
-**Ficha en pantalla.** Sesión de posgrado (maestría y doctorado). Resultado de aprendizaje: explicar qué procesos de la transición exigen escalas supraprediales, distinguir agroecosistema mayor y territorio por el límite y el sujeto de decisión, e identificar en un territorio concreto las condiciones de territorialización ausentes. Evaluación: tarea auténtica con diagnóstico territorial.
+**Ficha en pantalla.** Siete momentos en 40 minutos: encuadre (3), agroecosistema y estructura (6), procesos supraprediales (7), cambio de objeto (8), territorialización (8), medición (5) y cierre (3). La maqueta acompaña cada momento con su escala dominante, del suelo a la región.
+
+**Ficha de sesión.** Curso: Agroecología y territorio (curso hipotético de posgrado) Nivel: Posgrado: maestría y doctorado Sesión: Transición hacia sistemas alimentarios agroecológicos: del agroecosistema al territorio Pregunta orientadora: ¿Por qué la excelencia predial no produce por sí sola transición territorial? Resultado de aprendizaje: Al finalizar la sesión, el estudiante explica qué procesos de la transición exigen escalas supraprediales, distingue agroecosistema mayor y territorio por el límite y el sujeto de decisión, e identifica en un territorio concreto las condiciones de territorialización ausentes. Evaluación: Tarea auténtica: diagnóstico de un territorio en dos páginas y defensa oral de cinco minutos. Prerrequisitos: Ecología de agroecosistemas y fundamentos de sistemas alimentarios.
 
 **Fuentes.** Res. 356 de 2026, art. 11 · Resúmenes de estrategia, ESTRATEGIA §11
 
@@ -23,9 +25,11 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 - inicio previsto 1:30 · 1,5 min · escala territorio · diapositiva 2 · texto en borrador
 
-**Notas.** Formular la pregunta y dejarla abierta hasta el cierre. Recorrer con la mirada el plano de caña, la ladera y los mercados. Las cifras provienen de la Res. 331 de 2024, con base en ENA 2019 y MADR-AICD 2023.
+**Notas.** Formular la pregunta orientadora, que queda arriba en pantalla, y dejarla abierta hasta el cierre. Recorrer con la mirada el plano de caña, la ladera y los mercados. Las cifras provienen de la Res. 331 de 2024, con base en ENA 2019 y MADR-AICD 2023.
 
-**Ficha en pantalla.** ¿Por qué la excelencia agroecológica en la finca no produce por sí sola transición territorial? En Colombia, 61.435,70 ha de 4.617.116 ha del área agrícola están en producción alternativa (1,33 %). El país cuenta con 104 escuelas agroecológicas: Cauca 16, Valle del Cauca 10, Nariño 8.
+**Ficha en pantalla.** En Colombia, 61.435,70 ha de 4.617.116 ha del área agrícola están en producción alternativa (1,33 %). El país cuenta con 104 escuelas agroecológicas: Cauca 16, Valle del Cauca 10, Nariño 8.
+
+**Pregunta en pantalla.** ¿Por qué la excelencia predial no produce por sí sola transición territorial?
 
 **Fuentes.** Res. 331 de 2024 (por verificar)
 
@@ -208,11 +212,15 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 - inicio previsto 25:00 · 4 min · escala territorio · diapositivas 33 a 37 · texto en borrador
 
-**Notas.** Los estudiantes proponen condiciones y el presentador las activa. Las reglas son didácticas y carecen de calibración empírica; decirlo al jurado.
+**Notas.** Los estudiantes proponen condiciones y el presentador las activa desde su vista (preajustes, interruptores y «Activar la siguiente», con la secuencia sugerida). Respuesta esperada: la red aparece con organización social (C5) y mercados favorables (C7), junto con campesino a campesino (C4) o alianzas externas (C6) (regla V3). Las prácticas eficaces solas (C3) dejan fincas como islas; los mercados sin organización quedan aislados. Demostración final: desde el preajuste S3, apagar C8; el territorio vuelve a S2 y la red permanece, porque la regla de S3 exige C8 y la de S2 no. Las reglas son didácticas y carecen de calibración empírica; decirlo al jurado.
 
-**Ficha en pantalla.** ¿Qué tuvo que ocurrir para que siete mercados que no se hablaban se volvieran una red? Activen las condiciones una por una y observen el efecto en la maqueta. Cuando una condición activa no produce efecto territorial, la maqueta indica qué condición falta.
+**Ficha en pantalla.** Activen las condiciones una por una y observen el efecto en la maqueta. Cuando una condición activa no produce efecto territorial, la maqueta indica qué condición falta.
 
-**Fuentes.** Zollet (2022), §4
+**Pregunta en pantalla.** ¿Qué tuvo que ocurrir para que siete mercados que no se hablaban se volvieran una red?
+
+**Secuencia sugerida.** C3, C7, C5, C4, C6, C1, C2, C9, C10, C8
+
+**Fuentes.** Zollet (2022), §4 · Mier y Terán et al. (2018), pp. 644 a 654
 
 ### P20 · Red de mercados desde 2009
 
@@ -284,8 +292,12 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 - inicio previsto 38:30 · 1,5 min · escala territorio · diapositiva 46 · texto en borrador
 
-**Notas.** Volver a la pregunta detonante con la maqueta en S3 y cerrar con la tarea.
+**Notas.** Volver a la pregunta orientadora, arriba en pantalla, con la maqueta en S3. Leer la tarea del panel de la izquierda, con los actores del territorio que construirían el instrumento.
 
-**Ficha en pantalla.** Tarea: «Elijan un territorio. Diagnostiquen en qué nivel está su sistema productivo dominante, identifiquen qué mecanismo de territorialización está ausente, y propongan un instrumento de la Política 0331 que lo active. Dos páginas + defensa oral de 5 minutos.» ¿Por qué la excelencia agroecológica en la finca no produce por sí sola transición territorial?
+**Ficha en pantalla.** Con las prácticas eficaces solas (C3), la maqueta deja fincas como islas en la matriz. El escenario de referencia (S3) exige además organización social, mercados favorables, campesino a campesino o alianzas externas, políticas públicas, conectividad ecológica y gobernanza territorial: condiciones del territorio.
 
-**Fuentes.** Resúmenes de estrategia, ESTRATEGIA §11
+**Pregunta en pantalla.** ¿Por qué la excelencia predial no produce por sí sola transición territorial?
+
+**Tarea auténtica.** 1. Elijan un territorio. 2. Diagnostiquen en qué nivel está su sistema productivo dominante. 3. Identifiquen qué mecanismo de territorialización está ausente. 4. Propongan un instrumento de la Política Pública de Agroecología (Res. 331 de 2024) que lo active, y con qué actores del territorio lo construirían. Dos páginas y defensa oral de cinco minutos.
+
+**Fuentes.** Resúmenes de estrategia, ESTRATEGIA §11 · Mier y Terán et al. (2018), pp. 644 a 654
