@@ -159,18 +159,20 @@ async function revisarTeclaC(pagina, entidades) {
   return r;
 }
 
-// Botonera y clic en una finca: cambian escala y cámara sin cambiar de parada.
+// Botonera y clic en una finca: cambian escala y cámara sin cambiar de parada. En P02: desde la etapa 12, la ficha de
+// sesión de P01 ocupa el lugar de la botonera.
+const CON_BOTONERA = 'P02';
 async function revisarBotoneraYClic(pagina) {
-  await irPorHash(pagina, 'P01');
+  await irPorHash(pagina, CON_BOTONERA);
   await pagina.click('.escala[data-escala="cuenca"]');
   const e1 = await estado(pagina);
   const pulsado = await pagina.getAttribute('.escala[data-escala="cuenca"]', 'aria-pressed');
-  const botonera = e1.parada === 'P01' && e1.escala === 'cuenca' && e1.camara.distancia > 0 && pulsado === 'true';
-  await irPorHash(pagina, 'P01');
+  const botonera = e1.parada === CON_BOTONERA && e1.escala === 'cuenca' && e1.camara.distancia > 0 && pulsado === 'true';
+  await irPorHash(pagina, CON_BOTONERA);
   const punto = await pagina.evaluate(() => window.escenario.proyectar('F1'));
   await pagina.mouse.click(punto.x, punto.y);
   const e2 = await estado(pagina);
-  const clic = e2.parada === 'P01' && e2.foco === 'F1' && e2.escala === 'finca' && e2.camara.ancla === 'F1';
+  const clic = e2.parada === CON_BOTONERA && e2.foco === 'F1' && e2.escala === 'finca' && e2.camara.ancla === 'F1';
   return { botonera, clic };
 }
 

@@ -70,10 +70,13 @@ const puntoFuera = (pagina) =>
     return null;
   });
 
+// Parada de partida con la botonera visible (desde la etapa 12, la ficha de sesión de P01 ocupa su lugar).
+const PARTIDA = 'P02';
+
 export async function revisarLibre(pagina, { dirCapturas }) {
   await pausarDibujo(pagina);
-  // irA directo: si el hash ya es #p=P01, cambiarlo de nuevo no dispara «hashchange».
-  await pagina.evaluate(() => window.escenario.irA('P01', { instantanea: true }));
+  // irA directo: si el hash ya es el de la parada, cambiarlo de nuevo no dispara «hashchange».
+  await pagina.evaluate((id) => window.escenario.irA(id, { instantanea: true }), PARTIDA);
   const r = {};
   const blanco = await pagina.evaluate(() => window.escenario.proyectar('piedemonte'));
   const ancla = await pagina.evaluate(() => window.escenario.ancla('piedemonte'));
@@ -117,7 +120,7 @@ export async function revisarLibre(pagina, { dirCapturas }) {
   const l1 = await leer(pagina);
   r.derecha = analizar(l1, await marchar(pagina, ['ArrowRight'], 20, 40), ejes(l1).derecha);
   const e1 = await estado(pagina);
-  r.flechaSinParada = e1.parada === 'P01' && e1.modo === 'libre';
+  r.flechaSinParada = e1.parada === PARTIDA && e1.modo === 'libre';
 
   // Mayús + A durante 30 s: el objetivo llega al borde con frenado y no sale.
   const l2 = await leer(pagina);
