@@ -1,31 +1,31 @@
 # Informe de verificación
 
-- Fecha: 2026-11-30T09:54:49.942Z
+- Fecha: 2026-11-30T12:11:17.681Z
 - Navegador: Chromium 153.0.8010.12
 - Resultado: correcto
 
 ## Vista compilada (servidor de vista previa)
 
 - Dirección: `http://localhost:4317/`
-- Carga: sí, 3426 ms hasta `escenario:listo`
+- Carga: sí, 3204 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Cuadros por segundo en la vista general: 0.7 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
+- Cuadros por segundo en la vista general: 0.8 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Captura: `capturas/general.png` (1600×900)
 - Avisos de consola (no bloquean):
-  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0xedc001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  - [.WebGL-0x3d34001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0x3d34001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0x3d34001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0x3d34001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 
 ## Archivo único (file://, sin servidor y sin red)
 
 - Dirección: `file:///home/user/escenario-territorial/dist-unico/index.html`
-- Carga: sí, 8381 ms hasta `escenario:listo`
-- Tamaño: 1166 kB
+- Carga: sí, 7725 ms hasta `escenario:listo`
+- Tamaño: 1171 kB
 - Errores de consola: ninguno
 - Solicitudes: 1 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -48,7 +48,7 @@
 
 ## Coberturas
 
-- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 849 ms (unidades y vías 260, asignación 31, teselas 224, vegetación 121, mosaico 112, caña cercana 14)
+- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 766 ms (unidades y vías 256, asignación 17, teselas 189, vegetación 78, mosaico 80, caña cercana 11)
 - Instancias: saman 992 (170 en S0); seco 5230 (734 en S0); ceiba 496 (70 en S0); ribereno 1976 (498 en S0); guadua 563 (147 en S0); andino 1879 (1879 en S0); helecho 420 (420 en S0); frailejon 1308 (1308 en S0); junco 2610 (250 en S0); guamo 519 (449 en S0); cafeto 8944 (7111 en S0); platano 2531 (1473 en S0); citrico 552 (174 en S0); mango 548 (169 en S0); era 1605 (522 en S0); maiz 2271 (733 en S0); leucaena 10412 (551 en S0)
 - S0: caña en el 85 % del plano (mínimo 60 %); relictos 8, aislados 7 (separación de 60 unidades o más), contiguos 0; separación mínima 53.1, mediana 97.2
 - Plano en S0: cana 0.845, ripario 0.018, bosque_seco 0.038, pastura 0.08, humedal 0.019
@@ -57,9 +57,9 @@
 - Plano en S3: cana_organica 0.328, ripario 0.101, bosque_seco 0.129, silvopastoril 0.208, cana 0.112, pastura 0.041, humedal 0.082
 - S1 conserva la extensión de la caña de S0: sí
 - Salto máximo de un elemento por cuadro a 60 cuadros por segundo: 0.0227 (máximo 0.05)
-- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 3 cuadros (intervalo máximo 1.09 s); máximo de elementos a medio camino en un cuadro: 76; 2.16 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.57 s); máximo de elementos a medio camino en un cuadro: 12727; 3.08 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.48 s); máximo de elementos a medio camino en un cuadro: 13075; 2.9 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 3 cuadros (intervalo máximo 1.04 s); máximo de elementos a medio camino en un cuadro: 76; 2.02 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.47 s); máximo de elementos a medio camino en un cuadro: 17727; 2.91 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.54 s); máximo de elementos a medio camino en un cuadro: 11212; 2.87 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
 - Leyenda en S0: cana, cana_organica, pastura, silvopastoril, bosque_seco, humedal, ripario, bosque_altoandino, paramo, cafe, platano, frutales, huerta
 - Calidad liviana: 17180 instancias dibujadas en la alta, 8594 en la liviana; restaurado sí
 - Llamadas de dibujo en la vista general: 39 (máximo 200); triángulos 1253518
@@ -199,7 +199,7 @@
 - Tecla T en P17: abre con el preajuste del escenario sí, conserva las capas de la parada sí, restituye al cerrar sí; el panel se cierra al avanzar de parada: sí
 - Reglas en el código (src/reglas/motor.js, src/reglas/reglas.js, src/ui/condiciones.js, src/ui/diagrama.js, src/actores/detonantes.js, src/actores/marcadores.js): ninguna clave de condición, regla, efecto ni escenario
 - Presupuesto gráfico: el panel es HTML (cero triángulos); las capas derivadas son las ya medidas en las etapas 6 a 9
-- Capturas: `capturas/reglas-S0.jpg`, `capturas/reglas-S1.jpg`, `capturas/reglas-S2.jpg`, `capturas/reglas-S3.jpg`, `capturas/efectos-islas.jpg`, `capturas/efectos-corredor.jpg`, `capturas/efectos-actores.jpg`, `capturas/diagrama-S0.jpg`, `capturas/diagrama-S1.jpg`, `capturas/diagrama-S2.jpg`, `capturas/diagrama-S3.jpg`
+- Capturas: `capturas/reglas-S0.jpg`, `capturas/reglas-S1.jpg`, `capturas/reglas-S2.jpg`, `capturas/reglas-S3.jpg`, `capturas/efectos-islas.jpg`, `capturas/efectos-corredor.jpg`, `capturas/efectos-actores.jpg`, `capturas/diagrama-S0.jpg`, `capturas/diagrama-S1.jpg`, `capturas/diagrama-S2.jpg`, `capturas/diagrama-S3.jpg`, `capturas/sesion-P01.jpg`, `capturas/pregunta-P02.jpg`, `capturas/tarea-P26.jpg`, `capturas/actividad-P19.jpg`, `capturas/demostracion-P19.jpg`
 
 ### Diagrama de la teoría de cambio (etapa 10.b.a)
 
@@ -235,8 +235,22 @@
 | C9+C3 | conectores_externos | — | — | 3 (0 encimados) | 2544 | 2 |
 
 - Capas derivadas encendidas y visibles en 12 de 12 casos; rótulos sin encimarse y 7 como máximo: sí
-- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.011628 y llega a 1: sí; al apagar, sigue visible con opacidad 1 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
+- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.0072 y llega a 1: sí; al apagar, sigue visible con opacidad 1 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
 - Capturas: `capturas/efectos-islas.jpg`, `capturas/efectos-corredor.jpg`, `capturas/efectos-actores.jpg`
+
+### Ficha de sesión, actividad y tarea (etapa 12)
+
+| Parada | Ficha de sesión | Pregunta | Tarea | Cruces de paneles | Rótulos sobre paneles |
+|---|---|---|---|---|---|
+| P01 | sí (7 campos) | no | no | 0 | 0 |
+| P02 | no | orientadora | no | 0 | 0 |
+| P26 | no | orientadora | sí (4 puntos) | 0 | 0 |
+| P19 | no | actividad | no | 0 | 0 |
+
+- P19 con los preajustes: pregunta de la actividad en 4 de 4; rótulos sobre los paneles S0 0, S1 0, S2 0, S3 0; la pregunta se oculta con el diagrama: sí
+- Demostración (A12): S3 con 10 condiciones; sin C8, S2 (motor: S2); red visible: red_mercados sí, poligono_red sí
+- Presupuesto gráfico: paneles y pregunta en HTML (cero triángulos)
+- Capturas: `capturas/sesion-P01.jpg`, `capturas/pregunta-P02.jpg`, `capturas/tarea-P26.jpg`, `capturas/actividad-P19.jpg`, `capturas/demostracion-P19.jpg`
 
 ## Luz de diorama y legibilidad (1920×1080)
 
@@ -248,7 +262,7 @@
 - Captura igual tras seis cuadros más: sí; viento visible con el reloj en 1,3 s: sí; vuelve con el reloj en 0: sí
 - Tecla M: miniatura no tras pulsarla, la imagen cambia sí, vuelve igual sí
 - Calidad liviana: oclusión no, miniatura no, viento no, sombra no, matas de caña 0; 36 llamadas; al salir, igual a la referencia: sí
-- Textos revisados: 368 en P01, P03 paso 2, P04 paso 1, P06, P07, P13, P14 paso 2, P22; letra mínima 24.0 px (mínimo 24); contraste mínimo 6.48 (mínimo 4.5); sin fondo propio: 0
+- Textos revisados: 370 en P01, P03 paso 2, P04 paso 1, P06, P07, P13, P14 paso 2, P22; letra mínima 24.0 px (mínimo 24); contraste mínimo 6.48 (mínimo 4.5); sin fondo propio: 0
 - Excepciones (marca de borrador): «borrador» 16.8 px
 - Filtros sobre la interfaz: 0; lienzo fuera de la interfaz: sí
 - Captura: `capturas/luz-finca.jpg`
@@ -264,7 +278,7 @@ Triángulos por cuadro con la cámara quieta (todas las pasadas; la sombra no se
 | Lote (P03, comunidad) | 5,3 M | 1,22 M (23 %) | 3 M | 39 | 1075 | 1222 (3516) | sí |
 | Suelo (P07) | 5,42 M | 1,83 M (34 %) | 3,5 M | 63 | 7306 | 6001 (10699) | sí |
 
-- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 3,8 s (3 cuadros del navegador)
+- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 3,5 s (3 cuadros del navegador)
 - Los cuadros por segundo reales se miden en el equipo de la prueba con la tecla R (sin tope mientras el medidor está visible).
 
 ## Calidad
@@ -284,7 +298,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Tecla V: recorre los tres niveles sí; al volver a la alta, imagen igual a la inicial: sí
 - Pantalla densa (dos píxeles por punto): relación de píxeles 1,5 (alta), 1 (media), 1 (liviana)
 - Hash: `#p=P07&captura=1&calidad=media`; tras la recarga, calidad media y detección inactiva; cambio manual de `#calidad=` aplicado: sí; carga directa con `#calidad=liviana`: liviana
-- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 3 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
+- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 2 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
 - Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,5 cuadros por segundo en 2 cuadros (umbral 0.001); calidad alta; aviso: ninguno
 - Detección con la tecla V durante la medida: cancelada; calidad media
 - En la verificación automática, sin `#deteccion=`: detección inactiva. Los cuadros por segundo de la detección corresponden a un equipo sin tarjeta gráfica.
@@ -295,7 +309,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1920×1080 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 3221 ms hasta `escenario:listo`
+- Carga: sí, 3339 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 55; triángulos: 1925730; relación de píxeles: 1
@@ -306,7 +320,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Recorrido de paradas (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 7603 ms hasta `escenario:listo`
+- Carga: sí, 7391 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -317,10 +331,10 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Transiciones (vista compilada, sin #captura)
 
 - Dirección: `http://localhost:4317/#p=P05&paso=2`
-- Carga: sí, 3001 ms hasta `escenario:listo`
+- Carga: sí, 8159 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Llamadas de dibujo: 74; triángulos: 2792858; relación de píxeles: 1
+- Llamadas de dibujo: 43; triángulos: 991146; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Avisos de consola (no bloquean): ninguno
@@ -328,7 +342,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1280×720 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P14&paso=2&captura=1`
-- Carga: sí, 7516 ms hasta `escenario:listo`
+- Carga: sí, 8816 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 43; triángulos: 1257550; relación de píxeles: 1
@@ -344,7 +358,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Teclas: 0 a 6 sí; O sí; H sí; V sí
 - Tecla C: sí, `"camara": { "ancla": "F2", "distancia": 640, "azimut": -47, "elevacion": 33, "duracion": 2.5 }`; desvío al aplicarlo 0
 - Botonera: sí; clic en una finca: sí
-- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.93 s (intervalo máximo entre cuadros 0.63 s); botonera declarada 2 s, medida 2.38 s (intervalo máximo entre cuadros 0.85 s); doble clic en modo libre declarada 1.6 s, medida 2.21 s (intervalo máximo entre cuadros 1.12 s); correctas sí
+- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.54 s (intervalo máximo entre cuadros 0.65 s); botonera declarada 2 s, medida 2.87 s (intervalo máximo entre cuadros 1.03 s); doble clic en modo libre declarada 1.6 s, medida 2.52 s (intervalo máximo entre cuadros 1.35 s); correctas sí
 - Modo libre: correcto sí; captura `capturas/libre.jpg`
   - Doble clic: en el recorrido sin efecto sí; fuera de la maqueta sin efecto sí; vuelo al punto sí (error 1.1, distancias 2500 → 1250 → 625, duración 1.5 s)
   - Marcha con W: 328.1 unidades, dirección 1, salto 0.26, detenida sí, cámara a 389.1 o más sobre el relieve, dentro sí
@@ -352,15 +366,15 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
   - Borde (Mayús + A, 30 s): dentro sí; holgura final 0; salto 0.27; cámara a 382.3 o más sobre el relieve
   - Cámara bajo el relieve: -42.9 → 6 en el primer cuadro → 14 (sí)
   - Botonera desde el objetivo actual sí; tecla O de vuelta a la parada sí
-- Trayectorias muestreadas: 41 tramos (26 con movimiento); razón máxima entre paso mayor y paso medio 2.59 (límite 4); extremos exactos sí
+- Trayectorias muestreadas: 41 tramos (28 con movimiento); razón máxima entre paso mayor y paso medio 2.59 (límite 4); extremos exactos sí
 - Hash directo `#p=P14&paso=2`: sí
 - Fichas a 1280×720: legibles 26 de 26 (sin desborde, dentro de la ventana, sin superposición, letra ≥ 16 px); letra mínima 16 px; ficha más alta P14 (509 px de 720); captura `capturas/ficha-1280.png`
 
 ## Vista del presentador (dos pestañas del mismo navegador)
 
 - Dirección: `http://localhost:4317/presentador.html`
-- Conexión con la vista principal: sí, 87 ms
-- Pruebas de sincronía y cronómetro: 25 de 25 correctas
+- Conexión con la vista principal: sí, 128 ms
+- Pruebas de sincronía, actividad y cronómetro: 39 de 39 correctas
   - sí: estado inicial P01 en las dos vistas
   - sí: botón Siguiente del presentador mueve la principal a P02
   - sí: flecha en la principal llega al presentador (P03, paso 1)
@@ -380,14 +394,29 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
   - sí: tecla T y tecla D en la principal: el presentador muestra condiciones, escenario y diagrama
   - sí: al cerrar el panel en la principal, el presentador oculta la teoría de cambio
   - sí: «Omitir» salta la parada saltable P12
+  - sí: P19 en las dos vistas, con la sección de la actividad y la pregunta en el presentador
+  - sí: «Activar la siguiente» del presentador activa C3 en la principal
+  - sí: interruptor C7 del presentador
+  - sí: preajuste S3 desde el presentador
+  - sí: demostración desde el presentador: sin C8 la principal vuelve a S2 con la red visible
+  - sí: botón Diagrama del presentador abre el diagrama de la principal
+  - sí: y lo cierra
+  - sí: ningún clic en la vista principal durante la actividad
+  - sí: tecla T del presentador abre el panel de condiciones en P20
+  - sí: otra vez T lo cierra
   - sí: M0 tras 1 min: desvío −2:00 frente a 3 min
+  - sí: alerta de M0 tras 1 min: quedan 2:00
   - sí: M1 tras 7 min: desvío +1:00 frente a 6 min; total 8:00
+  - sí: alerta de M1 a +1:00: meta cumplida, pasar a M2, sin saltables
   - sí: desvío acumulado +2:00 marca retraso y resalta las saltables
+  - sí: alerta de M1 a +4:00: excedido, con las saltables por delante de P03
   - sí: en pausa el total no avanza (11:00)
   - sí: una recarga del presentador conserva el cronómetro y la parada
   - sí: Reiniciar deja el cronómetro en cero
+  - sí: sin iniciar no hay alerta; a 24 s de la meta de M3, aviso previo
 - Cronómetro con reloj simulado: M0 −2:00; M1 +1:00; desvío acumulado +2:00
 - Captura: `capturas/presentador.png` (1440×900)
+- Captura de la actividad (P19, sin C8 desde S3): `capturas/presentador-actividad.png` (1440×900)
 - Errores de consola (ambas pestañas): ninguno
 - Solicitudes: 25 en total; externas: ninguna
 - Avisos de consola (no bloquean): ninguno
@@ -395,7 +424,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Respaldo en imágenes (file://, sin servidor y sin red)
 
 - Dirección: `respaldo/index.html`
-- Carga: sí, 55 ms
+- Carga: sí, 65 ms
 - Imágenes: 46 de 46 cargan (1920×1080); estados del recorrido: 46
 - Teclado (flechas, Fin, tecla 3, hash): sí
 - Contenido igual al de la generación: sí
