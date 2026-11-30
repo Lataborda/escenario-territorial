@@ -5,7 +5,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 - Guion: 40 min; ensayo objetivo: 36 min; tolerancia: 1 min.
 - Paradas saltables (decisión D6): P12, P15, P23.
 - Respaldo: 45 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
-- Generado: 2026-11-30; huella del contenido: `a73fe8b668cb`.
+- Generado: 2026-11-30; huella del contenido: `634b4f0f2ab1`.
 
 ## M0 · Encuadre (3 min, 0:00 a 3:00)
 
@@ -231,9 +231,9 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 **Notas.** Dos pasos con la flecha. Primero el sujeto plural: los actores y sus enlaces de comercio, garantía, conocimiento, semillas y gobernanza. Después los circuitos cortos: vincular la ciudad, los colegios y los mercados. La Ley 2046 de 2020 define los circuitos cortos de comercialización (art. 4) y obliga a las entidades que compran alimentos con recursos públicos a adquirir a productores locales un mínimo de 30 % del presupuesto destinado a alimentos (art. 7, literal a). Levidow et al. (2023, §2.2): los circuitos cortos dependen de una proximidad geográfica y relacional entre productores y consumidores. En el segundo paso, la organización de familias de la ladera recibe la producción de sus familias, la transforma y la vende en un mercado de la red y a los colegios: quién transforma (la organización) y dónde queda el valor agregado (en el territorio). La Res. 331 define la agroecología con la «producción, transformación y consumo» y la «generación de formas de economía propia» (art. 3, num. 3); su lineamiento 3 reorganiza los procesos de producción, transformación, distribución y consumo e incluye la economía social y solidaria (anexo, p. 51); las estrategias 3.1 (capacidades asociativas y economías populares), 3.2 (circuitos cortos y circuitos económicos solidarios) y 3.5 (SPG para productos frescos y transformados) están en la p. 52. Giraldo y Rosset (2018) advierten la captura del valor agregado (GUION, precaución 11).
 
-**Ficha en pantalla.** La red agrega familias productoras, consumidores, escuelas y aliados en un sujeto plural. Las proximidades sostienen los circuitos cortos de comercialización, y la Ley 2046 de 2020 fija un mínimo de 30 % en las compras públicas. La organización de familias de la ladera transforma y vende (economía propia), con el valor agregado en el territorio.
+**Ficha en pantalla.** La red agrega familias productoras, consumidores, escuelas y aliados en un sujeto plural. Las proximidades sostienen los circuitos cortos y la Ley 2046 de 2020 fija un mínimo de 30 % en compras públicas. La organización de familias transforma y vende (economía propia); el valor agregado queda en el territorio.
 
-**Fuentes.** López-García y González de Molina (2021), §6 · Levidow et al. (2023), §2.2 · Ley 2046 de 2020, art. 4, art. 7, literal a · Res. 331 de 2024, art. 3, num. 3
+**Fuentes.** López-García y González de Molina (2021), §6 · Levidow et al. (2023), §2.2 · Ley 2046 de 2020, art. 7, literal a · Res. 331 de 2024, art. 3, num. 3
 
 ## M5 · Medición (5 min, 32:00 a 37:00)
 
