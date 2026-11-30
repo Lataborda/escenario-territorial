@@ -1,0 +1,95 @@
+/* Recorrido de medición (#medicion=, src/ui/medicion.js): aviso de avance abajo al centro y panel final sobre la escena,
+   fuera de la interfaz (visible con la tecla H). Herramienta de la prueba guiada, fuera del recorrido. */
+.medicion-progreso,
+.medicion {
+  position: fixed;
+  z-index: 6;
+  color: #f4f1ea;
+  background: rgba(30, 30, 28, 0.92);
+  border-radius: 0.4rem;
+  font: 500 1rem/1.35 var(--tipo-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.medicion-progreso[hidden],
+.medicion[hidden] {
+  display: none;
+}
+
+.medicion-progreso {
+  bottom: var(--margen);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.medicion {
+  inset: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  box-sizing: border-box;
+}
+
+.medicion-titulo {
+  margin: 0;
+  font: 600 1.3rem/1.2 var(--tipo-titulo);
+}
+
+.medicion-resumen {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.medicion-tabla {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid rgba(244, 241, 234, 0.25);
+}
+
+.medicion-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.medicion-tabla th,
+.medicion-tabla td {
+  padding: 0.15rem 0.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.medicion-tabla th:first-child,
+.medicion-tabla td:first-child {
+  text-align: left;
+}
+
+.medicion-tabla th {
+  position: sticky;
+  top: 0;
+  background: #1e1e1c;
+  font-weight: 600;
+}
+
+.medicion-tabla tr.bajo td {
+  color: #f2c48d;
+}
+
+.medicion-botones {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.medicion-boton {
+  padding: 0.3rem 0.8rem;
+  color: #1e1e1c;
+  background: #f4f1ea;
+  border: 0;
+  border-radius: 0.3rem;
+  font: 600 1rem/1.2 var(--tipo-texto);
+  cursor: pointer;
+}

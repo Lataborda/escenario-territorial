@@ -7,9 +7,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { revisarPagina, VENTANA } from './lib/revisar-pagina.mjs';
 import { revisarTerreno, huellaDe, fallasTerreno, seccionTerreno } from './lib/revisar-terreno.mjs';
-import { revisarRecorrido, CARPETA_PARADAS } from './lib/revisar-paradas.mjs';
-import { revisarLibre } from './lib/revisar-libre.mjs';
-import { revisarTransiciones, revisarLegibilidad, VENTANA_PEQUENA } from './lib/revisar-legibilidad.mjs';
+import { CARPETA_PARADAS } from './lib/revisar-paradas.mjs';
+import { revisarNavegacion, fallasPantalla, seccionPantalla } from './lib/revisar-navegacion.mjs';
 import { fallasRecorrido, seccionRecorrido } from './lib/informe-recorrido.mjs';
 import { revisarPresentador } from './lib/revisar-presentador.mjs';
 import { revisarCoberturas, fallasCoberturas, seccionCoberturas } from './lib/revisar-coberturas.mjs';
@@ -123,6 +122,8 @@ function escribirInforme({ fecha, version, principal, unico, terreno, coberturas
     ...seccionVista('Transiciones (vista compilada, sin #captura)', recorrido.vistas.transiciones),
     ...seccionVista('Ventana de 1280×720 (vista compilada)', recorrido.vistas.legibilidad),
     ...seccionRecorrido(recorrido),
+    ...seccionVista('Ventana de 1440×900 (vista compilada)', recorrido.vistas.receptor),
+    ...seccionPantalla(recorrido),
     ...seccionPresentador(presentador, respaldo),
     '## Contenido\n',
     `- JSON válidos: ${contenido.validos} de ${CONTENIDO.length}`,
@@ -155,38 +156,6 @@ async function limpiarCapturas() {
       if (/\.(png|jpg)$/.test(archivo)) await rm(path.join(dir, archivo));
     }
   }
-}
-
-// Recorrido de paradas, transiciones con vuelo y legibilidad a 1280×720, cada uno en su propia carga.
-async function revisarNavegacion(navegador, url, origen, contenido) {
-  const datos = contenido.datos;
-  const paradas = datos.paradas.paradas;
-  const entidades = new Set(datos.territorio.entidades.map((e) => e.id));
-  const abierta = { id: 'P14', paso: 2 };
-  avisar('Recorriendo las paradas ...');
-  const recorrido = await revisarPagina(navegador, `${url}#p=${paradas[0].id}&captura=1`, {
-    origen,
-    extra: async (pagina) => {
-      const r = await revisarRecorrido(pagina, { paradas, momentos: datos.paradas.momentos, entidades, dirCapturas: DIR_CAPTURAS });
-      r.modoLibre = await revisarLibre(pagina, { dirCapturas: DIR_CAPTURAS });
-      return r;
-    },
-  });
-  avisar('Midiendo transiciones ...');
-  // Último paso de P05: la flecha lleva a la parada siguiente (vuelo de P05 a P06).
-  const transiciones = await revisarPagina(navegador, `${url}#p=P05&paso=2`, { origen, extra: revisarTransiciones });
-  avisar('Revisando fichas a 1280×720 ...');
-  const legibilidad = await revisarPagina(navegador, `${url}#p=${abierta.id}&paso=${abierta.paso}&captura=1`, {
-    origen,
-    ventana: VENTANA_PEQUENA,
-    extra: (pagina) => revisarLegibilidad(pagina, { paradas, dirCapturas: DIR_CAPTURAS, abierta }),
-  });
-  return {
-    vistas: { recorrido, transiciones, legibilidad },
-    recorrido: recorrido.extra,
-    transiciones: transiciones.extra,
-    legibilidad: legibilidad.extra,
-  };
 }
 
 async function principal() {
@@ -252,7 +221,7 @@ async function principal() {
     const rendimiento = await revisarPagina(navegador, `${url}#p=P01&captura=1`, { origen, extra: revisarRendimiento });
     avisar('Revisando la calidad adaptable ...');
     const calidad = await revisarCalidad(navegador, url, { origen });
-    const recorrido = await revisarNavegacion(navegador, url, origen, contenido);
+    const recorrido = await revisarNavegacion(navegador, url, origen, contenido, { avisar, dirCapturas: DIR_CAPTURAS });
     avisar('Revisando la vista del presentador ...');
     const presentador = await revisarPresentador(navegador, url, { origen, dirCapturas: DIR_CAPTURAS });
     avisar('Revisando el respaldo en imágenes ...');
@@ -276,6 +245,7 @@ async function principal() {
     ...fallasCalidad(resultado.calidad),
     ...Object.entries(resultado.recorrido.vistas).flatMap(([nombre, v]) => fallasDe(`Vista ${nombre}`, v)),
     ...fallasRecorrido(resultado.recorrido),
+    ...fallasPantalla(resultado.recorrido),
     ...fallasPresentador(resultado.presentador, resultado.respaldo),
     ...contenido.errores.map((e) => `Contenido: ${e}`),
   ];

@@ -747,6 +747,13 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
   - [ ] 45 cuadros por segundo o más compartiendo pantalla.
   - [ ] Texto legible en el receptor a 720p.
   - [ ] Cero solicitudes de red en el informe.
+- División (2026-11-30, al abrir la sesión en la nube, aprobada por Alejandro):
+  - 13.a (cerrada, 2026-11-30, en la nube): pantalla del MacBook Air (1440×900, 16:10) y herramientas de la prueba guiada. Encuadre horizontal de 16:9 en pantallas más altas (`src/escena/escena.js`: el ángulo vertical crece por debajo de 16:9; en 16:10 cuatro estados tenían rótulos bajo los paneles). Recorrido de medición `#medicion=S` (`src/ui/medicion.js`, `src/escena/medida.js`): vuelo, reposo sin tope, costo del cuadro con la tarjeta gráfica sincronizada, memoria, remedición en las calidades inferiores bajo 45 cuadros por segundo, y panel con el informe en Markdown para copiar o descargar. Recorrido automático `#recorrido=S` para el video (`src/navegacion/automatico.js`); `#paradas=` limita los dos. Revisión de los 42 estados a 1440×900 con contraste AA y la letra en un receptor a 720p (`scripts/lib/revisar-receptor.mjs`) y de las herramientas (`scripts/lib/revisar-videoconferencia.mjs`). Protocolo en `verificacion/prueba-videoconferencia.md`.
+    - [x] Cero cruces, recortes y rótulos sobre paneles en los 42 estados a 1440×900 (y P19 con el diagrama en S3).
+    - [x] Contraste AA en todos los textos; letra en el receptor a 720p informada: 16 px con una pestaña 16:9 y 14,4 px con la pantalla completa 16:10.
+    - [x] Medición y recorrido automático verificados (terminan, se detienen, restauran la calidad y descargan el informe sin red).
+    - [x] Cero solicitudes de red en el informe (en la nube; se confirma en la 13.b).
+  - 13.b (en el MacBook Air, sesión local o prueba guiada con el protocolo): medición compartiendo pantalla con `#medicion=3`, receptor a 720p en las formas A (pestaña) y B (pantalla completa), umbral de la detección (`DETECCION.umbral`, hoy 30), decisión sobre la letra en 16:10, video con `#recorrido=6` y los tres criterios de la etapa.
 - Prompt de arranque: `Etapa 13 de PLAN.md. Sigue el protocolo de CLAUDE.md.`
 
 ## Etapa 14. Ensayo general y versión congelada

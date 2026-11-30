@@ -1,8 +1,8 @@
 // Ritmo del dibujo (etapa 7.c): decide en cada cuadro del navegador si la escena se dibuja. Con la cámara en
 // movimiento (vuelos y modo libre), un pedido (pedidos.js) o un cambio reciente del estado, hasta 60 cuadros por
 // segundo; con la cámara quieta y viento activo, 30 (#cps= lo ajusta); con la cámara quieta y sin viento, solo un
-// cuadro de seguridad por segundo. Con el medidor visible (tecla R) no hay tope: la cifra muestra la capacidad real
-// del equipo.
+// cuadro de seguridad por segundo. Con el medidor visible (tecla R) o durante el recorrido de medición (#medicion=) no
+// hay tope: la cifra muestra la capacidad real del equipo.
 import { obtener, suscribir } from '../estado.js';
 import { hayPedido, pedirCuadro } from './pedidos.js';
 
@@ -45,7 +45,7 @@ export function crearRitmo(camara, { reposo = CPS.reposo, vientoActivo = () => f
       if (seMovio()) movimiento = ahora;
       const desde = ahora - ultimo;
       let dibuja;
-      if (obtener().medidor) dibuja = true;
+      if (obtener().medidor || obtener().medicion) dibuja = true;
       else if (hayPedido() || ahora - movimiento < TRAS_MOVIMIENTO_MS || ahora - cambio < TRAS_CAMBIO_MS) {
         dibuja = desde >= paso(Math.max(CPS.movimiento, reposo));
       } else if (vientoActivo()) dibuja = desde >= paso(reposo);

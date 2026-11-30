@@ -44,7 +44,7 @@ const tecla = async (pagina, t) => {
 
 // Textos visibles de la interfaz: tamaño, contraste en el peor caso (escena negra o blanca detrás de un panel
 // translúcido), fondo propio y filtros.
-function leerTextos(excepciones) {
+export function leerTextos(excepciones) {
   const color = (c) => {
     const m = c.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;

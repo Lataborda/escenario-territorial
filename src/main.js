@@ -31,6 +31,7 @@ import { crearMedidor } from './ui/medidor.js';
 import { crearSincronia } from './presentador/sincronia.js';
 import { pedirSombra } from './escena/pedidos.js';
 import { crearDeteccion, DETECCION } from './escena/deteccion.js';
+import { iniciarAutomaticos } from './ui/medicion.js';
 
 const TIPOGRAFIAS = [
   '400 24px "IBM Plex Sans"',
@@ -221,12 +222,13 @@ async function iniciar() {
     crearDeteccion({
       cuadros: escena.cuadros,
       umbral: parametros.deteccion ?? DETECCION.umbral,
-      activa: !parametros.calidad && (parametros.deteccion != null || !(parametros.captura || navigator.webdriver)),
+      activa: !parametros.calidad && !parametros.medicion && (parametros.deteccion != null || !(parametros.captura || navigator.webdriver)),
     }),
   );
 
   escena.iniciar();
   await escena.primerCuadro();
+  let automaticos = null; // recorridos de la etapa 13 (#medicion= y #recorrido=)
   // Interfaz para la verificación automática y el modo autor.
   window.escenario = {
     estadisticas: escena.estadisticas,
@@ -249,6 +251,7 @@ async function iniciar() {
     vista: (id, vista) => escena.mirar(ancla(id), vista),
     estado: () => obtener(),
     deteccion: () => deteccion?.datos() ?? null,
+    automaticos: () => automaticos?.datos() ?? null,
     dibujo: (activo) => (activo ? escena.iniciar() : escena.pausar()),
     dibujarCuadro: () => escena.dibujar(),
     // Verificación: fuerza el recálculo de la sombra en el cuadro siguiente.
@@ -276,6 +279,7 @@ async function iniciar() {
     proyectarPunto: (p) => proyectar(escena, new THREE.Vector3(...p)),
   };
   marcarListo();
+  automaticos = montar('recorridos automáticos', () => iniciarAutomaticos(parametros, escena));
 }
 
 iniciar();

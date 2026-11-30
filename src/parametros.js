@@ -3,6 +3,8 @@
 // cuadros por segundo con la cámara quieta (30 por defecto; ritmo.js). #calidad=alta, media o liviana fija la calidad
 // (sin ella, la detección de src/escena/deteccion.js puede bajarla un nivel); #deteccion= cambia el umbral de esa
 // detección en cuadros por segundo (0 la apaga). #c=C5,C7 abre el panel de condiciones con esas condiciones activas.
+// Etapa 13: #medicion=3 recorre los estados midiendo 3 s en cada uno; #recorrido=6 avanza solo con 6 s de espera (video);
+// #paradas=P06,P19 limita los dos recorridos a esas paradas.
 import { limitar } from './util/interpolar.js';
 import { CPS } from './escena/ritmo.js';
 import { esNivel } from './calidad.js';
@@ -22,6 +24,10 @@ export function leerParametros(hash = window.location.hash) {
   const paso = parseInt(p.get('paso'), 10);
   const cps = parseFloat(p.get('cps'));
   const deteccion = parseFloat(p.get('deteccion'));
+  const segundos = (clave) => {
+    const x = parseFloat(p.get(clave));
+    return Number.isFinite(x) && x > 0 ? limitar(x, 0.1, 60) : null;
+  };
   return {
     exageracion: Number.isFinite(ex) ? limitar(ex, EXAGERACION.minima, EXAGERACION.maxima) : EXAGERACION.inicial,
     anclas: p.get('anclas') === '1',
@@ -41,6 +47,10 @@ export function leerParametros(hash = window.location.hash) {
     condiciones: p.has('c') ? p.get('c').split(',').filter(Boolean) : null,
     // #diagrama=1 abre el diagrama de la teoría de cambio con el panel (etapa 10.b.b; respaldo).
     diagrama: p.get('diagrama') === '1',
+    // Recorridos automáticos (etapa 13): segundos por estado, o null.
+    medicion: segundos('medicion'),
+    recorrido: segundos('recorrido'),
+    paradas: p.has('paradas') ? p.get('paradas').split(',').filter(Boolean) : null,
   };
 }
 

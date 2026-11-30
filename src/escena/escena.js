@@ -24,6 +24,15 @@ const DESPLAZAMIENTO_REM = 8;
 const DESPLAZAMIENTO_PANEL_REM = 2.5;
 const CAPA_PANEL = 'teoria_cambio';
 const DURACION_CORRIMIENTO = 0.8; // s
+// Ángulo vertical de la cámara en 16:9. En una pantalla más alta (16:10 del MacBook Air, etapa 13) el ángulo crece
+// para conservar el ancho visible de 16:9: la maqueta y sus rótulos quedan entre los paneles, como en 16:9.
+const ANGULO_VERTICAL = 35;
+const PROPORCION_REFERENCIA = 16 / 9;
+function anguloVertical(aspecto) {
+  if (aspecto >= PROPORCION_REFERENCIA) return ANGULO_VERTICAL;
+  const t = Math.tan(THREE.MathUtils.degToRad(ANGULO_VERTICAL / 2)) * (PROPORCION_REFERENCIA / aspecto);
+  return THREE.MathUtils.radToDeg(2 * Math.atan(t));
+}
 
 // Vista general inicial: ángulos en grados respecto del centro de la maqueta.
 // Desde el suroccidente: la ladera, orientada al occidente, mira a la cámara.
@@ -88,7 +97,7 @@ export function crearEscena(contenedor, opciones = {}) {
   escena.add(luces.grupo);
 
   const aspecto = contenedor.clientWidth / contenedor.clientHeight;
-  const camara = new THREE.PerspectiveCamera(35, aspecto, 10, 20000);
+  const camara = new THREE.PerspectiveCamera(anguloVertical(aspecto), aspecto, 10, 20000);
   camara.position.copy(posicionEsferica(VISTA_GENERAL));
   camara.lookAt(0, 0, 0);
   const posproceso = crearPosproceso(renderizador, escena, camara, opciones);
@@ -138,6 +147,7 @@ export function crearEscena(contenedor, opciones = {}) {
     const ancho = contenedor.clientWidth;
     const alto = contenedor.clientHeight;
     camara.aspect = ancho / alto;
+    camara.fov = anguloVertical(camara.aspect);
     aplicarDesplazamiento();
     camara.updateProjectionMatrix();
     renderizador.setSize(ancho, alto);
@@ -184,6 +194,10 @@ export function crearEscena(contenedor, opciones = {}) {
   // forzado (verificación).
   let marca = null;
   let dibujados = 0;
+  // Costo del cuadro (medición de la etapa 13): con la clave «medicion» en 'costo', la lectura de un píxel tras dibujar
+  // espera a la tarjeta gráfica; el tiempo hasta ahí mide el margen aunque la pantalla limite los cuadros.
+  let costo = null;
+  const pixel = new Uint8Array(4);
   function cuadro(forzado) {
     const ahora = performance.now();
     if (controles.enabled) controles.update();
@@ -201,6 +215,11 @@ export function crearEscena(contenedor, opciones = {}) {
       renderizador.setRenderTarget(null);
       renderizador.render(superposicion, camara);
       renderizador.autoClear = true;
+    }
+    if (obtener().medicion === 'costo') {
+      const gl = renderizador.getContext();
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      costo = performance.now() - ahora;
     }
     if (avisarPrimerCuadro) {
       avisarPrimerCuadro();
@@ -236,8 +255,9 @@ export function crearEscena(contenedor, opciones = {}) {
     pausar: () => renderizador.setAnimationLoop(null),
     dibujar: () => cuadro(true),
     primerCuadro: () => primerCuadro,
-    // Cuadros dibujados desde el arranque (detección de calidad).
+    // Cuadros dibujados desde el arranque (detección de calidad) y costo del último cuadro medido (ms).
     cuadros: () => dibujados,
+    costo: () => costo,
     // Cifras de rendimiento para la verificación automática.
     estadisticas: () => ({
       llamadas: renderizador.info.render.calls,
