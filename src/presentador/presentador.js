@@ -10,6 +10,8 @@ import { crearCanal, CLAVES_PUBLICADAS } from './canal.js';
 import { esNivel, NOMBRE_CALIDAD } from '../calidad.js';
 import { crearActual, crearSiguiente, crearIndice, crearControles } from './paneles.js';
 import { crearCronometro, crearVistaCronometro } from './cronometro.js';
+import { crearActividad } from './actividad.js';
+import { crearAlertas } from './alertas.js';
 
 const LATIDO_MS = 2000;
 const SIN_RESPUESTA_MS = 5000;
@@ -24,6 +26,8 @@ const TECLAS = {
   h: ['alternar', { clave: 'interfaz' }],
   v: ['calidad'],
   m: ['alternar', { clave: 'miniatura' }],
+  t: ['panel'],
+  d: ['diagrama'],
 };
 MOMENTOS.forEach((m, n) => (TECLAS[String(n)] = ['momento', { n }]));
 
@@ -59,9 +63,13 @@ function iniciar(raiz) {
   const conexion = seccion(barra, 'conexion', 'div');
   const vistaEstado = seccion(barra, 'barra-estado', 'div');
   const rejilla = seccion(raiz, 'rejilla', 'main');
-  montar('actual', () => crearActual(seccion(rejilla, 'panel actual')));
+  const actual = montar('actual', () => crearActual(seccion(rejilla, 'panel actual')));
+  // Actividad (etapa 12): condiciones operables con el panel abierto en la vista principal.
+  if (actual) montar('actividad', () => crearActividad(actual.ranura, ordenar));
   const columna = seccion(rejilla, 'columna', 'div');
   const panelCrono = seccion(columna, 'panel cronometro');
+  // Alertas por momento (etapa 12), sobre el cronómetro.
+  const alertas = montar('alertas', () => crearAlertas(seccion(panelCrono, 'crono-alerta', 'div'), { momentos: MOMENTOS, tolerancia: contenido.tolerancia_minutos, previo: contenido.aviso_previo_minutos }));
   montar('siguiente', () => crearSiguiente(seccion(columna, 'panel siguiente'), ordenar));
   montar('controles', () => crearControles(seccion(columna, 'panel controles'), ordenar));
   montar('índice', () => crearIndice(seccion(columna, 'panel indice'), ordenar));
@@ -73,7 +81,10 @@ function iniciar(raiz) {
       ensayoObjetivo: contenido.ensayo_objetivo,
       tolerancia: contenido.tolerancia_minutos,
       // Con retraso acumulado, las paradas saltables se resaltan en el índice y en «Siguiente».
-      alPintar: (l) => (raiz.dataset.retraso = l.retraso ? 'si' : 'no'),
+      alPintar: (l) => {
+        raiz.dataset.retraso = l.retraso ? 'si' : 'no';
+        alertas?.pintar(l);
+      },
     }),
   );
   suscribir('parada', ({ parada }) => {

@@ -2,7 +2,8 @@
 // distinguibles, cada condición sola sin cambio de escenario y con su aviso, rótulos de escena, hash #c=, tecla T en
 // otra parada y código sin reglas escritas (criterios de la etapa 10). La página abre en #p=P19&c=…&captura=1.
 // El diagrama (etapa 10.b.a) se revisa en revisar-diagrama.mjs y la escena de los efectos (etapa 10.b.b) en
-// revisar-efectos.mjs, con el panel abierto; sus fallas y su informe van aquí.
+// revisar-efectos.mjs, con el panel abierto; sus fallas y su informe van aquí, como los de la etapa 12 (ficha de sesión,
+// actividad y tarea; revisar-actividad.mjs).
 import path from 'node:path';
 import { readFile, readdir } from 'node:fs/promises';
 import { crearMotor } from '../../src/reglas/motor.js';
@@ -10,6 +11,7 @@ import { ir } from './revisar-procesos.mjs';
 import { irPorHash } from './revisar-paradas.mjs';
 import { revisarDiagrama, fallasDiagrama, seccionDiagrama } from './revisar-diagrama.mjs';
 import { revisarEfectos, fallasEfectos, seccionEfectos } from './revisar-efectos.mjs';
+import { revisarActividad, fallasActividad, seccionActividad } from './revisar-actividad.mjs';
 
 const MAXIMO_ROTULOS = 7;
 const PARADA = 'P19';
@@ -205,6 +207,12 @@ export async function revisarReglas(pagina, { dirCapturas, datos, raiz }) {
   const siguiente = await pagina.evaluate(leer);
   r.cierraAlAvanzar = !siguiente.abierto && siguiente.botonera && !siguiente.condiciones.length;
 
+  // Etapa 12: ficha de sesión, preguntas en pantalla, tarea y demostración de la actividad (revisar-actividad.mjs).
+  const actividad = await revisarActividad(pagina, { dirCapturas, datos, motor });
+  r.capturas.push(...actividad.capturas);
+  r.fallasActividad = fallasActividad(actividad);
+  r.lineasActividad = seccionActividad(actividad);
+
   r.codigo = await reglasEnCodigo(raiz, datos);
   return r;
 }
@@ -244,6 +252,7 @@ export function fallasReglas(r) {
   for (const h of r.codigo.halladas) falla(`regla escrita en el código (${h})`);
   f.push(...(r.fallasDiagrama ?? ['Diagrama de la teoría de cambio: sin datos']));
   f.push(...(r.fallasEfectos ?? ['Escena de la teoría de cambio: sin datos']));
+  f.push(...(r.fallasActividad ?? ['Etapa 12: sin datos']));
   return f;
 }
 
@@ -274,6 +283,7 @@ export function seccionReglas(r, resumen) {
     `- Capturas: ${r.capturas.map((c) => `\`capturas/${c}\``).join(', ')}`,
     ...(r.lineasDiagrama ?? []),
     ...(r.lineasEfectos ?? []),
+    ...(r.lineasActividad ?? []),
     '',
   );
   return lineas;

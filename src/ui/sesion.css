@@ -1,0 +1,69 @@
+/* Etapa 12: ficha de sesión (src/ui/sesion.js, P01), tarea auténtica (src/ui/tarea.js, P26) y pregunta en pantalla
+   (src/ui/pregunta.js, P02, P19 y P26). Los dos paneles usan la caja de lente.css. Letra de 1 rem como mínimo. */
+
+/* La ficha de sesión lleva más texto que las otras fichas de la izquierda: 21 rem de ancho. */
+.lente.sesion {
+  width: 21rem;
+}
+
+.sesion-campo {
+  margin: 0 0 0.15rem;
+}
+
+.sesion-rotulo {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.sesion-pregunta {
+  padding-left: 0.5rem;
+  border-left: 0.2rem solid var(--acento);
+}
+
+.tarea-consigna {
+  margin: 0 0 0.4rem;
+  padding-left: 1.4rem;
+}
+
+.tarea-punto {
+  margin: 0 0 0.25rem;
+}
+
+.tarea-producto {
+  margin: 0 0 0.3rem;
+  padding-left: 0.5rem;
+  border-left: 0.2rem solid var(--acento);
+  font-weight: 600;
+}
+
+/* Pregunta: franja superior entre el indicador de momento (18,4 rem) y la columna derecha (24 rem). */
+.pregunta {
+  position: absolute;
+  top: var(--margen);
+  left: calc(2 * var(--margen) + 18.4rem);
+  right: calc(2 * var(--margen) + 24rem);
+  box-sizing: border-box;
+  padding: 0.45rem 1rem 0.55rem;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-top: 0.25rem solid var(--acento);
+  border-radius: 0.4rem;
+  box-shadow: var(--sombra);
+  text-align: center;
+  pointer-events: none;
+}
+
+.pregunta[hidden] {
+  display: none;
+}
+
+.pregunta-rotulo {
+  margin: 0;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.pregunta-texto {
+  margin: 0.1rem 0 0;
+  font: 600 1.35rem/1.25 var(--tipo-titulo);
+}

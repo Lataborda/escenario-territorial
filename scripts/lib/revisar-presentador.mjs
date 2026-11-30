@@ -1,8 +1,10 @@
 // Vista del presentador: sincronía en ida y vuelta con la vista principal (dos pestañas del mismo
-// navegador) y cronómetro con reloj simulado. Captura en verificacion/capturas/presentador.png.
+// navegador) y cronómetro con reloj simulado. Captura en verificacion/capturas/presentador.png. Etapa 12: actividad desde el
+// presentador (revisar-actividad-presentador.mjs) y alertas del cronómetro por momento.
 import path from 'node:path';
 import { bloquearExternas, vigilar } from './revisar-pagina.mjs';
 import { pausarDibujo } from './revisar-paradas.mjs';
+import { pruebasActividad } from './revisar-actividad-presentador.mjs';
 
 export const VENTANA_PRESENTADOR = { width: 1440, height: 900 };
 const ESPERA_MS = 30000;
@@ -38,6 +40,13 @@ const ambas = async (principal, presentador, destino) =>
 const leerCrono = (pagina) => pagina.evaluate(() => window.presentador.cronometro());
 const fila = (l, id) => l.filas.find((f) => f.id === id);
 const textoDesvio = (pagina, id) => pagina.textContent(`.crono-tabla tbody tr[data-momento="${id}"] td:last-child`);
+// Alerta del cronómetro (etapa 12): nivel, texto y línea de saltables.
+const leerAlerta = (pagina) =>
+  pagina.evaluate(() => {
+    const a = document.querySelector('.crono-alerta');
+    const s = a?.querySelector('.crono-alerta-saltables');
+    return { visible: Boolean(a && !a.hidden), nivel: a?.dataset.nivel ?? '', texto: a?.querySelector('.crono-alerta-texto')?.textContent ?? '', saltables: s && !s.hidden ? s.textContent : '' };
+  });
 
 async function abrirPresentador(pagina, url) {
   await pagina.goto(url, { waitUntil: 'load', timeout: ESPERA_MS });
@@ -121,6 +130,8 @@ async function pruebasCronometro(principal, presentador, prueba, { url, dirCaptu
   let l = await leerCrono(presentador);
   r.m0 = await textoDesvio(presentador, 'M0');
   await prueba('M0 tras 1 min: desvío −2:00 frente a 3 min', () => l.enMarcha && fila(l, 'M0').real === MINUTO && r.m0 === '−2:00');
+  r.alertas = [await leerAlerta(presentador)];
+  await prueba('alerta de M0 tras 1 min: quedan 2:00', () => r.alertas[0].nivel === 'normal' && r.alertas[0].texto === 'M0 · quedan 2:00');
   await presentador.click('.indice-parada button[data-parada="P03"]');
   await ambas(principal, presentador, ['P03']);
   await presentador.clock.fastForward(7 * MINUTO);
@@ -128,12 +139,18 @@ async function pruebasCronometro(principal, presentador, prueba, { url, dirCaptu
   r.m1 = await textoDesvio(presentador, 'M1');
   await prueba('M1 tras 7 min: desvío +1:00 frente a 6 min; total 8:00', () =>
     fila(l, 'M1').real === 7 * MINUTO && r.m1 === '+1:00' && fila(l, 'M0').desvio === -2 * MINUTO && l.total === 8 * MINUTO && !l.retraso);
+  r.alertas.push(await leerAlerta(presentador));
+  await prueba('alerta de M1 a +1:00: meta cumplida, pasar a M2, sin saltables', () =>
+    r.alertas[1].nivel === 'meta' && r.alertas[1].texto === 'M1 · meta cumplida (+1:00): pasar a M2' && !r.alertas[1].saltables);
   await presentador.clock.fastForward(3 * MINUTO);
   l = await leerCrono(presentador);
   r.acumulado = await presentador.textContent('.crono-acumulado');
   await prueba('desvío acumulado +2:00 marca retraso y resalta las saltables', async () =>
     l.acumulado === 2 * MINUTO && l.retraso && r.acumulado === '+2:00' &&
     (await esperar(presentador, () => document.querySelector('.presentador').dataset.retraso === 'si')));
+  r.alertas.push(await leerAlerta(presentador));
+  await prueba('alerta de M1 a +4:00: excedido, con las saltables por delante de P03', () =>
+    r.alertas[2].nivel === 'excedido' && r.alertas[2].texto === 'M1 · excedido en +4:00' && r.alertas[2].saltables === 'Saltables por delante: P12 (0,5 min) · P15 (1 min) · P23 (1,5 min)');
   await presentador.click('.indice-parada button[data-parada="P14"]');
   await ambas(principal, presentador, ['P14']);
   await presentador.keyboard.press('ArrowRight');
@@ -151,6 +168,15 @@ async function pruebasCronometro(principal, presentador, prueba, { url, dirCaptu
   await presentador.click('#crono-reinicio');
   l = await leerCrono(presentador);
   await prueba('Reiniciar deja el cronómetro en cero', () => l.total === 0 && !l.iniciado);
+  r.alertas.push(await leerAlerta(presentador));
+  // Aviso previo: M3 (P14, meta 8 min) a 24 s de la meta.
+  await presentador.click('#crono-marcha');
+  await presentador.clock.fastForward(7 * MINUTO + 36000);
+  r.alertas.push(await leerAlerta(presentador));
+  await presentador.click('#crono-marcha');
+  await presentador.click('#crono-reinicio');
+  await prueba('sin iniciar no hay alerta; a 24 s de la meta de M3, aviso previo', () =>
+    !r.alertas[3].visible && r.alertas[4].nivel === 'aviso' && r.alertas[4].texto === 'M3 · queda 0:24: preparar el paso a M4');
   return r;
 }
 
@@ -184,6 +210,8 @@ export async function revisarPresentador(navegador, url, { origen, dirCapturas }
     if (!r.cargo) throw new Error('el presentador no se conectó con la vista principal');
     await presentador.clock.pauseAt(new Date(RELOJ.getTime() + MINUTO));
     await pruebasSincronia(principal, presentador, prueba);
+    const secuencia = await presentador.evaluate(() => [...document.querySelectorAll('.act-pasos li')].map((x) => x.dataset.condicion));
+    r.capturaActividad = await pruebasActividad(principal, presentador, prueba, { esperar, ambas, secuencia, dirCapturas });
     r.cronometro = await pruebasCronometro(principal, presentador, prueba, { url: urlPresentador, dirCapturas });
     r.captura = r.cronometro.captura;
   } catch (error) {

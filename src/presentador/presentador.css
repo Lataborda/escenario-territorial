@@ -200,3 +200,12 @@ body {
   border-color: var(--acento);
   color: var(--acento);
 }
+
+.actual-pregunta {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+}
+
+.actual-pregunta[hidden] {
+  display: none;
+}

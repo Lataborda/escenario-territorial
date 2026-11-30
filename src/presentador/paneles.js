@@ -8,6 +8,7 @@ import { NOMBRE_CALIDAD } from '../calidad.js';
 import condiciones from '../../contenido/condiciones.json';
 import escenarios from '../../contenido/escenarios.json';
 import { motor, panelAbierto } from '../reglas/reglas.js';
+import { preguntaEnPantalla } from '../ui/pregunta.js';
 
 const elemento = (etiqueta, clase, texto) => {
   const e = document.createElement(etiqueta);
@@ -27,11 +28,14 @@ export function crearActual(contenedor) {
   const datos = elemento('p', 'actual-datos');
   const pasos = elemento('ol', 'actual-pasos');
   const teoria = elemento('p', 'actual-teoria');
+  // Ranura bajo la línea de la teoría de cambio: sección de la actividad (presentador.js, etapa 12).
+  const ranura = elemento('div', 'actual-ranura');
+  const pregunta = elemento('p', 'actual-pregunta');
   const notas = elemento('p', 'actual-notas');
   const ficha = elemento('p', 'actual-ficha');
   const fuentes = elemento('ul', 'actual-fuentes');
   contenedor.append(
-    cabeza, datos, pasos, teoria,
+    cabeza, datos, pasos, teoria, ranura, pregunta,
     elemento('h2', 'rotulo', 'Notas'), notas,
     elemento('h2', 'rotulo', 'Ficha en pantalla'), ficha,
     elemento('h2', 'rotulo', 'Fuentes'), fuentes,
@@ -74,8 +78,9 @@ export function crearActual(contenedor) {
   suscribir(['parada', 'paso'], pintar);
   pintar(obtener());
 
-  // Teoría de cambio (etapa 10.b.a), de solo lectura: con el panel de condiciones abierto en la vista principal,
-  // condiciones activas, escenario derivado, condiciones sin efecto territorial y diagrama abierto. La etapa 12 las opera.
+  // Teoría de cambio (etapa 10.b.a), resumen de solo lectura: con el panel de condiciones abierto en la vista principal,
+  // condiciones activas, escenario derivado, condiciones sin efecto territorial y diagrama abierto. Se operan desde la
+  // sección de la actividad (actividad.js, etapa 12).
   function pintarTeoria(e) {
     teoria.hidden = !panelAbierto(e);
     if (teoria.hidden) return;
@@ -91,6 +96,17 @@ export function crearActual(contenedor) {
   }
   suscribir(['condiciones', 'capas', 'diagrama'], pintarTeoria);
   pintarTeoria(obtener());
+
+  // Pregunta que muestra la vista principal (etapa 12): orientadora en P02 y P26, de la actividad en P19.
+  function pintarPregunta(e) {
+    const p = preguntaEnPantalla(e);
+    pregunta.hidden = !p;
+    pregunta.dataset.tipo = p?.tipo ?? '';
+    pregunta.textContent = p ? `En pantalla (${p.rotulo.toLowerCase()}): ${p.texto}` : '';
+  }
+  suscribir(['parada', 'capas', 'modo'], pintarPregunta);
+  pintarPregunta(obtener());
+  return { ranura };
 }
 
 // Paso o parada siguiente; si la parada siguiente es saltable, ofrece omitirla.

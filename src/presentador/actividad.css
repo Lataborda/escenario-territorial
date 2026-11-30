@@ -1,0 +1,129 @@
+/* Actividad desde el presentador (src/presentador/actividad.js, etapa 12). */
+
+.actividad {
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.6rem 0.6rem;
+  border: 1px solid var(--acento);
+  border-radius: 0.4rem;
+  background: var(--acento-suave);
+}
+
+.actividad[hidden],
+.act-secuencia[hidden] {
+  display: none;
+}
+
+.actividad > .rotulo:first-child {
+  margin-top: 0;
+}
+
+.act-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.act-rotulo {
+  margin-right: 0.2rem;
+  color: var(--texto-suave);
+}
+
+.act-diagrama {
+  margin-left: auto;
+}
+
+.act-condiciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+
+.act-condicion {
+  text-align: left;
+}
+
+.actividad .boton[aria-pressed='true'] {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+
+.act-condicion.sin-efecto[aria-pressed='true'] {
+  background: #fff;
+  color: var(--acento);
+  border-style: dashed;
+}
+
+.act-condicion.sin-efecto::after {
+  content: ' ▲';
+  color: var(--pendiente);
+}
+
+.act-secuencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.act-siguiente {
+  font-weight: 600;
+}
+
+.act-pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--texto-suave);
+}
+
+.act-pasos li {
+  padding: 0 0.3rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.2rem;
+}
+
+.act-pasos li.activa {
+  border-color: var(--acento);
+  color: var(--acento);
+  font-weight: 600;
+}
+
+/* Alertas del cronómetro por momento (src/presentador/alertas.js, etapa 12). */
+.crono-alerta {
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-left: 0.3rem solid var(--acento);
+  border-radius: 0.2rem;
+  background: var(--acento-suave);
+  font-weight: 600;
+}
+
+.crono-alerta[hidden],
+.crono-alerta-saltables[hidden] {
+  display: none;
+}
+
+.crono-alerta[data-nivel='aviso'],
+.crono-alerta[data-nivel='meta'] {
+  border-left-color: var(--pendiente);
+  background: #f4ead6;
+  color: var(--pendiente);
+}
+
+.crono-alerta[data-nivel='excedido'] {
+  border-left-color: var(--excedido);
+  background: #f6dfd8;
+  color: var(--excedido);
+}
+
+.crono-alerta-saltables {
+  font-weight: 400;
+  color: var(--texto);
+}

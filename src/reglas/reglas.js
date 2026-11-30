@@ -26,6 +26,13 @@ export function alternarCondicion(id) {
   cambiar({ condiciones: motor.ordenar(nuevas) });
 }
 
+/** Fija una condición con el valor dado (orden del presentador, etapa 12). Solo con el panel abierto y una condición conocida. */
+export function fijarCondicion(id, activa) {
+  const { condiciones } = obtener();
+  if (!panelAbierto() || !motor.condiciones.includes(id) || condiciones.includes(id) === activa) return;
+  cambiar({ condiciones: motor.ordenar(activa ? [...condiciones, id] : condiciones.filter((c) => c !== id)) });
+}
+
 /** Aplica un preajuste del contenido. */
 export function aplicarPreajuste(id) {
   const condiciones = motor.preajuste(id);

@@ -1,5 +1,5 @@
 // respaldo/notas.md: notas del presentador por momento y parada, con inicio previsto, pasos,
-// diapositiva del respaldo, ficha en pantalla y fuentes. Sirve cuando la vista del presentador no está.
+// diapositiva del respaldo, ficha en pantalla, paneles de la etapa 12 y fuentes. Sirve cuando la vista del presentador no está.
 import { abreviar } from '../../src/util/fuentes.js';
 
 const minutos = (x) => `${String(x).replace('.', ',')} min`;
@@ -7,6 +7,19 @@ const reloj = (min) => {
   const s = Math.round(min * 60);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
+
+// Paneles de la etapa 12 que acompañan a la ficha: pregunta en pantalla, ficha de sesión y tarea auténtica.
+function paneles(p, contenido) {
+  const capas = [p.estado, ...(p.pasos ?? []).map((x) => x.estado)].flatMap((e) => e?.capas ?? []);
+  const s = contenido.ficha_sesion;
+  const t = contenido.tarea;
+  const l = [];
+  if (capas.includes('pregunta_detonante')) l.push(`**Pregunta en pantalla.** ${s.pregunta_orientadora}`);
+  if (p.actividad) l.push(`**Pregunta en pantalla.** ${p.actividad.pregunta}`, `**Secuencia sugerida.** ${p.actividad.secuencia.join(', ')}`);
+  if (capas.includes('ficha_sesion')) l.push(`**${s.titulo}.** ${s.campos.map((c) => `${c.rotulo}: ${s[c.clave]}`).join(' ')}`);
+  if (capas.includes('tarea') && t) l.push(`**${t.titulo}.** ${t.consigna.map((x, i) => `${i + 1}. ${x}`).join(' ')} ${t.producto}`);
+  return l.flatMap((x) => [x, '']);
+}
 
 /** contenido: paradas.json; fuentes: objeto de fuentes.json; diapositivas: lista del respaldo. */
 export function notasPresentador({ contenido, fuentes, diapositivas, huella, fecha }) {
@@ -42,7 +55,7 @@ export function notasPresentador({ contenido, fuentes, diapositivas, huella, fec
       if (p.estado_texto !== 'revisado') datos.push(`texto en ${p.estado_texto}`);
       l.push(`### ${p.id} · ${p.titulo}`, '', `- ${datos.join(' · ')}`);
       if (n > 1) l.push(`- Pasos: ${p.pasos.map((x) => x.rotulo).join(' · ')}`);
-      l.push('', `**Notas.** ${p.notas}`, '', `**Ficha en pantalla.** ${p.ficha}`, '');
+      l.push('', `**Notas.** ${p.notas}`, '', `**Ficha en pantalla.** ${p.ficha}`, '', ...paneles(p, contenido));
       const f = abreviar(p.fuentes, fuentes).map((x) => (x.pendiente ? `${x.texto} (por verificar)` : x.texto));
       l.push(`**Fuentes.** ${f.join(' · ')}`, '');
       inicio += p.minutos;

@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { CAPA_HISTORICA } from '../coberturas/historia.js';
 import { CAPA_TAPE } from '../ui/tape.js';
+import { CAPA_SESION } from '../ui/sesion.js';
+import { CAPA_TAREA } from '../ui/tarea.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { obtener, suscribir } from '../estado.js';
 import { crearPosproceso } from './posproceso.js';
@@ -106,8 +108,8 @@ export function crearEscena(contenedor, opciones = {}) {
   controles.enabled = false;
 
   // Corrimiento de la vista en rem. Al abrir o cerrar el panel de condiciones o la ficha de una lente (etapa 11.a), ambos
-  // a la izquierda (también la ficha del año de la capa histórica y el panel de TAPE, etapa 11.c), cambia de forma gradual (sin
-  // #captura=1); al ocultar la interfaz (tecla H) y al cambiar el tamaño de la ventana, de inmediato.
+  // a la izquierda (también la ficha del año de la capa histórica y el panel de TAPE, etapa 11.c, y la ficha de sesión y la
+  // tarea, etapa 12), cambia de forma gradual (sin #captura=1); al ocultar la interfaz (tecla H) y al cambiar el tamaño de la ventana, de inmediato.
   const corrimiento = { rem: null };
   let ajuste = null;
   function aplicarDesplazamiento() {
@@ -120,7 +122,7 @@ export function crearEscena(contenedor, opciones = {}) {
   }
   function desplazar() {
     const e = obtener();
-    const izquierda = e.capas.includes(CAPA_PANEL) || e.lente || e.capas.includes(CAPA_HISTORICA) || e.capas.includes(CAPA_TAPE);
+    const izquierda = e.lente || [CAPA_PANEL, CAPA_HISTORICA, CAPA_TAPE, CAPA_SESION, CAPA_TAREA].some((c) => e.capas.includes(c));
     const objetivo = izquierda ? DESPLAZAMIENTO_PANEL_REM : DESPLAZAMIENTO_REM;
     ajuste?.kill();
     ajuste = null;

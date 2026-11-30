@@ -11,7 +11,8 @@ export const NOMBRE_CANAL = 'escenario-territorial';
 export const CLAVES_PUBLICADAS = ['parada', 'paso', 'escala', 'modo', 'interfaz', 'calidad', 'miniatura', 'condiciones', 'capas', 'diagrama'];
 
 // Órdenes que acepta la vista principal.
-export const ACCIONES = ['siguiente', 'anterior', 'irA', 'momento', 'libre', 'alternar', 'calidad'];
+// Etapa 12 (actividad desde el presentador): condicion { id, activa }, preajuste { id }, diagrama y panel (tecla T).
+export const ACCIONES = ['siguiente', 'anterior', 'irA', 'momento', 'libre', 'alternar', 'calidad', 'condicion', 'preajuste', 'diagrama', 'panel'];
 export const ALTERNABLES = ['interfaz', 'miniatura'];
 
 export function crearCanal(nombre = NOMBRE_CANAL) {

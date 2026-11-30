@@ -4,6 +4,7 @@ import { obtener, cambiar, suscribir } from '../estado.js';
 import { siguiente, anterior, irA, irAMomento, alternarLibre } from '../navegacion/recorrido.js';
 import { crearCanal, CLAVES_PUBLICADAS, ALTERNABLES } from './canal.js';
 import { siguienteCalidad } from '../calidad.js';
+import { fijarCondicion, aplicarPreajuste, alternarDiagrama, alternarPanel, panelAbierto } from '../reglas/reglas.js';
 
 const resumen = (e) => Object.fromEntries(CLAVES_PUBLICADAS.map((k) => [k, e[k]]));
 
@@ -16,6 +17,12 @@ const ORDENES = {
   alternar: (m) => ALTERNABLES.includes(m.clave) && cambiar({ [m.clave]: !obtener()[m.clave] }),
   // Calidad: pasa al nivel siguiente, como la tecla V.
   calidad: () => cambiar({ calidad: siguienteCalidad(obtener().calidad) }),
+  // Teoría de cambio (etapa 12): el presentador opera las condiciones sin tocar la vista compartida. Las condiciones y
+  // los preajustes solo actúan con el panel abierto; el motor descarta los identificadores desconocidos.
+  condicion: (m) => typeof m.id === 'string' && typeof m.activa === 'boolean' && fijarCondicion(m.id, m.activa),
+  preajuste: (m) => typeof m.id === 'string' && panelAbierto() && aplicarPreajuste(m.id),
+  diagrama: () => alternarDiagrama(),
+  panel: () => alternarPanel(),
 };
 
 export function crearSincronia() {

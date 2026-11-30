@@ -20,6 +20,9 @@ import { crearDiagrama } from './diagrama.js';
 import { crearLente } from './lente.js';
 import { crearHistoria } from './historia.js';
 import { crearTape } from './tape.js';
+import { crearSesion } from './sesion.js';
+import { crearTarea } from './tarea.js';
+import { crearPregunta } from './pregunta.js';
 import actores from '../../contenido/actores.json';
 import { ESTILO as ESTILO_RED } from '../actores/estilo.js';
 
@@ -72,6 +75,11 @@ export function crearInterfaz(raiz) {
   montar('historia', crearHistoria, parte('lente historia', 'aside'));
   // Panel de TAPE (P23, etapa 11.c), en el mismo lugar.
   montar('tape', crearTape, parte('lente tape', 'aside'));
+  // Ficha de sesión (P01) y tarea auténtica (P26), etapa 12, en el mismo lugar.
+  montar('ficha de sesión', crearSesion, parte('lente sesion', 'aside'));
+  montar('tarea', crearTarea, parte('lente tarea', 'aside'));
+  // Pregunta en pantalla (P02, P19 y P26), arriba al centro.
+  montar('pregunta', crearPregunta, parte('pregunta', 'aside'));
   const ficha = parte('ficha', 'aside');
   ficha.setAttribute('aria-live', 'polite');
   montar('ficha', crearFicha, ficha);
