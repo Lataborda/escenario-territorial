@@ -19,6 +19,7 @@ import { crearCondiciones } from './condiciones.js';
 import { crearDiagrama } from './diagrama.js';
 import { crearLente } from './lente.js';
 import { crearHistoria } from './historia.js';
+import { crearTape } from './tape.js';
 import actores from '../../contenido/actores.json';
 import { ESTILO as ESTILO_RED } from '../actores/estilo.js';
 
@@ -69,6 +70,8 @@ export function crearInterfaz(raiz) {
   montar('lente', crearLente, parte('lente', 'aside'));
   // Ficha del año de la capa histórica (P16), en el mismo lugar.
   montar('historia', crearHistoria, parte('lente historia', 'aside'));
+  // Panel de TAPE (P23, etapa 11.c), en el mismo lugar.
+  montar('tape', crearTape, parte('lente tape', 'aside'));
   const ficha = parte('ficha', 'aside');
   ficha.setAttribute('aria-live', 'polite');
   montar('ficha', crearFicha, ficha);

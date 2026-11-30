@@ -1,0 +1,22 @@
+/* Panel de TAPE (src/ui/tape.js, P23): lista numerada de los diez elementos de la CAET con el elemento resaltado.
+   Comparte la caja de la ficha de la lente (lente.css). Letra de 1 rem como mínimo. */
+
+.tape-elementos {
+  margin: 0.15rem 0 0.3rem;
+  padding-left: 1.6rem;
+}
+
+.tape-elemento {
+  margin: 0;
+}
+
+.tape-resaltado {
+  font-weight: 600;
+  color: var(--acento);
+}
+
+.tape-indices {
+  margin: 0 0 0.4rem;
+  padding-left: 0.5rem;
+  border-left: 0.2rem solid var(--acento);
+}

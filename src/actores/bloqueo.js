@@ -11,7 +11,7 @@ import { crearTrazo } from '../escena/lineas.js';
 import { crearNube } from '../flujos/particulas.js';
 import { arco, crearRuta, segmentosDe } from '../flujos/curvas.js';
 import { crearLindero } from './lindero.js';
-import { sitioRotulo } from './lentes.js';
+import { sitioRotulo } from './escena.js';
 import { ALTO_NODO } from './mercados.js';
 import { ESTILO } from './estilo.js';
 

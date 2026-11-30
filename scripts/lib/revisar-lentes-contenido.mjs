@@ -1,8 +1,12 @@
 // Lentes, capa histórica y flujos de conocimiento (etapa 11.a) en contenido/: capas conocidas, anclas de los rótulos,
 // puntos del plano, textos de la ficha de la lente y del contraste, y años con texto y fuente. Etapa 11.b: mecanismos
 // de bloqueo de actores.json (cinco rótulos con título y texto, fincas, destino y proveedores del abastecimiento).
+// Etapa 11.c: escenas de actores.json (capa conocida, fincas, estilo con trazo, fuentes y rótulos) y panel de TAPE de
+// medicion.json (diez elementos, uno resaltado, pasos con texto y fuentes).
+import { ESTILO } from '../../src/actores/estilo.js';
 const MAXIMO_ROTULOS = 7;
 const MECANISMOS = 5; // retornos crecientes de adopción (Magrini et al.)
+const ELEMENTOS = 10; // elementos de la agroecología en la CAET (Mottet et al. 2020, tabla 3)
 
 export function revisarLentes(datos) {
   const errores = [];
@@ -75,6 +79,26 @@ export function revisarLentes(datos) {
     }
     if (!/ilustrativ/.test(b.nota ?? '')) errores.push(`${donde}: falta la nota de disposición ilustrativa`);
     if (!b.fuentes?.length) errores.push(`${donde}: sin fuentes`);
+  }
+  for (const x of datos.actores?.escenas ?? []) {
+    const donde = `actores.json · escenas · ${x.capa}`;
+    capa(x.capa, donde);
+    for (const f of x.fincas ?? []) if (!anclas.has(f)) errores.push(`${donde}: finca desconocida «${f}»`);
+    if (x.estilo && !ESTILO[x.estilo]?.linea) errores.push(`${donde}: estilo sin trazo «${x.estilo}»`);
+    if (!x.fuentes?.length) errores.push(`${donde}: sin fuentes`);
+    for (const r of x.rotulos ?? []) if (!r.texto?.trim()) errores.push(`${donde} · ${r.id}: rótulo sin texto`);
+    rotulos(x.rotulos, donde);
+  }
+  const t = datos.medicion?.tape;
+  if (t) {
+    const donde = 'medicion.json · tape';
+    capa(t.capa, donde);
+    const ids = (t.paso1?.elementos ?? []).map((x) => x.id);
+    if (ids.length !== ELEMENTOS || new Set(ids).size !== ELEMENTOS) errores.push(`${donde}: ${ids.length} elementos (se esperan ${ELEMENTOS} distintos)`);
+    if (!ids.includes(t.paso1?.resaltado)) errores.push(`${donde}: elemento resaltado desconocido «${t.paso1?.resaltado}»`);
+    for (const k of ['titulo', 'indices']) if (!t.paso1?.[k]?.trim()) errores.push(`${donde} · paso1: falta «${k}»`);
+    for (const k of ['titulo', 'texto']) if (!t.paso2?.[k]?.trim()) errores.push(`${donde} · paso2: falta «${k}»`);
+    if (!t.nota?.trim() || !(t.fuentes ?? []).length) errores.push(`${donde}: sin nota o sin fuentes`);
   }
   return { errores, avisos: [] };
 }

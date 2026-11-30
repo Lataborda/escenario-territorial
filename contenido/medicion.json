@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "nota": "Marcos de medición de M5 (etapa 11.c). Panel de TAPE de P23: los diez elementos de la caracterización (CAET) con el elemento resaltado y la dimensión económica del paso 2. Nombres en traducción propia de Mottet et al. (2020), tablas 3 y 4. Sin puntajes.",
+  "tape": {
+    "capa": "mesmis_tape",
+    "titulo": "TAPE",
+    "subtitulo": "Evaluación del desempeño de la agroecología",
+    "paso1": {
+      "titulo": "Paso 1 · Caracterización de la transición (CAET)",
+      "elementos": [
+        { "id": "diversidad", "nombre": "Diversidad" },
+        { "id": "sinergias", "nombre": "Sinergias" },
+        { "id": "eficiencia", "nombre": "Eficiencia" },
+        { "id": "reciclaje", "nombre": "Reciclaje" },
+        { "id": "resiliencia", "nombre": "Resiliencia" },
+        { "id": "cultura", "nombre": "Cultura y tradición alimentaria" },
+        { "id": "conocimiento", "nombre": "Creación conjunta e intercambio de conocimientos" },
+        { "id": "valores", "nombre": "Valores humanos y sociales" },
+        { "id": "economia_circular", "nombre": "Economía circular y solidaria" },
+        { "id": "gobernanza", "nombre": "Gobernanza responsable" }
+      ],
+      "resaltado": "economia_circular",
+      "indices": "Venta local, redes de productores, relación con los consumidores y sistema alimentario local"
+    },
+    "paso2": {
+      "titulo": "Paso 2 · Criterios de desempeño",
+      "texto": "Cinco dimensiones y diez criterios. Dimensión económica: productividad, ingreso y valor agregado."
+    },
+    "nota": "Traducción propia. Sin puntajes: valores sin medición en la finca.",
+    "fuentes": ["mottet:tabla 3", "mottet:tabla 4"]
+  },
+  "estado_texto": "borrador"
+}

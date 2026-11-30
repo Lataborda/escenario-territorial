@@ -76,6 +76,8 @@ export const ESTILO = {
   // Efectos de la teoría de cambio (etapa 10.b.b): fincas como islas y corredor interrumpido.
   islas: { linea: { color: 0xffd36e, ancho: 4.6, halo: 0x3a2806, borde: 3, encima: true, orden: 33 } },
   // Lentes de lectura (etapa 11.a): territorio delimitado de la lente agronómico-territorial.
+  // Finca del instrumento predial (IPPTA, P25, etapa 11.c).
+  ippta: { linea: { color: 0xfff1a8, ancho: 6, halo: 0x3a2806, borde: 3.4, encima: true, orden: 35 } },
   lente_territorio: { linea: { color: 0xffffff, ancho: 3.6, halo: 0x1f2a3a, borde: 2.8, encima: true, orden: 29 } },
   corredor_incompleto: { linea: { color: 0xe4ffb8, ancho: 4.6, halo: 0x1d3a0c, borde: 3, encima: true, orden: 31 } },
   // Límites administrativos: trazo discontinuo («guion» y «hueco» en unidades de escena).
