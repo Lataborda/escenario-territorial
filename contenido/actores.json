@@ -548,7 +548,7 @@
       "fincas": ["F2"],
       "estilo": "ippta",
       "rotulos": [
-        { "id": "ippta", "titulo": "IPPTA", "texto": "Planificación predial con la familia", "en": "F2" }
+        { "id": "ippta", "titulo": "IPPTA", "texto": "Plan de acción con la familia", "en": "F2", "lado": "abajo" }
       ],
       "fuentes": ["res331:art. 3, num. 8, p. 4", "res331:línea 2.2, p. 50"]
     }
