@@ -222,7 +222,7 @@
         "capa": "lente_l4",
         "rotulos": [
           { "id": "expansion", "titulo": "Expansión de la matriz", "texto": "Desterritorialización", "en": "ingenio" },
-          { "id": "territorios", "titulo": "Territorios campesinos y étnicos", "texto": "Reterritorialización", "en": "F3" }
+          { "id": "territorios", "titulo": "Territorios campesinos y étnicos", "texto": "Reterritorialización", "entre": ["zrc", "resguardo"] }
         ]
       }
     }

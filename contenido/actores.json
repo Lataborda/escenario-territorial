@@ -21,6 +21,16 @@
       "anclas": ["F2", "F3"]
     },
     {
+      "id": "organizacion_ladera",
+      "nombre": "Organización de familias de la ladera",
+      "escala_texto": "vereda, territorio",
+      "escalas": ["vereda", "territorio"],
+      "papel": "Transformación y venta de sus productos (economía propia)",
+      "categoria": "comunitario",
+      "anclas": [],
+      "fuentes": ["res331:art. 3, num. 3", "res331:lineamiento 3, p. 51"]
+    },
+    {
       "id": "familia_faro",
       "nombre": "Familia propietaria de la finca faro",
       "escala_texto": "finca",
@@ -209,13 +219,15 @@
         { "id": "gobernanza", "capa": "vinculos_actores", "rotulo": "Gobernanza" },
         { "id": "proximidad", "capa": "proximidades", "rotulo": "Proximidad geográfica y relacional" },
         { "id": "compras", "capa": "compras_publicas", "rotulo": "Compras públicas de alimentos" },
-        { "id": "familia", "capas": ["red_mercados", "proximidades", "compras_publicas", "actores", "actores_efecto"], "rotulo": "Familia productora" },
-        { "id": "comunitario", "capas": ["actores", "actores_efecto"], "rotulo": "Organización comunitaria" },
+        { "id": "economia_propia", "capa": "economia_propia", "rotulo": "Economía propia de la organización" },
+        { "id": "abastecimiento", "capa": "mecanismos_bloqueo", "rotulo": "Abastecimiento del ingenio" },
+        { "id": "familia", "capas": ["red_mercados", "proximidades", "compras_publicas", "economia_propia", "actores", "actores_efecto"], "rotulo": "Familia productora" },
+        { "id": "comunitario", "capas": ["economia_propia", "actores", "actores_efecto"], "rotulo": "Organización comunitaria" },
         { "id": "institucional", "capa": "actores", "rotulo": "Institución pública" },
         { "id": "aliado", "capas": ["spg", "actores", "actores_efecto"], "rotulo": "Aliado externo" },
-        { "id": "regimen", "capa": "actores", "rotulo": "Actor del régimen" },
+        { "id": "regimen", "capas": ["actores", "mecanismos_bloqueo"], "rotulo": "Actor del régimen" },
         { "id": "consumo", "capa": "actores", "rotulo": "Consumidores" },
-        { "id": "lindero", "capa": "lindero_territorio", "rotulo": "Lindero de propiedad" },
+        { "id": "lindero", "capas": ["lindero_territorio", "mecanismos_bloqueo"], "rotulo": "Lindero de propiedad" },
         { "id": "islas", "capa": "fincas_islas", "rotulo": "Finca diversificada" },
         { "id": "corredor_incompleto", "capa": "corredor_incompleto", "rotulo": "Corredor incompleto" },
         { "id": "figura_territorial", "capa": "figuras_territoriales", "rotulo": "Figura territorial" },
@@ -261,7 +273,8 @@
       { "id": "alcaldia", "tipo": "institucional", "x": 0.2, "z": 0.275, "posicion": "propuesta", "actor": "alcaldia" },
       { "id": "ambiental", "tipo": "institucional", "ancla": "rio_tributario", "actor": "autoridad_ambiental" },
       { "id": "colegios", "tipo": "institucional", "x": 0.25, "z": 0.318, "posicion": "propuesta", "actor": "colegios" },
-      { "id": "consumidores", "tipo": "consumo", "x": 0.195, "z": 0.332, "posicion": "propuesta", "actor": "consumidores" }
+      { "id": "consumidores", "tipo": "consumo", "x": 0.195, "z": 0.332, "posicion": "propuesta", "actor": "consumidores" },
+      { "id": "organizacion", "tipo": "comunitario", "x": 0.7, "z": 0.312, "posicion": "propuesta", "actor": "organizacion_ladera", "escenarios": ["S2", "S3"] }
     ],
     "sin_marcador": {
       "nota": "Actores de la lista sin nodo propio en la capa «actores».",
@@ -281,18 +294,20 @@
     },
     "figuras": {
       "capa": "figuras_territoriales",
-      "nota": "Figuras genéricas (decisión D3), de extensión propuesta: radio medio en unidades de escena alrededor de su ancla. La reserva natural toma el lindero de la finca indicada.",
+      "nota": "Figuras genéricas (decisión D3), de extensión propuesta: radio medio en unidades de escena alrededor de su ancla, o la extensión de su entidad en territorio.json (zona de reserva campesina, contorno elíptico). La reserva natural toma el lindero de la finca indicada.",
       "figuras": [
         { "id": "resguardo", "nombre": "Resguardo indígena", "estilo": "figura_territorial", "ancla": "resguardo", "radio": 90, "posicion": "propuesta" },
         { "id": "consejo", "nombre": "Consejo comunitario", "estilo": "figura_territorial", "ancla": "consejo", "radio": 90, "posicion": "propuesta" },
+        { "id": "zrc", "nombre": "Zona de reserva campesina", "estilo": "figura_territorial", "ancla": "zrc", "posicion": "propuesta" },
         { "id": "reserva", "nombre": "Reserva natural", "estilo": "reserva_natural", "finca": "F1" }
       ],
       "rotulos": [
         { "id": "resguardo", "titulo": "Resguardo indígena", "texto": "Cabildo, gobierno propio", "en": "resguardo" },
         { "id": "consejo", "titulo": "Consejo comunitario", "texto": "Gobierno propio y tierra", "en": "consejo" },
+        { "id": "zrc", "titulo": "Zona de reserva campesina", "texto": "Campesinado, sujeto de derechos", "en": "zrc" },
         { "id": "reserva", "titulo": "Reserva natural", "texto": "Finca faro (referencia El Hatico)", "en": "reserva", "lado": "abajo" }
       ],
-      "fuentes": ["calle:§11.7.3", "res331:línea 2.1"],
+      "fuentes": ["calle:§11.7.3", "res331:línea 2.1", "dec1406:art. 2.14.23.3", "res331:art. 6, p. 6", "res331:considerandos, p. 1"],
       "verificar": [
         "Reserva natural de la sociedad civil: la Res. 331 de 2024 (línea 2.1) nombra las Reservas Naturales de la Sociedad Civil entre las figuras de áreas protegidas privadas. Calle et al. (2022) nombran la finca «El Hatico Nature Reserve» y, en §11.7.3, miembro fundador de Resnatur, «the Colombian Network of Private Nature Reserves»; la expresión «de la sociedad civil» no figura de forma literal para la finca. El rótulo dice «Reserva natural»."
       ]
@@ -429,6 +444,19 @@
           { "id": "compras", "titulo": "Compras públicas de alimentos", "texto": "Mínimo de 30 % a productores locales", "en": "colegios" }
         ],
         "fuentes": ["ley2046:art. 7, literal a"]
+      },
+      {
+        "id": "economia_propia",
+        "tipo": "comercio",
+        "nombre": "Economía propia",
+        "capa": "economia_propia",
+        "escenarios": ["S2", "S3"],
+        "nota": "Familias de la ladera que entregan a su organización; la organización transforma y vende en un mercado de la red y a los colegios. El valor agregado queda en el territorio.",
+        "pares": [["F2", "organizacion"], ["F3", "organizacion"], ["FA1", "organizacion"], ["organizacion", "CAB4"], ["organizacion", "colegios"]],
+        "rotulos": [
+          { "id": "organizacion", "titulo": "Organización de familias", "texto": "Transforma y vende, economía propia", "en": "organizacion" }
+        ],
+        "fuentes": ["res331:art. 3, num. 3", "res331:lineamiento 3, p. 51", "res331:estrategias 3.2 y 3.5, p. 52"]
       }
     ],
     "poligono": {
@@ -454,8 +482,34 @@
     "verificar": [
       "Familias productoras y enlaces de todos los tipos (comercio, garantía, conocimiento, semillas, gobernanza, proximidad y compras públicas): posiciones y pares ilustrativos, propuestos para el dibujo. Debe confirmarlos Alejandro.",
       "Categoría de cada actor y posición de los marcadores que comparten ancla (ciudad y finca faro): propuesta de la etapa 9.b.",
-      "Límites municipales: esquema derivado de las cabeceras, sin correspondencia con la cartografía."
+      "Límites municipales: esquema derivado de las cabeceras, sin correspondencia con la cartografía.",
+      "Etapa 11.b: posición de la organización de familias de la ladera (entre F2 y F3) y pares de la economía propia (F2, F3 y FA1 entregan; la organización vende en CAB4 y a los colegios), propuestos para el dibujo. Extensión y ancla del rótulo de la zona de reserva campesina, propuestas sobre la posición de GUION, sección 2."
     ],
+    "estado_texto": "borrador"
+  },
+  "bloqueo": {
+    "capa": "mecanismos_bloqueo",
+    "nota": "Cinco mecanismos de retornos crecientes de adopción que Magrini et al. ilustran para el paradigma agrícola convencional (con base en Arthur 1989), leídos sobre el régimen de la caña. Cada rótulo va sobre el elemento de la maqueta donde se lee el mecanismo. Disposición ilustrativa; proveedores del ingenio en posición propuesta.",
+    "fincas": ["F4"],
+    "abastecimiento": {
+      "destino": "ingenio",
+      "proveedores": [
+        { "id": "F4", "ancla": "F4" },
+        { "id": "PR1", "x": 0.07, "z": 0.17, "posicion": "propuesta" },
+        { "id": "PR2", "x": 0.1, "z": 0.3, "posicion": "propuesta" },
+        { "id": "PR3", "x": 0.36, "z": 0.05, "posicion": "propuesta" },
+        { "id": "PR4", "x": 0.46, "z": 0.2, "posicion": "propuesta" },
+        { "id": "PR5", "x": 0.2, "z": 0.03, "posicion": "propuesta" }
+      ]
+    },
+    "mecanismos": [
+      { "id": "escala", "titulo": "Economías de escala", "texto": "Volumen, mecanización y aprendizaje por la práctica", "en": "ingenio" },
+      { "id": "aprendizaje_uso", "titulo": "Aprendizaje por uso", "texto": "Insumos y variedades rinden más con la experiencia", "en": "F4", "lado": "abajo" },
+      { "id": "externalidades_red", "titulo": "Externalidades de red", "texto": "Más adoptantes, más servicios de manejo y venta", "punto": [0.43, 0.11] },
+      { "id": "informacionales", "titulo": "Retornos informacionales crecientes", "texto": "La opción más difundida es la más conocida", "punto": [0.12, 0.2] },
+      { "id": "interrelacion", "titulo": "Interrelación tecnológica", "texto": "Normas y tecnologías ajustadas a la caña", "en": "ciudad", "lado": "abajo" }
+    ],
+    "fuentes": ["magrini:sección «Transitions Are Embedded in Lock-In Situations»"],
     "estado_texto": "borrador"
   }
 }

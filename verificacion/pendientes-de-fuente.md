@@ -16,7 +16,7 @@ Archivo generado por `npm run validar`; no se edita a mano. Reúne lo que debe c
 | ley2294 | Ley 2294 de 2023, art. 32 | falta | Verificar el texto del artículo (GUION, precaución 4). |
 | al012023 | Acto Legislativo 01 de 2023 | falta | Verificar el texto sobre el campesinado como sujeto de derechos. |
 
-## Localizadores por verificar (60 referencias en 20 fuentes)
+## Localizadores por verificar (59 referencias en 20 fuentes)
 
 Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar «verificar» por la página o la sección.
 
@@ -29,7 +29,7 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - `ley2046` (Ley 2046 de 2020): escalas (region); condiciones (C8, H4)
 - `lopez2025` (López-García et al. (2025)): escalas (territorio); escenarios (advertencia, S3, L3); condiciones (C10, H7)
 - `lopezgdm` (López-García y González de Molina (2021)): escalas (territorio); paradas (P14); escenarios (L3)
-- `magrini` (Magrini et al.): escalas (region); paradas (P15); condiciones (situacion_partida); actores (ingenio)
+- `magrini` (Magrini et al.): escalas (region); condiciones (situacion_partida); actores (ingenio)
 - `mottet` (Mottet et al. (2020)): paradas (P23)
 - `nehring` (Nehring et al. (2026)): escalas (region)
 - `padro` (Padró et al.): escalas (region); paradas (P10); escenarios (S3, L2); procesos (nutrientes)
@@ -50,7 +50,6 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - paradas.json · P08: Rangos de forrajeo y anidación de los polinizadores que exceden el predio: Gliessman (caps. 14 y 18) solo nombra la polinización como servicio ecosistémico y el hábitat de polinizadores. Falta un pasaje que sostenga la frase.
 - paradas.json · P09: La cuenca como unidad hidrológica y las barreras vivas no aparecen de forma literal en Gliessman (caps. 8 y 18). Sí aparecen la cobertura vegetal y la infiltración, las terrazas y las bermas en contorno (pp. 114 y 115), la protección frente a la erosión (p. 123), las terrazas de ladera que retienen escorrentía y sedimentos (p. 277) y las franjas de vegetación que retienen sedimentos (p. 279).
 - paradas.json · P10: Mención del nitrógeno y el fósforo: López-García y González de Molina (2021, §4) describen la brecha metabólica entre producción y consumo y la sustitución de los flujos de materia orgánica del consumo urbano por insumos comerciales, sin nombrar esos dos nutrientes. Cotejar con Padró et al.
-- paradas.json · P15: Pasaje de Magrini et al. con los cinco mecanismos de retornos crecientes (con base en Arthur 1989).
 - paradas.json · P18: Fuente citable para los siete mercados anteriores a 2009 (REDMAC).
 - paradas.json · P20: Cifras de REDMAC (cerca de 500 familias, 330 productoras, 23 municipios) consultadas en línea en septiembre de 2026; citar antes de la prueba (GUION, precaución 9).
 - paradas.json · P23: Aplicación de MESMIS en Ayacucho y altitudes de 1.400 a 1.800 m (Romero et al. 2023, falta en la carpeta).
@@ -65,4 +64,5 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - actores.json · red: Familias productoras y enlaces de todos los tipos (comercio, garantía, conocimiento, semillas, gobernanza, proximidad y compras públicas): posiciones y pares ilustrativos, propuestos para el dibujo. Debe confirmarlos Alejandro.
 - actores.json · red: Categoría de cada actor y posición de los marcadores que comparten ancla (ciudad y finca faro): propuesta de la etapa 9.b.
 - actores.json · red: Límites municipales: esquema derivado de las cabeceras, sin correspondencia con la cartografía.
+- actores.json · red: Etapa 11.b: posición de la organización de familias de la ladera (entre F2 y F3) y pares de la economía propia (F2, F3 y FA1 entregan; la organización vende en CAB4 y a los colegios), propuestos para el dibujo. Extensión y ancla del rótulo de la zona de reserva campesina, propuestas sobre la posición de GUION, sección 2.
 - procesos.json · escorrentia: Reparto de las coberturas en dos clases (con cobertura arbórea y sin ella): Gliessman relaciona la cobertura vegetal, viva o como hojarasca, con la infiltración y con la protección frente a la erosión (cap. 8, pp. 114, 115 y 123), sin distinguir la cobertura arbórea. El reparto es una decisión de dibujo que debe confirmar Alejandro.
