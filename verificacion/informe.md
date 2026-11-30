@@ -1,31 +1,31 @@
 # Informe de verificación
 
-- Fecha: 2026-11-30T14:39:32.349Z
+- Fecha: 2026-11-30T16:11:30.244Z
 - Navegador: Chromium 153.0.8010.12
 - Resultado: correcto
 
 ## Vista compilada (servidor de vista previa)
 
 - Dirección: `http://localhost:4317/`
-- Carga: sí, 9323 ms hasta `escenario:listo`
+- Carga: sí, 10286 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Cuadros por segundo en la vista general: 0.6 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
+- Cuadros por segundo en la vista general: 0.8 (navegador sin pantalla; referencia, no equivale al equipo de la prueba)
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Captura: `capturas/general.png` (1600×900)
 - Avisos de consola (no bloquean):
-  - [.WebGL-0x37cc00188800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x37cc00188800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x37cc00188800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  - [.WebGL-0x37cc00188800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  - [.WebGL-0x2564001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0x2564001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0x2564001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  - [.WebGL-0x2564001a4800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 
 ## Archivo único (file://, sin servidor y sin red)
 
 - Dirección: `file:///home/user/escenario-territorial/dist-unico/index.html`
-- Carga: sí, 10284 ms hasta `escenario:listo`
-- Tamaño: 1171 kB
+- Carga: sí, 7637 ms hasta `escenario:listo`
+- Tamaño: 1183 kB
 - Errores de consola: ninguno
 - Solicitudes: 1 en total; externas: ninguna
 - Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
@@ -48,7 +48,7 @@
 
 ## Coberturas
 
-- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 1004 ms (unidades y vías 401, asignación 26, teselas 230, vegetación 123, mosaico 110, caña cercana 11)
+- Unidades: parcelas 863, orillas 178, celdas 290, reservas 12, lotes 25; teselas dibujadas: 1056 unidades, 299880 vértices; generación en 824 ms (unidades y vías 377, asignación 32, teselas 184, vegetación 83, mosaico 72, caña cercana 9)
 - Instancias: saman 992 (170 en S0); seco 5230 (734 en S0); ceiba 496 (70 en S0); ribereno 1976 (498 en S0); guadua 563 (147 en S0); andino 1879 (1879 en S0); helecho 420 (420 en S0); frailejon 1308 (1308 en S0); junco 2610 (250 en S0); guamo 519 (449 en S0); cafeto 8944 (7111 en S0); platano 2531 (1473 en S0); citrico 552 (174 en S0); mango 548 (169 en S0); era 1605 (522 en S0); maiz 2271 (733 en S0); leucaena 10412 (551 en S0)
 - S0: caña en el 85 % del plano (mínimo 60 %); relictos 8, aislados 7 (separación de 60 unidades o más), contiguos 0; separación mínima 53.1, mediana 97.2
 - Plano en S0: cana 0.845, ripario 0.018, bosque_seco 0.038, pastura 0.08, humedal 0.019
@@ -57,9 +57,9 @@
 - Plano en S3: cana_organica 0.328, ripario 0.101, bosque_seco 0.129, silvopastoril 0.208, cana 0.112, pastura 0.041, humedal 0.082
 - S1 conserva la extensión de la caña de S0: sí
 - Salto máximo de un elemento por cuadro a 60 cuadros por segundo: 0.0227 (máximo 0.05)
-- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 3 cuadros (intervalo máximo 1.08 s); máximo de elementos a medio camino en un cuadro: 76; 2.1 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.45 s); máximo de elementos a medio camino en un cuadro: 20833; 2.79 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
-- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.34 s); máximo de elementos a medio camino en un cuadro: 17478; 2.64 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S1 (calidad liviana): 76 elementos; en curso sí; 4 cuadros (intervalo máximo 0.98 s); máximo de elementos a medio camino en un cuadro: 76; 2.82 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S3 (calidad liviana): 23797 elementos; en curso sí; 3 cuadros (intervalo máximo 1.34 s); máximo de elementos a medio camino en un cuadro: 22413; 2.61 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
+- Transición a S2 (calidad liviana): 19355 elementos; en curso sí; 3 cuadros (intervalo máximo 1.25 s); máximo de elementos a medio camino en un cuadro: 18354; 2.48 s (declarada 2 s); final igual a la carga directa: sí; leyenda: 13 tipos
 - Leyenda en S0: cana, cana_organica, pastura, silvopastoril, bosque_seco, humedal, ripario, bosque_altoandino, paramo, cafe, platano, frutales, huerta
 - Calidad liviana: 17180 instancias dibujadas en la alta, 8594 en la liviana; restaurado sí
 - Llamadas de dibujo en la vista general: 39 (máximo 200); triángulos 1253518
@@ -175,7 +175,7 @@
 | L4 | sí | sí | sí | 6 (0 encimados) | 1264682 | 55 |
 | contraste | sí | sí | sí | 6 (0 encimados) | 1264682 | 55 |
 
-- Cambio de lente: estado y ficha nuevos en 7 ms tras la tecla (máximo 1000); sin vuelo de cámara entre lentes: sí; las capas entran con un fundido de 0,8 s
+- Cambio de lente: estado y ficha nuevos en 2 ms tras la tecla (máximo 1000); sin vuelo de cámara entre lentes: sí; las capas entran con un fundido de 0,8 s
 - Capa histórica: 1957 (huella 51ec54fe, cultivos anuales en la leyenda); 1986 (huella 62777690, cultivos anuales en la leyenda); hoy (huella 95ef03bf); coberturas distintas por año: sí
 - Vista S1 (P17): escenario S1; 3 arcos hacia fuera de la maqueta, 35 partículas; 3 rótulos; 1254526 triángulos y 42 llamadas en el cuadro
 - Capturas: `capturas/lentes-L1.jpg`, `capturas/lentes-L2.jpg`, `capturas/lentes-L3.jpg`, `capturas/lentes-L4.jpg`, `capturas/lentes-contraste.jpg`, `capturas/historia-1957.jpg`, `capturas/historia-1986.jpg`, `capturas/s1-conocimiento.jpg`
@@ -235,7 +235,7 @@
 | C9+C3 | conectores_externos | — | — | 3 (0 encimados) | 2544 | 2 |
 
 - Capas derivadas encendidas y visibles en 12 de 12 casos; rótulos sin encimarse y 7 como máximo: sí
-- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.006903 y llega a 1: sí; al apagar, sigue visible con opacidad 1 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
+- Fundido sin `#captura=1` (S2, polígono de la red): al encender, visible con opacidad 0.005778 y llega a 1: sí; al apagar, sigue visible con opacidad 1 y se oculta al terminar: sí. Con `#captura=1`, inmediato: sí. Sin tarjeta gráfica, un cuadro tarda segundos y el reloj del fundido salta; la duración (0,8 s de entrada, 0,5 s de salida) se aprecia en un equipo con tarjeta gráfica
 - Capturas: `capturas/efectos-islas.jpg`, `capturas/efectos-corredor.jpg`, `capturas/efectos-actores.jpg`
 
 ### Ficha de sesión, actividad y tarea (etapa 12)
@@ -278,7 +278,7 @@ Triángulos por cuadro con la cámara quieta (todas las pasadas; la sombra no se
 | Lote (P03, comunidad) | 5,3 M | 1,22 M (23 %) | 3 M | 39 | 1075 | 1222 (3516) | sí |
 | Suelo (P07) | 5,42 M | 1,83 M (34 %) | 3,5 M | 63 | 7306 | 6001 (10699) | sí |
 
-- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 4,5 s (3 cuadros del navegador)
+- Ritmo del dibujo: tope de 60 cuadros por segundo en movimiento y 30 con la cámara quieta y viento; con la cámara quieta y el viento detenido, 2 cuadros dibujados en 4,1 s (3 cuadros del navegador)
 - Los cuadros por segundo reales se miden en el equipo de la prueba con la tecla R (sin tope mientras el medidor está visible).
 
 ## Calidad
@@ -298,8 +298,8 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Tecla V: recorre los tres niveles sí; al volver a la alta, imagen igual a la inicial: sí
 - Pantalla densa (dos píxeles por punto): relación de píxeles 1,5 (alta), 1 (media), 1 (liviana)
 - Hash: `#p=P07&captura=1&calidad=media`; tras la recarga, calidad media y detección inactiva; cambio manual de `#calidad=` aplicado: sí; carga directa con `#calidad=liviana`: liviana
-- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 2 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
-- Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,4 cuadros por segundo en 2 cuadros (umbral 0.001); calidad alta; aviso: ninguno
+- Detección con umbral forzado (`#deteccion=100000`): hecha, 0,5 cuadros por segundo en 3 cuadros (umbral 100000); calidad media; aviso «Calidad media. Tecla V para cambiarla»; tras la recarga, calidad media y detección inactiva
+- Detección con umbral mínimo (`#deteccion=0.001`): hecha, 0,5 cuadros por segundo en 3 cuadros (umbral 0.001); calidad alta; aviso: ninguno
 - Detección con la tecla V durante la medida: cancelada; calidad media
 - En la verificación automática, sin `#deteccion=`: detección inactiva. Los cuadros por segundo de la detección corresponden a un equipo sin tarjeta gráfica.
 - Aviso de carga: «Cargando…» visible antes de `escenario:listo` (cuadros del navegador con el aviso a la vista: 1); oculto al quedar lista: sí
@@ -309,10 +309,10 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1920×1080 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 9693 ms hasta `escenario:listo`
+- Carga: sí, 3395 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
+- Llamadas de dibujo: 55; triángulos: 1925730; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Avisos de consola (no bloquean): ninguno
@@ -320,10 +320,10 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Recorrido de paradas (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P01&captura=1`
-- Carga: sí, 8313 ms hasta `escenario:listo`
+- Carga: sí, 3057 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
+- Llamadas de dibujo: 55; triángulos: 1925730; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Avisos de consola (no bloquean): ninguno
@@ -331,10 +331,10 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Transiciones (vista compilada, sin #captura)
 
 - Dirección: `http://localhost:4317/#p=P05&paso=2`
-- Carga: sí, 3795 ms hasta `escenario:listo`
+- Carga: sí, 9449 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
-- Llamadas de dibujo: 74; triángulos: 2792858; relación de píxeles: 1
+- Llamadas de dibujo: 43; triángulos: 991146; relación de píxeles: 1
 - Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 - Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
 - Avisos de consola (no bloquean): ninguno
@@ -342,7 +342,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Ventana de 1280×720 (vista compilada)
 
 - Dirección: `http://localhost:4317/#p=P14&paso=2&captura=1`
-- Carga: sí, 9052 ms hasta `escenario:listo`
+- Carga: sí, 8701 ms hasta `escenario:listo`
 - Errores de consola: ninguno
 - Solicitudes: 9 en total; externas: ninguna
 - Llamadas de dibujo: 43; triángulos: 1257550; relación de píxeles: 1
@@ -358,7 +358,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Teclas: 0 a 6 sí; O sí; H sí; V sí
 - Tecla C: sí, `"camara": { "ancla": "F2", "distancia": 640, "azimut": -47, "elevacion": 33, "duracion": 2.5 }`; desvío al aplicarlo 0
 - Botonera: sí; clic en una finca: sí
-- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.8 s (intervalo máximo entre cuadros 0.77 s); botonera declarada 2 s, medida 2.04 s (intervalo máximo entre cuadros 0.8 s); doble clic en modo libre declarada 1.6 s, medida 2.29 s (intervalo máximo entre cuadros 1.15 s); correctas sí
+- Transiciones en la calidad liviana: entre paradas declarada 2.5 s, medida 2.77 s (intervalo máximo entre cuadros 0.78 s); botonera declarada 2 s, medida 2.56 s (intervalo máximo entre cuadros 1.22 s); doble clic en modo libre declarada 1.6 s, medida 2.18 s (intervalo máximo entre cuadros 1.18 s); correctas sí
 - Modo libre: correcto sí; captura `capturas/libre.jpg`
   - Doble clic: en el recorrido sin efecto sí; fuera de la maqueta sin efecto sí; vuelo al punto sí (error 1.1, distancias 2500 → 1250 → 625, duración 1.5 s)
   - Marcha con W: 328.1 unidades, dirección 1, salto 0.26, detenida sí, cámara a 389.1 o más sobre el relieve, dentro sí
@@ -370,10 +370,36 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 - Hash directo `#p=P14&paso=2`: sí
 - Fichas a 1280×720: legibles 26 de 26 (sin desborde, dentro de la ventana, sin superposición, letra ≥ 16 px); letra mínima 16 px; ficha más alta P14 (509 px de 720); captura `capturas/ficha-1280.png`
 
+## Ventana de 1440×900 (vista compilada)
+
+- Dirección: `http://localhost:4317/#p=P01&captura=1`
+- Carga: sí, 8403 ms hasta `escenario:listo`
+- Errores de consola: ninguno
+- Solicitudes: 9 en total; externas: ninguna
+- Llamadas de dibujo: 39; triángulos: 1253518; relación de píxeles: 1
+- Renderizador WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+- Tipografías cargadas (caras): IBM Plex Sans 3/3; Fraunces 2/2
+- Avisos de consola (no bloquean): ninguno
+
+## Pantalla del MacBook Air y videoconferencia (etapa 13.a)
+
+- Estados a 1440×900 (16:10, encuadre horizontal de 16:9): 43 (con P19 y el diagrama en S3); con cruces, recortes o rótulos sobre paneles o fuera: ninguno
+- Rótulos revisados: 115; sobre paneles 0; fuera de la ventana 0
+- Textos revisados: 1774; letra mínima 18,0 px (1 rem = 18,0 px); contraste mínimo 6,24 (mínimo 4.5); sin fondo propio 0
+- Letra mínima en un receptor a 720p: 16,0 px si se comparte una pestaña 16:9 (factor 0,889); 14,4 px si se comparte la pantalla completa 16:10 (factor 0,800); referencia 16 px
+- Excepciones (marca de borrador): «borrador» 12.6 px
+- Capturas simuladas del receptor (1152×720, JPEG 0.35): `capturas/receptor-P01.jpg`, `capturas/receptor-P06.jpg`, `capturas/receptor-P23.jpg`, `capturas/receptor-P19-diagrama.jpg`
+- Medición (`#medicion=0.3&paradas=P05,P06`): terminado; estados P05.0, P05.1, P05.2, P06.0; filas 4 con cifras válidas sí; remedidas en media y liviana 4; vuelos medidos P05.0, P06.0; calidad al terminar alta; panel dentro de la ventana sí con 4 filas; descarga `medicion-2026-11-30-1609.md` igual al informe sí
+  - Cifras con SwiftShader (no representan el equipo de la prueba): reposo mínimo 0,6 cuadros/s; costo máximo 2.293,8 ms; criterio de 45 cumplido no
+- Medición detenida con Esc: detenido; filas 1; calidad alta; panel sí
+- Recorrido automático (`#recorrido=0.2&paradas=P01,P02,P03`): terminado; estados P01.0, P02.0, P03.0, P03.1, P03.2, P03.3; termina en P03.3
+- Recorrido automático detenido con una tecla: detenido; estados visitados 1
+- Los cuadros por segundo compartiendo pantalla se miden en el equipo de la prueba con `#medicion=3` (`verificacion/prueba-videoconferencia.md`).
+
 ## Vista del presentador (dos pestañas del mismo navegador)
 
 - Dirección: `http://localhost:4317/presentador.html`
-- Conexión con la vista principal: sí, 109 ms
+- Conexión con la vista principal: sí, 117 ms
 - Pruebas de sincronía, actividad y cronómetro: 39 de 39 correctas
   - sí: estado inicial P01 en las dos vistas
   - sí: botón Siguiente del presentador mueve la principal a P02
@@ -424,7 +450,7 @@ Triángulos por cuadro con la cámara quieta, llamadas de dibujo y matas de cañ
 ## Respaldo en imágenes (file://, sin servidor y sin red)
 
 - Dirección: `respaldo/index.html`
-- Carga: sí, 543 ms
+- Carga: sí, 57 ms
 - Imágenes: 46 de 46 cargan (1920×1080); estados del recorrido: 46
 - Teclado (flechas, Fin, tecla 3, hash): sí
 - Contenido igual al de la generación: sí
