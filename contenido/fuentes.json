@@ -66,11 +66,11 @@
       "estado": "en carpeta"
     },
     "magrini": {
-      "referencia": "Magrini et al., Agroecological transition from farms to territorialised agri-food systems",
-      "corta": "Magrini et al.",
+      "referencia": "Magrini et al. (2019), Agroecological transition from farms to territorialised agri-food systems: issues and drivers",
+      "corta": "Magrini et al. (2019)",
       "archivo": "../Transition/Agroecological Transition from Farms.md",
-      "estado": "verificar",
-      "nota": "En carpeta. Año por verificar."
+      "estado": "en carpeta",
+      "nota": "Capítulo 5 de Bergez, Audouin y Therond (eds.), Agroecological Transitions, Springer. El archivo no marca el año; se tomó de la página del editor (doi 10.1007/978-3-030-01953-2_5), cotejo del 2026-12-07."
     },
     "lopezgdm": {
       "referencia": "López-García y González de Molina (2021), Sustainability 13",
@@ -104,11 +104,11 @@
       "estado": "en carpeta"
     },
     "padro": {
-      "referencia": "Padró et al., modelo SAFRA",
-      "corta": "Padró et al.",
+      "referencia": "Padró et al. (2020), modelo SAFRA, Journal of Cleaner Production 275",
+      "corta": "Padró et al. (2020)",
       "archivo": "../Transition/Modelling the Scaling Up of Sustainable Farming .md",
-      "estado": "verificar",
-      "nota": "En carpeta. Año por verificar."
+      "estado": "en carpeta",
+      "nota": "El archivo no marca el año; se tomó del registro del artículo (doi 10.1016/j.jclepro.2020.124043), cotejo del 2026-12-07."
     },
     "nehring": {
       "referencia": "Nehring et al. (2026)",

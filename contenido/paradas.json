@@ -235,8 +235,7 @@
       "estado": { "escenario": "S0", "capas": ["flujos_nutrientes"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
       "ficha": "Los ciclos de nitrógeno y fósforo no cierran cuando el sistema exporta alimento a la ciudad. Los nutrientes salen de las fincas hacia la ciudad y no regresan al suelo. Esta ruptura entre campo y ciudad recibe el nombre de brecha metabólica.",
       "notas": "Mostrar los arcos de nutrientes sin retorno. En S3 los arcos tienen retorno.",
-      "fuentes": ["lopezgdm:§4", "resumenes:ESTRATEGIA §5", "padro:verificar"],
-      "verificar": ["Mención del nitrógeno y el fósforo: López-García y González de Molina (2021, §4) describen la brecha metabólica entre producción y consumo y la sustitución de los flujos de materia orgánica del consumo urbano por insumos comerciales, sin nombrar esos dos nutrientes. Cotejar con Padró et al."],
+      "fuentes": ["lopezgdm:§4", "resumenes:ESTRATEGIA §5", "padro:§2.3", "padro:§5.1"],
       "estado_texto": "borrador"
     },
     {
@@ -299,7 +298,7 @@
       ],
       "ficha": "Una maqueta, cuatro lecturas. Sociotécnica francesa: escala de coordinación de actores en torno a un régimen. Agronómico-territorial europea: área delimitada con transición en marcha. Agroecología política española: esfera de agregación de fuerzas sociales en un sujeto plural. Territorial latinoamericana: espacio socialmente construido y en disputa.",
       "notas": "Avanzar las cuatro lentes con la flecha; cada una enciende sus resaltados y su ficha a la izquierda. En el quinto paso, el contraste: la cita de Magrini et al. (introducción, traducción propia; cotejada el 2026-11-29) frente al título y la tabla 1 de Giraldo y Rosset (2018), «conform versus transform».",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "magrini:introducción", "wezel2016:verificar", "lopezgdm:verificar", "levidow:verificar", "giraldorosset:tabla 1"],
+      "fuentes": ["resumenes:ESTRATEGIA §4", "magrini:introducción", "wezel2016:sección «Transition toward agroecology territories»", "lopezgdm:§6", "levidow:§2.1", "giraldorosset:tabla 1"],
       "estado_texto": "borrador"
     },
     {

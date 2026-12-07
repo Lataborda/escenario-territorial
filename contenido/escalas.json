@@ -3,7 +3,7 @@
   "nota": "Botonera de siete escalas, siempre visible. La vista tipo fija distancia y elevación de la cámara y conserva el azimut actual. «ancla» es el punto de interés de la escala cuando el actual es la vista general.",
   "frentes_literatura": {
     "texto": "La literatura sobre arraigo territorial se divide en tres frentes por escala: finca, comunidad y paisaje, y nivel regional y nacional. La botonera reproduce esa partición y la amplía hacia el suelo.",
-    "fuentes": ["duarte:verificar"]
+    "fuentes": ["duarte:sección «Synthesizing the main findings»"]
   },
   "escalas": [
     {
@@ -56,7 +56,7 @@
       "principios": [5, 6],
       "escala_wezel": [],
       "vista": { "distancia": 900, "elevacion": 40, "ancla": "F1" },
-      "fuentes": ["leonsicard:cap. 1", "wezel2016:verificar", "gliessman:cap. 14", "gliessman:cap. 18", "calle:§11.2", "calle:§11.6"]
+      "fuentes": ["leonsicard:cap. 1", "wezel2016:sección «Conservation of biodiversity and natural resources»", "gliessman:cap. 14", "gliessman:cap. 18", "calle:§11.2", "calle:§11.6"]
     },
     {
       "id": "cuenca",
@@ -82,7 +82,7 @@
       "principios": [8, 9, 10, 11, 12, 13],
       "escala_wezel": ["FA", "FS"],
       "vista": { "distancia": 2500, "elevacion": 38, "ancla": "general" },
-      "fuentes": ["wezel2016:verificar", "lopezgdm:verificar", "levidow:verificar", "zollet:§4", "lopez2025:verificar"]
+      "fuentes": ["wezel2016:sección «Territory as a necessary concept for agroecology»", "lopezgdm:§5", "lopezgdm:§6", "levidow:§2.1", "levidow:§2.2", "zollet:§4", "lopez2025:conclusiones"]
     },
     {
       "id": "region",
@@ -95,7 +95,7 @@
       "principios": [9, 10, 11, 12, 13],
       "escala_wezel": ["FS"],
       "vista": { "distancia": 3100, "elevacion": 42, "ancla": "general" },
-      "fuentes": ["magrini:verificar", "padro:verificar", "res331:lineamiento 3, pp. 51 a 53", "ley2046:art. 7, literal a", "dec1406:arts. 2.14.23.3 y 2.14.23.16", "nehring:verificar"]
+      "fuentes": ["magrini:sección «Transitions Are Embedded in Lock-In Situations»", "padro:§2.1", "res331:lineamiento 3, pp. 51 a 53", "ley2046:art. 7, literal a", "dec1406:arts. 2.14.23.3 y 2.14.23.16", "nehring:sección «Why political economy matters for agroecology»"]
     }
   ],
   "seleccion": {

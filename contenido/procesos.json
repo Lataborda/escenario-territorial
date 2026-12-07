@@ -116,7 +116,7 @@
       { "id": "sin_retorno", "titulo": "Sin retorno", "ancla": "ciudad", "lado": "abajo", "escenarios": ["S0", "S1", "S2"] },
       { "id": "con_retorno", "titulo": "Flujos de nutrientes con retorno", "ancla": "ciudad", "lado": "abajo", "escenarios": ["S3"] }
     ],
-    "fuentes": ["lopezgdm:§4", "padro:verificar"]
+    "fuentes": ["lopezgdm:§4", "padro:§2.3", "padro:§5.1"]
   },
   "semillas": {
     "capa": "red_semillas",

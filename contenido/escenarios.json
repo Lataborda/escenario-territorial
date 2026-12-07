@@ -2,7 +2,7 @@
   "version": 1,
   "advertencia": {
     "texto": "Configuraciones alternativas del mismo territorio, sin secuencia lineal obligatoria. Los enfoques lineales de cambio acumulativo reciben crítica en la literatura, y Gliessman advierte que no hay límites nítidos entre niveles de transición.",
-    "fuentes": ["lopez2025:verificar", "gliessman:cap. 20"]
+    "fuentes": ["lopez2025:sección «Principles to guide participatory processes…»", "gliessman:cap. 20"]
   },
   "proporciones_coberturas": {
     "nota": "Fracción del área de cada zona y clase de unidad (parcelas, orillas de cauces, celdas de montaña) que ocupa cada tipo de cobertura. Valores ilustrativos para el dibujo, sin calibración empírica. La suma no supera 1; el resto queda sin cobertura. En S1 la caña conserva la extensión de S0 y cerca de una cuarta parte pasa a manejo orgánico (P17: más del 20 % en la cuenca baja del Amaime). En la ladera, el mosaico campesino (café con sombrío, plátano, frutales, huertas y pastura) ocupa parcelas pequeñas; el café y el plátano prefieren la franja baja. S1 repite la ladera de S0. S2 conserva la matriz del plano de S0 y diversifica la ladera: las familias en red suman huertas y frutales y reducen la pastura. S3 lleva la diversificación más lejos, con silvopastoreo en la ladera y orillas con bosque.",
@@ -99,7 +99,7 @@
       "uso": ["M6"],
       "que_se_ve": "Tres dominios activos (prácticas adaptadas, biodiversidad y recursos conservados, sistema alimentario arraigado), gobernanza multiactor y políticas favorables.",
       "ficha": "Escenario de referencia construido para la clase. Tres dominios activos: prácticas adaptadas, biodiversidad y recursos conservados, sistema alimentario arraigado. Gobernanza multiactor y políticas favorables. Ningún caso empírico lo representa completo.",
-      "fuentes": ["wezel2016:verificar", "padro:verificar", "lopez2025:verificar", "res331:objetivo general"],
+      "fuentes": ["wezel2016:fig. 1", "padro:§1", "lopez2025:conclusiones", "res331:objetivo general"],
       "estado_texto": "borrador",
       "coberturas": {
         "plano": {
@@ -166,7 +166,7 @@
       "nombre": "Sociotécnica francesa",
       "territorio": "Escala de coordinación de actores en torno a un régimen sociotécnico",
       "resalta": "Régimen (ingenio, insumos), nichos (fincas y mercados agroecológicos) y arenas de transición",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "magrini:sección «Transitions Are Embedded in Lock-In Situations»", "lamine:verificar"],
+      "fuentes": ["resumenes:ESTRATEGIA §4", "magrini:sección «Transitions Are Embedded in Lock-In Situations»", "lamine:§6"],
       "escena": {
         "capa": "lente_l1",
         "fincas": ["F1", "F2", "F3"],
@@ -183,7 +183,7 @@
       "nombre": "Agronómico-territorial europea",
       "territorio": "Área delimitada con transición en marcha: tres dominios y actores",
       "resalta": "Polígono delimitado y tres dominios: prácticas adaptadas, biodiversidad y recursos conservados, sistema alimentario arraigado",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "wezel2016:verificar", "wezel2020:verificar", "lamine:verificar", "padro:verificar"],
+      "fuentes": ["resumenes:ESTRATEGIA §4", "wezel2016:sección «Transition toward agroecology territories»", "wezel2020:§5", "lamine:§6", "lamine:§7", "padro:§1"],
       "escena": {
         "capa": "lente_l2",
         "poligono": [[0.3, 0.16], [0.82, 0.13], [0.86, 0.5], [0.33, 0.57]],
@@ -202,7 +202,7 @@
       "nombre": "Agroecología política española",
       "territorio": "Esfera de agregación de fuerzas sociales en un sujeto plural",
       "resalta": "Sujeto plural, vínculos urbanos y rurales, brecha metabólica",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "lopezgdm:verificar", "lopez2025:verificar"],
+      "fuentes": ["resumenes:ESTRATEGIA §4", "lopezgdm:§4", "lopezgdm:§6", "lopez2025:conclusiones"],
       "escena": {
         "capa": "lente_l3",
         "rotulos": [
@@ -217,7 +217,7 @@
       "nombre": "Territorial latinoamericana",
       "territorio": "Espacio socialmente construido y en disputa",
       "resalta": "Expansión de la matriz frente a territorios campesinos y étnicos; desterritorialización y reterritorialización",
-      "fuentes": ["resumenes:ESTRATEGIA §4", "levidow:verificar", "giraldorosset:tabla 1"],
+      "fuentes": ["resumenes:ESTRATEGIA §4", "levidow:§2.1", "giraldorosset:tabla 1"],
       "escena": {
         "capa": "lente_l4",
         "rotulos": [
@@ -244,7 +244,7 @@
     "nota_contraste": "«Conform versus transform: the two camps of contemporary agroecology»",
     "autor_contraste": "giraldorosset",
     "fuentes": ["magrini:introducción", "giraldorosset:título y tabla 1"],
-    "nota": "Cita cotejada el 2026-11-29 en la introducción del capítulo («Introduction: What Agroecological Transition Are We Talking About?»); el archivo no marca páginas. Año de Magrini et al. por verificar.",
+    "nota": "Cita cotejada el 2026-11-29 en la introducción del capítulo («Introduction: What Agroecological Transition Are We Talking About?»); el archivo no marca páginas. Año de Magrini et al. (2019) cotejado el 2026-12-07 en la página del editor.",
     "estado_texto": "borrador"
   }
 }

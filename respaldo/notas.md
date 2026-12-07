@@ -5,7 +5,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 - Guion: 40 min; ensayo objetivo: 36 min; tolerancia: 1 min.
 - Paradas saltables (decisión D6): P12, P15, P23.
 - Respaldo: 46 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
-- Generado: 2026-12-07; huella del contenido: `3a8d85ee9eac`.
+- Generado: 2026-12-07; huella del contenido: `b26114045b3c`.
 
 ## M0 · Encuadre (3 min, 0:00 a 3:00)
 
@@ -120,7 +120,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 **Ficha en pantalla.** Los ciclos de nitrógeno y fósforo no cierran cuando el sistema exporta alimento a la ciudad. Los nutrientes salen de las fincas hacia la ciudad y no regresan al suelo. Esta ruptura entre campo y ciudad recibe el nombre de brecha metabólica.
 
-**Fuentes.** López-García y González de Molina (2021), §4 · Resúmenes de estrategia, ESTRATEGIA §5 · Padró et al. (por verificar)
+**Fuentes.** López-García y González de Molina (2021), §4 · Resúmenes de estrategia, ESTRATEGIA §5 · Padró et al. (2020), §2.3, §5.1
 
 ### P11 · Semillas en red de custodios
 
@@ -163,7 +163,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 **Ficha en pantalla.** Una maqueta, cuatro lecturas. Sociotécnica francesa: escala de coordinación de actores en torno a un régimen. Agronómico-territorial europea: área delimitada con transición en marcha. Agroecología política española: esfera de agregación de fuerzas sociales en un sujeto plural. Territorial latinoamericana: espacio socialmente construido y en disputa.
 
-**Fuentes.** Resúmenes de estrategia, ESTRATEGIA §4 · Magrini et al., introducción (por verificar) · Wezel et al. (2016) (por verificar) · López-García y González de Molina (2021) (por verificar) · Levidow et al. (2023) (por verificar) · Giraldo y Rosset (2018), tabla 1
+**Fuentes.** Resúmenes de estrategia, ESTRATEGIA §4 · Magrini et al. (2019), introducción · Wezel et al. (2016), sección «Transition toward agroecology territories» · López-García y González de Molina (2021), §6 · Levidow et al. (2023), §2.1 · Giraldo y Rosset (2018), tabla 1
 
 ### P15 · Bloqueo del régimen
 
@@ -173,7 +173,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 
 **Ficha en pantalla.** El régimen de la caña se autorrefuerza por retornos crecientes de adopción. Cinco mecanismos: aprendizaje por uso, externalidades de red, economías de escala y aprendizaje por la práctica, retornos informacionales crecientes e interrelación tecnológica. El aislamiento de la finca agroecológica resulta estructural.
 
-**Fuentes.** Magrini et al., sección «Transitions Are Embedded in Lock-In Situations» (por verificar)
+**Fuentes.** Magrini et al. (2019), sección «Transitions Are Embedded in Lock-In Situations»
 
 ### P16 · El paisaje como registro
 
@@ -344,9 +344,7 @@ Respuestas breves a las preguntas previsibles del jurado, con su fuente (`conten
 
 **Apoyo.** Magrini et al. contrastan el régimen de conocimiento agrícola, construido entre todos los productores de conocimiento incluidas las familias, con el régimen de la bioeconomía basada en el conocimiento (citan a Levidow, Birch y Papaioannou 2012). Giraldo y Rosset (2018, p. 11): industrias de insumos agroecológicos, monocultivo orgánico de exportación y biocomercio; p. 15: agroecología que conforma o que transforma.
 
-**Por verificar.** Año de Magrini et al. (fuente en estado verificar).
-
-**Fuentes.** Magrini et al., sección «Reconfiguring exchange networks and advisory devices» (por verificar) · Giraldo y Rosset (2018), p. 11, p. 15
+**Fuentes.** Magrini et al. (2019), sección «Reconfiguring exchange networks and advisory devices» · Giraldo y Rosset (2018), p. 11, p. 15
 
 ### R5 · ¿De quién es la tierra en S3?
 

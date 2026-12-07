@@ -3,8 +3,7 @@
   "advertencia": "Reglas didácticas que resumen proposiciones de la literatura citada. Carecen de calibración empírica y se presentan así al jurado.",
   "situacion_partida": {
     "texto": "El aislamiento de la finca agroecológica es estructural. El régimen se autorrefuerza por retornos crecientes de adopción, con cinco mecanismos: aprendizaje por uso, externalidades de red, economías de escala, retornos informacionales crecientes e interrelación tecnológica.",
-    "fuentes": ["magrini:verificar"],
-    "verificar": ["Pasaje de Magrini et al. con los cinco mecanismos de retornos crecientes (con base en Arthur 1989)."]
+    "fuentes": ["magrini:sección «Transitions Are Embedded in Lock-In Situations»"]
   },
   "origen": {
     "rotulo": "C1 a C8",
@@ -132,7 +131,7 @@
       "id": "C10",
       "rotulo": "Gobernanza territorial",
       "nombre": "Gobernanza territorial de tierra, agua y semillas",
-      "fuentes": ["wezel2020:principio 12", "dec1406:art. 2.14.23.3", "lopez2025:verificar"],
+      "fuentes": ["wezel2020:principio 12", "dec1406:art. 2.14.23.3", "lopez2025:sección «Co-production of policies (III)»", "lopez2025:tabla 2"],
       "efectos": ["gobernanza_activa"],
       "efecto_territorial_requiere": { "todas": ["C5"] },
       "mensaje_si_falta": "Gobernanza de tierra, agua y semillas sin un sujeto colectivo que la ejerza",
@@ -254,12 +253,12 @@
     {
       "id": "H2",
       "texto": "Los mercados alternativos forman territorio cuando la organización social los articula.",
-      "fuentes": ["redmac:verificar", "zollet:verificar"]
+      "fuentes": ["redmac:verificar", "zollet:§4 (3)"]
     },
     {
       "id": "H3",
       "texto": "Los procesos ecológicos supraprediales exigen coordinación entre fincas vecinas.",
-      "fuentes": ["leonsicard:verificar", "wezel2016:verificar"]
+      "fuentes": ["leonsicard:verificar", "wezel2016:sección «Conservation of biodiversity…»"]
     },
     {
       "id": "H4",
@@ -279,7 +278,7 @@
     {
       "id": "H7",
       "texto": "Las configuraciones del territorio siguen trayectorias no lineales.",
-      "fuentes": ["lopez2025:verificar", "gliessman:cap. 20"]
+      "fuentes": ["lopez2025:sección «Principles to guide participatory processes…»", "gliessman:cap. 20"]
     },
     {
       "id": "H8",
@@ -303,7 +302,7 @@
       "id": "RF",
       "texto": "Sistema alimentario territorial agroecológico que contribuye a la soberanía alimentaria",
       "detalle": "En los términos del objetivo general de la Res. 331 de 2024 y de los tres dominios con actores de Wezel et al. (2016).",
-      "fuentes": ["res331:art. 4", "res331:anexo, p. 47", "wezel2016:verificar"],
+      "fuentes": ["res331:art. 4", "res331:anexo, p. 47", "wezel2016:fig. 1"],
       "escenario": "S3",
       "resultados": ["R1", "R2", "R3", "R4", "R5"],
       "supuestos": ["H8"]
