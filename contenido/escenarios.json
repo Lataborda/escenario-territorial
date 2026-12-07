@@ -21,7 +21,7 @@
       "uso": ["M0", "M1", "M2", "M3"],
       "que_se_ve": "Plano dominado por caña, relictos aislados, finca faro, fincas de ladera en sustitución de insumos y siete mercados sin vínculos.",
       "ficha": "Matriz de monocultivo de caña en el plano, relictos de bosque aislados, una finca faro, fincas de ladera en sustitución de insumos y siete mercados sin vínculos. En Colombia, el 1,33 % del área agrícola está en producción alternativa.",
-      "fuentes": ["res331:verificar"],
+      "fuentes": ["res331:anexo, p. 8"],
       "estado_texto": "borrador",
       "coberturas": {
         "plano": {

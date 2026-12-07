@@ -779,7 +779,13 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
     - [x] Banco visible y operable en la vista del presentador (pruebas automáticas).
     - [x] Banco en `respaldo/notas.md`.
     - [x] `npm run verificar` sin fallas.
-  - 14.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las fuentes `verificar` y `falta` en pantalla y en el banco (Ley 2294 de 2023 y Decreto 780 de 2024 por añadir a `Normative`), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
+  - 14.b, dividida al abrir la sesión en la nube del 2026-12-07 (aprobado por Alejandro): la 13.b sigue pendiente del MacBook Air.
+    - 14.b.a (cerrada, 2026-12-07, en la nube): cierre de los localizadores de las tres normas de `Normative` (Res. 331 de 2024, Ley 2046 de 2020 y Decreto 1406 de 2023), cotejados en Google Drive. Diez referencias en `paradas.json` (P02), `escenarios.json` (S0), `condiciones.json` (C8, C10 y H4), `actores.json` (MADR y ADR) y `escalas.json` (región), y los datos por verificar de P02 y C10.
+      - [x] Diez referencias con localizador; ninguna `res331`, `ley2046` ni `dec1406` en `verificar`.
+      - [x] Datos de P02 y C10 resueltos (cifras de P02 iguales a las de la norma).
+      - [x] `npm run validar` sin errores: 49 localizadores y 23 datos por verificar (antes 59 y 25).
+      - [x] Respaldo regenerado y `npm run verificar` sin fallas.
+    - 14.b.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (artículos de `Transition`, Gliessman, León-Sicard; Ley 2294 de 2023 y Decreto 780 de 2024 por añadir a `Normative`), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
 ## Ruta corta

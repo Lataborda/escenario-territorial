@@ -111,7 +111,7 @@
       "id": "C8",
       "rotulo": "Políticas públicas",
       "nombre": "Políticas públicas favorables, con compras públicas",
-      "fuentes": ["mieryteran:impulsor 8, p. 653", "zollet:§4 (3)", "ley2046:verificar", "res331:verificar"],
+      "fuentes": ["mieryteran:impulsor 8, p. 653", "zollet:§4 (3)", "ley2046:art. 7, literal a", "res331:estrategia 3.6, p. 53"],
       "efectos": ["politica_activa"],
       "efecto_territorial_requiere": { "todas": ["C5", "C7"] },
       "mensaje_si_falta": "Política activa sobre una sola finca, sin organización social ni mercados que la territorialicen",
@@ -132,12 +132,11 @@
       "id": "C10",
       "rotulo": "Gobernanza territorial",
       "nombre": "Gobernanza territorial de tierra, agua y semillas",
-      "fuentes": ["wezel2020:principio 12", "dec1406:verificar", "lopez2025:verificar"],
+      "fuentes": ["wezel2020:principio 12", "dec1406:art. 2.14.23.3", "lopez2025:verificar"],
       "efectos": ["gobernanza_activa"],
       "efecto_territorial_requiere": { "todas": ["C5"] },
       "mensaje_si_falta": "Gobernanza de tierra, agua y semillas sin un sujeto colectivo que la ejerza",
-      "estado_texto": "borrador",
-      "verificar": ["Artículos del Decreto 1406 de 2023 sobre los subsistemas de zonas de reserva campesina y de ordenamiento territorial."]
+      "estado_texto": "borrador"
     }
   ],
   "reglas": [
@@ -265,7 +264,7 @@
     {
       "id": "H4",
       "texto": "Las políticas favorables tienen efecto territorial cuando combinan producción y consumo.",
-      "fuentes": ["zollet:§4 (3)", "ley2046:verificar"]
+      "fuentes": ["zollet:§4 (3)", "ley2046:arts. 1 y 7, literal a"]
     },
     {
       "id": "H5",

@@ -95,7 +95,7 @@
       "principios": [9, 10, 11, 12, 13],
       "escala_wezel": ["FS"],
       "vista": { "distancia": 3100, "elevacion": 42, "ancla": "general" },
-      "fuentes": ["magrini:verificar", "padro:verificar", "res331:verificar", "ley2046:verificar", "dec1406:verificar", "nehring:verificar"]
+      "fuentes": ["magrini:verificar", "padro:verificar", "res331:lineamiento 3, pp. 51 a 53", "ley2046:art. 7, literal a", "dec1406:arts. 2.14.23.3 y 2.14.23.16", "nehring:verificar"]
     }
   ],
   "seleccion": {

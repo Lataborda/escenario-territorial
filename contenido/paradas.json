@@ -76,8 +76,7 @@
       "estado": { "escenario": "S0", "capas": ["pregunta_detonante", "rotulos_zonas"], "lente": null, "anio": "hoy", "condiciones": [], "modo": "recorrido" },
       "ficha": "En Colombia, 61.435,70 ha de 4.617.116 ha del área agrícola están en producción alternativa (1,33 %). El país cuenta con 104 escuelas agroecológicas: Cauca 16, Valle del Cauca 10, Nariño 8.",
       "notas": "Formular la pregunta orientadora, que queda arriba en pantalla, y dejarla abierta hasta el cierre. Recorrer con la mirada el plano de caña, la ladera y los mercados. Las cifras provienen de la Res. 331 de 2024, con base en ENA 2019 y MADR-AICD 2023.",
-      "fuentes": ["res331:verificar"],
-      "verificar": ["Página de la Res. 331 de 2024 con el área en producción alternativa (61.435,70 ha de 4.617.116 ha) y el conteo de escuelas agroecológicas por departamento."],
+      "fuentes": ["res331:anexo, pp. 8 y 21"],
       "estado_texto": "borrador"
     },
     {

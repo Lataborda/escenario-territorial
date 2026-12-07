@@ -17,18 +17,16 @@ Archivo generado por `npm run validar`; no se edita a mano. Reúne lo que debe c
 | al012023 | Acto Legislativo 01 de 2023 | falta | Verificar el texto sobre el campesinado como sujeto de derechos. |
 | dec780 | Decreto 780 de 2024, por el cual se reglamentan los Territorios Campesinos Agroalimentarios (TECAM) | falta | No está en la carpeta. La Res. 331 lo describe en el anexo, p. 30 (objeto, art. 359 de la Ley 2294 de 2023 y definición de los TECAM); cotejo del 2026-12-07. |
 
-## Localizadores por verificar (59 referencias en 21 fuentes)
+## Localizadores por verificar (49 referencias en 18 fuentes)
 
 Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar «verificar» por la página o la sección.
 
 - `cleves` (Cleves-Leguízamo et al. (2017)): escalas (finca); paradas (P05)
-- `dec1406` (Decreto 1406 de 2023): escalas (region); condiciones (C10)
 - `dec780` (Dec. 780 de 2024): respuestas (R6)
 - `duarte` (Duarte et al. (2025)): escalas (frentes_literatura)
 - `lamine` (Lamine et al. (2023)): escenarios (L1, L2)
 - `leonsicard` (León-Sicard (2021)): condiciones (H3)
 - `levidow` (Levidow et al. (2023)): escalas (territorio); paradas (P14); escenarios (L4)
-- `ley2046` (Ley 2046 de 2020): escalas (region); condiciones (C8, H4)
 - `ley2294` (Ley 2294 de 2023): respuestas (R6)
 - `lopez2025` (López-García et al. (2025)): escalas (territorio); escenarios (advertencia, S3, L3); condiciones (C10, H7)
 - `lopezgdm` (López-García y González de Molina (2021)): escalas (territorio); paradas (P14); escenarios (L3)
@@ -36,17 +34,15 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - `nehring` (Nehring et al. (2026)): escalas (region)
 - `padro` (Padró et al.): escalas (region); paradas (P10); escenarios (S3, L2); procesos (nutrientes)
 - `redmac` (REDMAC): paradas (P18, P20); escenarios (S2); condiciones (H2); actores (red_mercados, red)
-- `res331` (Res. 331 de 2024): escalas (region); paradas (P02); escenarios (S0); condiciones (C8); actores (madr_adr)
 - `romero` (Romero et al. (2023)): territorio (ladera); paradas (P23); fincas (F2)
 - `sanchezprager` (Sánchez de Prager (2018)): paradas (P07); lote (suelo)
 - `wezel2016` (Wezel et al. (2016)): escalas (vereda, territorio); paradas (P14); escenarios (S3, L2); condiciones (H3, RF)
 - `wezel2020` (Wezel et al. (2020)): escenarios (L2)
 - `zollet` (Zollet (2022)): condiciones (H2)
 
-## Datos por verificar (25)
+## Datos por verificar (23)
 
 - paradas.json · ficha_sesion: Curso hipotético y prerrequisitos redactados sin Alejandro en la sesión en la nube (decisión D4).
-- paradas.json · P02: Página de la Res. 331 de 2024 con el área en producción alternativa (61.435,70 ha de 4.617.116 ha) y el conteo de escuelas agroecológicas por departamento.
 - paradas.json · P04: Criterio de frontera del agroecosistema en Gliessman (p. 37), para redactar el contraste con León-Sicard.
 - paradas.json · P06: Los usos listados suman 287 ha de 288 ha; confirmar en Calle et al. (2022, §11.1) el uso restante.
 - paradas.json · P08: Rangos de forrajeo y anidación de los polinizadores que exceden el predio: Gliessman (caps. 14 y 18) solo nombra la polinización como servicio ecosistémico y el hábitat de polinizadores. Falta un pasaje que sostenga la frase.
@@ -58,7 +54,6 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - escenarios.json · capa_historica: Cobertura del plano en 1957 para la representación (humedales y bosque seco): localizar el dato en Calle et al. (2022, §11.2) o en sus fuentes (CVC 1990; Arcila et al. 2012; Rivera et al. 2007).
 - condiciones.json · situacion_partida: Pasaje de Magrini et al. con los cinco mecanismos de retornos crecientes (con base en Arthur 1989).
 - condiciones.json · C9: Pasaje de León-Sicard (2021) sobre la conexión de la finca con la estructura ecológica principal.
-- condiciones.json · C10: Artículos del Decreto 1406 de 2023 sobre los subsistemas de zonas de reserva campesina y de ordenamiento territorial.
 - condiciones.json · H8: Página de Giraldo y Rosset (2018) con el pasaje «They must struggle for land and defend their territories from land grabbers»: GUION.md cita la p. 14 y el archivo en carpeta no marca páginas.
 - actores.json · alcaldia: Recursos y capacitaciones de la alcaldía: la Res. 331 de 2024 sostiene los equipos de agroecología en las entidades territoriales (línea 1.10) y los planes, programas y proyectos municipales de agroecología (gobernanza, instancias municipales). No nombra recursos ni capacitaciones, y el lineamiento 2 no trata el papel de la alcaldía.
 - actores.json · red: Reserva natural de la sociedad civil: la Res. 331 de 2024 (línea 2.1) nombra las Reservas Naturales de la Sociedad Civil entre las figuras de áreas protegidas privadas. Calle et al. (2022) nombran la finca «El Hatico Nature Reserve» y, en §11.7.3, miembro fundador de Resnatur, «the Colombian Network of Private Nature Reserves»; la expresión «de la sociedad civil» no figura de forma literal para la finca. El rótulo dice «Reserva natural».
