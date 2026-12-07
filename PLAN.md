@@ -792,7 +792,13 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
         - [x] Datos de la situación de partida, P10 y R4 resueltos o con nota.
         - [x] `npm run validar` sin errores (localizadores de 49 a unos 16).
         - [x] Respaldo regenerado y `npm run verificar` sin fallas.
-      - 14.b.b.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta; Ley 2294 de 2023 y Decreto 780 de 2024 por añadir a `Normative`), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
+      - 14.b.b.b, dividida al abrir la sesión en la nube del 2026-12-07 (aprobado por Alejandro, que no podía hacer la 13.b en ese momento):
+        - 14.b.b.b.a (en la nube; intentada el 2026-12-07 y bloqueada, sin cambios de contenido): las normas en `falta` que no están en Drive, cotejadas en el texto oficial. Son la Ley 2294 de 2023 (arts. 32 y 359), el Decreto 780 de 2024 y el Acto Legislativo 01 de 2023. Resuelven R6 (`ley2294` y `dec780`, con dos datos por verificar) y las notas de H8 y R5 (`al012023`). Las fuentes pasan a `en carpeta`. Bloqueo: el contenedor no verifica el certificado de `www.funcionpublica.gov.co`, porque el servidor envía un intermedio de otra autoridad. Se reanuda cuando Alejandro suba los tres PDF a `Prueba Oral/Normative` (direcciones en `BITACORA.md`, entrada del 2026-12-07); la lectura sigue el método de la Ley 2046 (descarga con el conector y `pdftotext`).
+          - [ ] `ley2294`, `dec780` y `al012023` en `en carpeta`, con la referencia completa, o el desajuste anotado en la bitácora.
+          - [ ] R6 con localizador por artículo en las dos normas y sin datos por verificar.
+          - [ ] `npm run validar` sin errores: 14 localizadores y 18 datos por verificar, con 5 fuentes en falta.
+          - [ ] Respaldo regenerado y `npm run verificar` sin fallas.
+        - 14.b.b.b.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta, REDMAC), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
 ## Ruta corta
