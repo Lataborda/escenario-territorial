@@ -5,7 +5,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 - Guion: 40 min; ensayo objetivo: 36 min; tolerancia: 1 min.
 - Paradas saltables (decisión D6): P12, P15, P23.
 - Respaldo: 46 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
-- Generado: 2026-11-30; huella del contenido: `44042f9450af`.
+- Generado: 2026-12-07; huella del contenido: `14ef0e741204`.
 
 ## M0 · Encuadre (3 min, 0:00 a 3:00)
 
@@ -301,3 +301,91 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 **Tarea auténtica.** 1. Elijan un territorio. 2. Diagnostiquen en qué nivel está su sistema productivo dominante. 3. Identifiquen qué mecanismo de territorialización está ausente. 4. Propongan un instrumento de la Política Pública de Agroecología (Res. 331 de 2024) que lo active, y con qué actores del territorio lo construirían. Dos páginas y defensa oral de cinco minutos.
 
 **Fuentes.** Resúmenes de estrategia, ESTRATEGIA §11 · Mier y Terán et al. (2018), pp. 644 a 654
+
+## Banco de respuestas para el jurado
+
+Respuestas breves a las preguntas previsibles del jurado, con su fuente (`contenido/respuestas.json`). En la vista del presentador, tecla R.
+
+### R1 · ¿Dónde están los movimientos sociales en la teoría de cambio?
+
+- Parada de apoyo P19 · texto en borrador
+
+**Respuesta.** En la organización social (C5) y en el discurso movilizador (C2), dos de los ocho impulsores del escalamiento territorial. En la actividad, la red aparece con la organización social y los mercados favorables; sin organización, los mercados quedan aislados. Los movimientos organizan el escalamiento territorial y disputan el sentido de la agroecología frente a su institucionalización.
+
+**Apoyo.** Regla V3 de la actividad (P19): la red aparece con C5 y C7, junto con C4 o C6. Mier y Terán et al. (2018, p. 645): la organización social es el «medio de cultivo» de la agroecología (traducción propia). Giraldo y Rosset (2018, p. 14): los movimientos construyen procesos organizativos para escalar la agroecología en el territorio.
+
+**Fuentes.** Mier y Terán et al. (2018), p. 644, impulsor 2, p. 645, impulsor 5, p. 649 · Giraldo y Rosset (2018), tabla 1, p. 14
+
+### R2 · ¿Por qué el caso de excelencia predial es una hacienda?
+
+- Parada de apoyo P17 · texto en borrador
+
+**Respuesta.** La finca faro del plano es el caso documentado de excelencia predial. Su influencia existe: 13.732 visitantes entre 2005 y 2016 y más de 20.000 ha de caña en producción orgánica en el Valle. Esa influencia ocurre dentro de la matriz, cuya geometría permanece (S1). El caso permite preguntar por qué la excelencia predial no produce sola transición territorial.
+
+**Apoyo.** Cifras de la ficha de P17 (Calle et al. 2022, §11.7 y §11.8). GUION, precaución 3: isla en el paisaje con influencia documentada en otras escalas; mostrarla sin efecto sería inexacto. El sujeto campesino entra por la ladera y la zona de reserva campesina (P13) y por la red (P19).
+
+**Fuentes.** Calle et al. (2022), §11.1, §11.7, §11.8
+
+### R3 · ¿Qué pasa con la tarea si se deroga la Política 331?
+
+- Parada de apoyo P19 · texto en borrador
+
+**Respuesta.** Lo muestra la demostración sin C8: el territorio vuelve de S3 a S2 y la red permanece, porque descansa en la organización y los mercados. Ninguna política resulta esencial por sí sola, y las políticas favorables pueden revertirse. La consigna conserva su lógica y busca el instrumento en otra norma vigente, como la Ley 2046 de 2020 sobre compras públicas.
+
+**Apoyo.** Mier y Terán et al. (2018, p. 654): ninguna política surge como esencial; en Brasil, muchas políticas de apoyo se revierten con el cambio de gobierno, y la dependencia de la política pública puede debilitar a los movimientos. Reglas de la maqueta: didácticas, sin calibración empírica (P19). Tarea auténtica en P26.
+
+**Fuentes.** Mier y Terán et al. (2018), p. 654 · Ley 2046 de 2020, art. 7, literal a
+
+### R4 · ¿En qué se diferencia S3 de una bioeconomía?
+
+- Parada de apoyo P17 · texto en borrador
+
+**Respuesta.** La bioeconomía basada en el conocimiento combina ciencias de la vida e innovación tecnocientífica para el uso eficiente de los recursos agrícolas. S3 exige además conocimiento construido con las familias, organización social, gobernanza territorial y valor agregado retenido en el territorio. Una bioeconomía de la caña con insumos biológicos dentro de la matriz aparece en la maqueta como S1.
+
+**Apoyo.** Magrini et al. contrastan el régimen de conocimiento agrícola, construido entre todos los productores de conocimiento incluidas las familias, con el régimen de la bioeconomía basada en el conocimiento (citan a Levidow, Birch y Papaioannou 2012). Giraldo y Rosset (2018, p. 11): industrias de insumos agroecológicos, monocultivo orgánico de exportación y biocomercio; p. 15: agroecología que conforma o que transforma.
+
+**Por verificar.** Año de Magrini et al. (fuente en estado verificar).
+
+**Fuentes.** Magrini et al., sección «Reconfiguring exchange networks and advisory devices» (por verificar) · Giraldo y Rosset (2018), p. 11, p. 15
+
+### R5 · ¿De quién es la tierra en S3?
+
+- Parada de apoyo P13 · texto en borrador
+
+**Respuesta.** La maqueta lo deja como supuesto H8: la reconversión del plano supone el acceso del campesinado a la tierra. El artículo 64 de la Constitución, modificado en 2023, ordena promover el acceso progresivo del campesinado a la propiedad de la tierra. En la fuente de las condiciones, ese acceso aparece dentro de las políticas favorables (C8) como condición necesaria.
+
+**Apoyo.** PLAN.md, sección 6.4: la tierra no entra como condición C11. Texto del art. 64 citado en la Res. 331 (anexo, p. 29); el Acto Legislativo 01 de 2023 no está en la carpeta (al012023). Giraldo y Rosset (2018, p. 14): los movimientos luchan por la tierra. Figura territorial de la ladera: zona de reserva campesina (Dec. 1406 de 2023, art. 2.14.23.3).
+
+**Fuentes.** Res. 331 de 2024, anexo, p. 29 · Mier y Terán et al. (2018), p. 653 · Giraldo y Rosset (2018), p. 14
+
+### R6 · ¿Y los territorios campesinos agroalimentarios y las áreas de protección para la producción de alimentos?
+
+- Parada de apoyo P13 · texto en borrador
+
+**Respuesta.** Son figuras de ordenamiento ligadas a la producción de alimentos. Los territorios campesinos agroalimentarios, reglamentados en 2024, buscan la permanencia campesina en el territorio, la soberanía alimentaria y la agroecología; la Res. 331 los incluye en la territorialización y la gobernanza de la política. Las áreas de protección para la producción de alimentos provienen del Plan Nacional de Desarrollo 2022-2026.
+
+**Apoyo.** Res. 331, anexo, p. 30: el Decreto 780 de 2024 reglamenta los TECAM de que trata el art. 359 de la Ley 2294 de 2023. Anexo, p. 60: delegados de TECAM y zonas de reserva campesina en la instancia departamental. Las APPA no aparecen en la Res. 331. GUION, precaución 4: el decreto del Sistema Nacional de Reforma Agraria no trata las APPA.
+
+**Por verificar.** Artículo de la Ley 2294 de 2023 sobre las APPA (el paquete de correcciones remite al art. 32); la ley no está en la carpeta. Texto del Decreto 780 de 2024; no está en la carpeta.
+
+**Fuentes.** Res. 331 de 2024, anexo, p. 30, art. 6, p. 6, anexo, p. 60 · Dec. 780 de 2024 (por verificar) · Ley 2294 de 2023 (por verificar)
+
+### R7 · ¿Debe ser rentable la agroecología?
+
+- Parada de apoyo P23 · texto en borrador
+
+**Respuesta.** Debe ser viable para las familias. La Res. 331 define la economía popular y solidaria como una dimensión económica que «trasciende la obtención de rentabilidad material» y promueve la calidad de vida. TAPE mide la dimensión económica con la productividad, el ingreso y el valor agregado. Giraldo y Rosset critican el economicismo que reduce la agroecología a productividad y competitividad.
+
+**Apoyo.** Vocabulario de PLAN.md, sección 6.3: viabilidad económica y economía propia; «rentabilidad» solo dentro de la cita de la Res. 331. Giraldo y Rosset (2018, p. 14): defender la agroecología exige refutar el economicismo que la reduce a productividad, rendimientos y competitividad.
+
+**Fuentes.** Res. 331 de 2024, art. 3, num. 6, p. 3 · Mottet et al. (2020), tabla 4 · Giraldo y Rosset (2018), p. 14
+
+### R8 · ¿La agroindustria no es el régimen?
+
+- Parada de apoyo P21 · texto en borrador
+
+**Respuesta.** La transformación agroindustrial puede servir al régimen o a la transición. Decide quién transforma y dónde queda el valor agregado. En S2, la organización de familias de la ladera transforma y vende, y el valor agregado queda en el territorio (economía propia). La literatura advierte la incorporación del campesinado a economías empresariales y la captura del valor agregado.
+
+**Apoyo.** GUION, precaución 11, y PLAN.md, sección 6.3. Giraldo y Rosset (2018): p. 7, vínculo del campesinado con economías empresariales; p. 9, captura del valor agregado en el café orgánico de Chiapas. Mier y Terán et al. (2018, p. 653): los mercados como esfera de acción sociopolítica.
+
+**Fuentes.** Res. 331 de 2024, art. 3, num. 3, lineamiento 3, p. 51 · Giraldo y Rosset (2018), p. 7, p. 9

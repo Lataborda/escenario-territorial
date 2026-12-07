@@ -15,6 +15,8 @@ export function fallasPresentador(presentador, respaldo) {
     if (respaldo.externas.length) f.push(`Respaldo: ${respaldo.externas.length} solicitudes externas`);
     if (respaldo.cargo && respaldo.cargadas !== respaldo.total) f.push(`Respaldo: ${respaldo.cargadas} de ${respaldo.total} imágenes cargan`);
     if (respaldo.cargo && !respaldo.navegacion) f.push('Respaldo: el teclado no navega como se espera');
+    const b = respaldo.banco;
+    if (b && (!b.seccion || b.presentes !== b.esperadas)) f.push(`Respaldo: banco de respuestas incompleto en notas.md (${b.presentes} de ${b.esperadas}); regenerar con \`npm run respaldo\``);
   }
   return f;
 }
@@ -26,11 +28,12 @@ export function seccionPresentador(presentador, respaldo) {
     '',
     `- Dirección: \`${presentador.url}\``,
     `- Conexión con la vista principal: ${presentador.cargo ? `sí, ${presentador.ms} ms` : 'no'}`,
-    `- Pruebas de sincronía, actividad y cronómetro: ${presentador.correctas} de ${presentador.pruebas.length} correctas`,
+    `- Pruebas de sincronía, actividad, cronómetro y banco de respuestas: ${presentador.correctas} de ${presentador.pruebas.length} correctas`,
     ...presentador.pruebas.map((p) => `  - ${p.ok ? 'sí' : 'NO'}: ${p.nombre}`),
     c.m0 ? `- Cronómetro con reloj simulado: M0 ${c.m0}; M1 ${c.m1}; desvío acumulado ${c.acumulado}` : null,
     presentador.captura ? `- Captura: \`capturas/${presentador.captura}\` (1440×900)` : null,
     presentador.capturaActividad ? `- Captura de la actividad (P19, sin C8 desde S3): \`capturas/${presentador.capturaActividad}\` (1440×900)` : null,
+    presentador.capturaRespuestas ? `- Captura del banco de respuestas (tecla R, una respuesta abierta): \`capturas/${presentador.capturaRespuestas}\` (1440×900)` : null,
     `- Errores de consola (ambas pestañas):${lista(presentador.errores)}`,
     `- Solicitudes: ${presentador.solicitudes} en total; externas:${lista(presentador.externas, 'ninguna')}`,
     `- Avisos de consola (no bloquean):${lista(presentador.avisos)}`,
@@ -47,6 +50,7 @@ export function seccionPresentador(presentador, respaldo) {
     `- Carga: ${respaldo.cargo ? `sí, ${respaldo.ms} ms` : 'no'}`,
     `- Imágenes: ${respaldo.cargadas} de ${respaldo.total} cargan (${(respaldo.medidas ?? []).join(', ')}); estados del recorrido: ${respaldo.esperados}`,
     `- Teclado (flechas, Fin, tecla 3, hash): ${respaldo.navegacion ? 'sí' : 'no'}`,
+    respaldo.banco ? `- Banco de respuestas en \`notas.md\`: ${respaldo.banco.seccion ? 'sección presente' : 'sin sección'}, ${respaldo.banco.presentes} de ${respaldo.banco.esperadas} preguntas` : null,
     `- Contenido igual al de la generación: ${respaldo.actualizado ? 'sí' : `no (respaldo ${respaldo.huella}, actual ${respaldo.huellaActual}); regenerar con \`npm run respaldo\``}`,
     respaldo.total !== respaldo.esperados ? `- Aviso: el respaldo tiene ${respaldo.total} imágenes y el recorrido ${respaldo.esperados} estados; regenerar` : null,
     `- Errores de consola:${lista(respaldo.errores)}`,

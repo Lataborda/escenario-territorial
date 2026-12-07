@@ -76,6 +76,7 @@ async function principal() {
   const contenido = await leerJson('paradas');
   const fuentes = (await leerJson('fuentes')).fuentes;
   const condiciones = await leerJson('condiciones');
+  const respuestas = await leerJson('respuestas');
   const huella = await huellaContenido(RAIZ);
   const fecha = new Date().toISOString().slice(0, 10);
 
@@ -92,7 +93,7 @@ async function principal() {
     captura = await capturar(navegador, url, new URL(url).origin, contenido.paradas, condiciones);
     const { diapositivas } = captura;
     await writeFile(path.join(DIR, 'index.html'), paginaRespaldo({ diapositivas, huella, fecha }));
-    await writeFile(path.join(DIR, 'notas.md'), notasPresentador({ contenido, fuentes, diapositivas, huella, fecha }));
+    await writeFile(path.join(DIR, 'notas.md'), notasPresentador({ contenido, fuentes, diapositivas, huella, fecha, respuestas }));
     avisar('Revisando respaldo/index.html sin servidor ...');
     revision = await revisarRespaldo(navegador, RAIZ, { paradas: contenido.paradas, condiciones });
   } finally {

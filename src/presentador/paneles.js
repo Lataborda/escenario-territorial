@@ -10,7 +10,7 @@ import escenarios from '../../contenido/escenarios.json';
 import { motor, panelAbierto } from '../reglas/reglas.js';
 import { preguntaEnPantalla } from '../ui/pregunta.js';
 
-const elemento = (etiqueta, clase, texto) => {
+export const elemento = (etiqueta, clase, texto) => {
   const e = document.createElement(etiqueta);
   if (clase) e.className = clase;
   if (texto != null) e.textContent = texto;
@@ -19,6 +19,17 @@ const elemento = (etiqueta, clase, texto) => {
 const minutos = (x) => `${String(x).replace('.', ',')} min`;
 const momentoDe = (p) => MOMENTOS.find((m) => m.id === p?.momento);
 const ESTADO_FUENTE = { 'en carpeta': 'en carpeta', falta: 'falta', verificar: 'por verificar' };
+
+/** Elementos <li> de una lista de fuentes abreviadas, con su referencia y la etiqueta de su estado. */
+export function itemsFuentes(referencias) {
+  return abreviarFuentes(referencias).map((f) => {
+    const li = elemento('li', f.pendiente ? 'pendiente' : '');
+    li.append(elemento('strong', null, f.texto));
+    if (f.referencia) li.append(elemento('span', 'referencia', f.referencia));
+    li.append(elemento('span', 'etiqueta', f.pendiente && f.estado === 'en carpeta' ? 'localizador por verificar' : ESTADO_FUENTE[f.estado] ?? f.estado));
+    return li;
+  });
+}
 
 export function crearActual(contenedor) {
   const cabeza = elemento('div', 'actual-cabeza');
@@ -65,15 +76,7 @@ export function crearActual(contenedor) {
     pasos.hidden = n < 2;
     notas.textContent = p.notas;
     ficha.textContent = p.ficha;
-    fuentes.replaceChildren(
-      ...abreviarFuentes(p.fuentes).map((f) => {
-        const li = elemento('li', f.pendiente ? 'pendiente' : '');
-        li.append(elemento('strong', null, f.texto));
-        if (f.referencia) li.append(elemento('span', 'referencia', f.referencia));
-        li.append(elemento('span', 'etiqueta', f.pendiente && f.estado === 'en carpeta' ? 'localizador por verificar' : ESTADO_FUENTE[f.estado] ?? f.estado));
-        return li;
-      }),
-    );
+    fuentes.replaceChildren(...itemsFuentes(p.fuentes));
   }
   suscribir(['parada', 'paso'], pintar);
   pintar(obtener());

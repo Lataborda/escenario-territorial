@@ -5,6 +5,7 @@ import path from 'node:path';
 import { bloquearExternas, vigilar } from './revisar-pagina.mjs';
 import { pausarDibujo } from './revisar-paradas.mjs';
 import { pruebasActividad } from './revisar-actividad-presentador.mjs';
+import { pruebasRespuestas } from './revisar-respuestas-presentador.mjs';
 
 export const VENTANA_PRESENTADOR = { width: 1440, height: 900 };
 const ESPERA_MS = 30000;
@@ -214,6 +215,8 @@ export async function revisarPresentador(navegador, url, { origen, dirCapturas }
     r.capturaActividad = await pruebasActividad(principal, presentador, prueba, { esperar, ambas, secuencia, dirCapturas });
     r.cronometro = await pruebasCronometro(principal, presentador, prueba, { url: urlPresentador, dirCapturas });
     r.captura = r.cronometro.captura;
+    // Banco de respuestas para el jurado (etapa 14.a).
+    r.capturaRespuestas = await pruebasRespuestas(principal, presentador, prueba, { esperar, ambas, dirCapturas });
   } catch (error) {
     r.errores.push(`Presentador: ${error.message.split('\n')[0]}`);
   } finally {

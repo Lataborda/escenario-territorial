@@ -772,6 +772,14 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
   - [ ] Cero fichas en `borrador`.
   - [ ] Ensayo entre 36 y 40 minutos.
   - [ ] Banco de respuestas con fuente en cada respuesta.
+- División (2026-12-07, al abrir la sesión en la nube, aprobada por Alejandro): la 13.b pide el MacBook Air, y la parte de la 14 que no depende del ensayo se adelanta.
+  - 14.a (cerrada, 2026-12-07, en la nube): banco de respuestas para el jurado (A14) en `contenido/respuestas.json` (archivo nuevo que valida `npm run validar`), con ocho respuestas en borrador, de 60 palabras como máximo, parada de apoyo, apoyo para quien presenta y fuentes cotejadas en la carpeta de Google Drive. Vista del presentador: botón «Respuestas (R)» y tecla R, con el banco en el lugar del panel de la parada actual y «Ir a» la parada de apoyo (`src/presentador/respuestas.js`). Sección final de `respaldo/notas.md` (`scripts/lib/notas.mjs`). Pruebas en `scripts/lib/revisar-respuestas-presentador.mjs` y comprobación del banco en las notas del respaldo.
+    - [x] Ocho respuestas en borrador, cada una con al menos una fuente con localizador.
+    - [x] `npm run validar` sin errores; ninguna respuesta pasa de 60 palabras.
+    - [x] Banco visible y operable en la vista del presentador (pruebas automáticas).
+    - [x] Banco en `respaldo/notas.md`.
+    - [x] `npm run verificar` sin fallas.
+  - 14.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las fuentes `verificar` y `falta` en pantalla y en el banco (Ley 2294 de 2023 y Decreto 780 de 2024 por añadir a `Normative`), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
 ## Ruta corta

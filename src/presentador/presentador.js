@@ -12,6 +12,7 @@ import { crearActual, crearSiguiente, crearIndice, crearControles } from './pane
 import { crearCronometro, crearVistaCronometro } from './cronometro.js';
 import { crearActividad } from './actividad.js';
 import { crearAlertas } from './alertas.js';
+import { crearRespuestas } from './respuestas.js';
 
 const LATIDO_MS = 2000;
 const SIN_RESPUESTA_MS = 5000;
@@ -61,11 +62,20 @@ function iniciar(raiz) {
 
   const barra = seccion(raiz, 'barra', 'header');
   const conexion = seccion(barra, 'conexion', 'div');
-  const vistaEstado = seccion(barra, 'barra-estado', 'div');
+  const derecha = seccion(barra, 'barra-derecha', 'div');
+  const vistaEstado = seccion(derecha, 'barra-estado', 'div');
   const rejilla = seccion(raiz, 'rejilla', 'main');
-  const actual = montar('actual', () => crearActual(seccion(rejilla, 'panel actual')));
+  const panelActual = seccion(rejilla, 'panel actual');
+  const actual = montar('actual', () => crearActual(panelActual));
   // Actividad (etapa 12): condiciones operables con el panel abierto en la vista principal.
   if (actual) montar('actividad', () => crearActividad(actual.ranura, ordenar));
+  // Banco de respuestas para el jurado (etapa 14.a): en el lugar del panel actual mientras está abierto (tecla R).
+  const respuestas = montar('respuestas', () => {
+    const boton = seccion(derecha, 'boton boton-respuestas', 'button');
+    boton.type = 'button';
+    boton.textContent = 'Respuestas (R)';
+    return crearRespuestas(seccion(rejilla, 'panel respuestas'), { boton, actual: panelActual, ordenar });
+  });
   const columna = seccion(rejilla, 'columna', 'div');
   const panelCrono = seccion(columna, 'panel cronometro');
   // Alertas por momento (etapa 12), sobre el cronómetro.
@@ -126,6 +136,12 @@ function iniciar(raiz) {
   window.addEventListener('keydown', (evento) => {
     if (evento.ctrlKey || evento.metaKey || evento.altKey || evento.repeat) return;
     const tecla = evento.key.length === 1 ? evento.key.toLowerCase() : evento.key;
+    // R abre y cierra el banco de respuestas; no se envía a la vista principal.
+    if (tecla === 'r' && respuestas) {
+      evento.preventDefault();
+      respuestas.alternar();
+      return;
+    }
     const orden = TECLAS[tecla];
     if (!orden) return;
     evento.preventDefault();
@@ -133,7 +149,7 @@ function iniciar(raiz) {
   });
 
   // Para la verificación automática.
-  window.presentador = { cronometro: () => cronometro.leer() };
+  window.presentador = { cronometro: () => cronometro.leer(), respuestas: () => respuestas?.abierto() ?? null };
   document.documentElement.dataset.listo = '1';
 }
 

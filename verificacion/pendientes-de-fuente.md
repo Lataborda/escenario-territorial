@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`; no se edita a mano. Reúne lo que debe cerrarse en una sesión local con acceso a las fuentes (etapa 14 a más tardar).
 
-## Fuentes en falta o por verificar (9)
+## Fuentes en falta o por verificar (10)
 
 | Clave | Referencia | Estado | Nota |
 |---|---|---|---|
@@ -15,18 +15,21 @@ Archivo generado por `npm run validar`; no se edita a mano. Reúne lo que debe c
 | redmac | Fuentes sobre la Red de Mercados Agroecológicos (REDMAC) | falta | Datos consultados en línea en septiembre de 2026 (RESUMEN-prueba-oral, nota final). Citar antes de la prueba (GUION, precaución 9). |
 | ley2294 | Ley 2294 de 2023, art. 32 | falta | Verificar el texto del artículo (GUION, precaución 4). |
 | al012023 | Acto Legislativo 01 de 2023 | falta | Verificar el texto sobre el campesinado como sujeto de derechos. |
+| dec780 | Decreto 780 de 2024, por el cual se reglamentan los Territorios Campesinos Agroalimentarios (TECAM) | falta | No está en la carpeta. La Res. 331 lo describe en el anexo, p. 30 (objeto, art. 359 de la Ley 2294 de 2023 y definición de los TECAM); cotejo del 2026-12-07. |
 
-## Localizadores por verificar (57 referencias en 19 fuentes)
+## Localizadores por verificar (59 referencias en 21 fuentes)
 
 Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar «verificar» por la página o la sección.
 
 - `cleves` (Cleves-Leguízamo et al. (2017)): escalas (finca); paradas (P05)
 - `dec1406` (Decreto 1406 de 2023): escalas (region); condiciones (C10)
+- `dec780` (Dec. 780 de 2024): respuestas (R6)
 - `duarte` (Duarte et al. (2025)): escalas (frentes_literatura)
 - `lamine` (Lamine et al. (2023)): escenarios (L1, L2)
 - `leonsicard` (León-Sicard (2021)): condiciones (H3)
 - `levidow` (Levidow et al. (2023)): escalas (territorio); paradas (P14); escenarios (L4)
 - `ley2046` (Ley 2046 de 2020): escalas (region); condiciones (C8, H4)
+- `ley2294` (Ley 2294 de 2023): respuestas (R6)
 - `lopez2025` (López-García et al. (2025)): escalas (territorio); escenarios (advertencia, S3, L3); condiciones (C10, H7)
 - `lopezgdm` (López-García y González de Molina (2021)): escalas (territorio); paradas (P14); escenarios (L3)
 - `magrini` (Magrini et al.): escalas (region); condiciones (situacion_partida); actores (ingenio)
@@ -40,7 +43,7 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - `wezel2020` (Wezel et al. (2020)): escenarios (L2)
 - `zollet` (Zollet (2022)): condiciones (H2)
 
-## Datos por verificar (22)
+## Datos por verificar (25)
 
 - paradas.json · ficha_sesion: Curso hipotético y prerrequisitos redactados sin Alejandro en la sesión en la nube (decisión D4).
 - paradas.json · P02: Página de la Res. 331 de 2024 con el área en producción alternativa (61.435,70 ha de 4.617.116 ha) y el conteo de escuelas agroecológicas por departamento.
@@ -64,3 +67,6 @@ Referencias con la forma `clave:verificar`. Al localizar el pasaje, reemplazar �
 - actores.json · red: Límites municipales: esquema derivado de las cabeceras, sin correspondencia con la cartografía.
 - actores.json · red: Etapa 11.b: posición de la organización de familias de la ladera (entre F2 y F3) y pares de la economía propia (F2, F3 y FA1 entregan; la organización vende en CAB4 y a los colegios), propuestos para el dibujo. Extensión y ancla del rótulo de la zona de reserva campesina, propuestas sobre la posición de GUION, sección 2.
 - procesos.json · escorrentia: Reparto de las coberturas en dos clases (con cobertura arbórea y sin ella): Gliessman relaciona la cobertura vegetal, viva o como hojarasca, con la infiltración y con la protección frente a la erosión (cap. 8, pp. 114, 115 y 123), sin distinguir la cobertura arbórea. El reparto es una decisión de dibujo que debe confirmar Alejandro.
+- respuestas.json · R4: Año de Magrini et al. (fuente en estado verificar).
+- respuestas.json · R6: Artículo de la Ley 2294 de 2023 sobre las APPA (el paquete de correcciones remite al art. 32); la ley no está en la carpeta.
+- respuestas.json · R6: Texto del Decreto 780 de 2024; no está en la carpeta.

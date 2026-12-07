@@ -14,6 +14,7 @@ import { revisarActoresRed } from './lib/revisar-actores-contenido.mjs';
 import { revisarReglas } from './lib/revisar-reglas-contenido.mjs';
 import { revisarLentes } from './lib/revisar-lentes-contenido.mjs';
 import { revisarSesion } from './lib/revisar-sesion-contenido.mjs';
+import { revisarRespuestas } from './lib/revisar-respuestas-contenido.mjs';
 
 export { ARCHIVOS };
 
@@ -34,13 +35,15 @@ export async function validarContenido(raiz = RAIZ) {
   const reglas = revisarReglas(datos);
   const lentes = revisarLentes(datos);
   const sesion = revisarSesion(datos);
+  const respuestas = revisarRespuestas(datos);
   return {
     datos,
-    errores: [...referencias.errores, ...proporciones.errores, ...fincas.errores, ...eap.errores, ...lote.errores, ...procesos.errores, ...red.errores, ...reglas.errores, ...lentes.errores, ...sesion.errores, ...textos.errores],
+    errores: [...referencias.errores, ...proporciones.errores, ...fincas.errores, ...eap.errores, ...lote.errores, ...procesos.errores, ...red.errores, ...reglas.errores, ...lentes.errores, ...sesion.errores, ...respuestas.errores, ...textos.errores],
     avisos: [...referencias.avisos, ...proporciones.avisos, ...fincas.avisos, ...eap.avisos, ...lote.avisos, ...procesos.avisos, ...red.avisos, ...reglas.avisos, ...textos.avisos],
     pendientes: textos.pendientes,
     resumen: referencias.resumen,
     reglas: reglas.resumen,
+    respuestas: respuestas.resumen,
   };
 }
 
@@ -94,7 +97,7 @@ export async function escribirPendientes(raiz, resultado) {
   return destino;
 }
 
-function imprimir({ errores, avisos, resumen, pendientes, reglas }) {
+function imprimir({ errores, avisos, resumen, pendientes, reglas, respuestas }) {
   if (resumen) {
     const porMomento = Object.entries(resumen.minutos).map(([m, n]) => `${m} ${n}`).join(', ');
     console.log(`Paradas: ${resumen.paradas}. Minutos: ${resumen.total} (${porMomento}). Saltables: ${resumen.saltables.join(', ') || 'ninguna'}.`);
@@ -106,6 +109,7 @@ function imprimir({ errores, avisos, resumen, pendientes, reglas }) {
     const porEscenario = Object.entries(reglas.cuenta).map(([e, n]) => `${e} ${n}`).join(', ');
     console.log(`Reglas: ${reglas.combinaciones} combinaciones de condiciones (${porEscenario}); ninguna condición sola cambia el escenario.`);
   }
+  if (respuestas) console.log(`Banco de respuestas: ${respuestas.respuestas} preguntas (${respuestas.borrador} en borrador), respuesta más larga de ${respuestas.palabrasMax} palabras.`);
   for (const a of avisos) console.log(`Aviso: ${a}`);
   for (const e of errores) console.error(`Error: ${e}`);
   console.log(errores.length ? `Contenido con ${errores.length} errores.` : 'Contenido válido.');

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "nota": "Banco de respuestas para el jurado (ajuste A14, etapa 14.a). Una respuesta breve por pregunta, de 60 palabras como máximo, con fuente y localizador. Solo en la vista del presentador (tecla R) y en respaldo/notas.md; no va en la pantalla principal. Localizadores cotejados en la carpeta de Google Drive el 2026-12-07. «parada» es la parada de apoyo a la que se salta desde el presentador.",
+  "respuestas": [
+    {
+      "id": "R1",
+      "pregunta": "¿Dónde están los movimientos sociales en la teoría de cambio?",
+      "respuesta": "En la organización social (C5) y en el discurso movilizador (C2), dos de los ocho impulsores del escalamiento territorial. En la actividad, la red aparece con la organización social y los mercados favorables; sin organización, los mercados quedan aislados. Los movimientos organizan el escalamiento territorial y disputan el sentido de la agroecología frente a su institucionalización.",
+      "parada": "P19",
+      "fuentes": ["mieryteran:p. 644", "mieryteran:impulsor 2, p. 645", "mieryteran:impulsor 5, p. 649", "giraldorosset:tabla 1", "giraldorosset:p. 14"],
+      "estado_texto": "borrador",
+      "nota": "Regla V3 de la actividad (P19): la red aparece con C5 y C7, junto con C4 o C6. Mier y Terán et al. (2018, p. 645): la organización social es el «medio de cultivo» de la agroecología (traducción propia). Giraldo y Rosset (2018, p. 14): los movimientos construyen procesos organizativos para escalar la agroecología en el territorio."
+    },
+    {
+      "id": "R2",
+      "pregunta": "¿Por qué el caso de excelencia predial es una hacienda?",
+      "respuesta": "La finca faro del plano es el caso documentado de excelencia predial. Su influencia existe: 13.732 visitantes entre 2005 y 2016 y más de 20.000 ha de caña en producción orgánica en el Valle. Esa influencia ocurre dentro de la matriz, cuya geometría permanece (S1). El caso permite preguntar por qué la excelencia predial no produce sola transición territorial.",
+      "parada": "P17",
+      "fuentes": ["calle:§11.1", "calle:§11.7", "calle:§11.8"],
+      "estado_texto": "borrador",
+      "nota": "Cifras de la ficha de P17 (Calle et al. 2022, §11.7 y §11.8). GUION, precaución 3: isla en el paisaje con influencia documentada en otras escalas; mostrarla sin efecto sería inexacto. El sujeto campesino entra por la ladera y la zona de reserva campesina (P13) y por la red (P19)."
+    },
+    {
+      "id": "R3",
+      "pregunta": "¿Qué pasa con la tarea si se deroga la Política 331?",
+      "respuesta": "Lo muestra la demostración sin C8: el territorio vuelve de S3 a S2 y la red permanece, porque descansa en la organización y los mercados. Ninguna política resulta esencial por sí sola, y las políticas favorables pueden revertirse. La consigna conserva su lógica y busca el instrumento en otra norma vigente, como la Ley 2046 de 2020 sobre compras públicas.",
+      "parada": "P19",
+      "fuentes": ["mieryteran:p. 654", "ley2046:art. 7, literal a"],
+      "estado_texto": "borrador",
+      "nota": "Mier y Terán et al. (2018, p. 654): ninguna política surge como esencial; en Brasil, muchas políticas de apoyo se revierten con el cambio de gobierno, y la dependencia de la política pública puede debilitar a los movimientos. Reglas de la maqueta: didácticas, sin calibración empírica (P19). Tarea auténtica en P26."
+    },
+    {
+      "id": "R4",
+      "pregunta": "¿En qué se diferencia S3 de una bioeconomía?",
+      "respuesta": "La bioeconomía basada en el conocimiento combina ciencias de la vida e innovación tecnocientífica para el uso eficiente de los recursos agrícolas. S3 exige además conocimiento construido con las familias, organización social, gobernanza territorial y valor agregado retenido en el territorio. Una bioeconomía de la caña con insumos biológicos dentro de la matriz aparece en la maqueta como S1.",
+      "parada": "P17",
+      "fuentes": ["magrini:sección «Reconfiguring exchange networks and advisory devices»", "giraldorosset:p. 11", "giraldorosset:p. 15"],
+      "estado_texto": "borrador",
+      "nota": "Magrini et al. contrastan el régimen de conocimiento agrícola, construido entre todos los productores de conocimiento incluidas las familias, con el régimen de la bioeconomía basada en el conocimiento (citan a Levidow, Birch y Papaioannou 2012). Giraldo y Rosset (2018, p. 11): industrias de insumos agroecológicos, monocultivo orgánico de exportación y biocomercio; p. 15: agroecología que conforma o que transforma.",
+      "verificar": ["Año de Magrini et al. (fuente en estado verificar)."]
+    },
+    {
+      "id": "R5",
+      "pregunta": "¿De quién es la tierra en S3?",
+      "respuesta": "La maqueta lo deja como supuesto H8: la reconversión del plano supone el acceso del campesinado a la tierra. El artículo 64 de la Constitución, modificado en 2023, ordena promover el acceso progresivo del campesinado a la propiedad de la tierra. En la fuente de las condiciones, ese acceso aparece dentro de las políticas favorables (C8) como condición necesaria.",
+      "parada": "P13",
+      "fuentes": ["res331:anexo, p. 29", "mieryteran:p. 653", "giraldorosset:p. 14"],
+      "estado_texto": "borrador",
+      "nota": "PLAN.md, sección 6.4: la tierra no entra como condición C11. Texto del art. 64 citado en la Res. 331 (anexo, p. 29); el Acto Legislativo 01 de 2023 no está en la carpeta (al012023). Giraldo y Rosset (2018, p. 14): los movimientos luchan por la tierra. Figura territorial de la ladera: zona de reserva campesina (Dec. 1406 de 2023, art. 2.14.23.3)."
+    },
+    {
+      "id": "R6",
+      "pregunta": "¿Y los territorios campesinos agroalimentarios y las áreas de protección para la producción de alimentos?",
+      "respuesta": "Son figuras de ordenamiento ligadas a la producción de alimentos. Los territorios campesinos agroalimentarios, reglamentados en 2024, buscan la permanencia campesina en el territorio, la soberanía alimentaria y la agroecología; la Res. 331 los incluye en la territorialización y la gobernanza de la política. Las áreas de protección para la producción de alimentos provienen del Plan Nacional de Desarrollo 2022-2026.",
+      "parada": "P13",
+      "fuentes": ["res331:anexo, p. 30", "res331:art. 6, p. 6", "res331:anexo, p. 60", "dec780:verificar", "ley2294:verificar"],
+      "estado_texto": "borrador",
+      "nota": "Res. 331, anexo, p. 30: el Decreto 780 de 2024 reglamenta los TECAM de que trata el art. 359 de la Ley 2294 de 2023. Anexo, p. 60: delegados de TECAM y zonas de reserva campesina en la instancia departamental. Las APPA no aparecen en la Res. 331. GUION, precaución 4: el decreto del Sistema Nacional de Reforma Agraria no trata las APPA.",
+      "verificar": ["Artículo de la Ley 2294 de 2023 sobre las APPA (el paquete de correcciones remite al art. 32); la ley no está en la carpeta.", "Texto del Decreto 780 de 2024; no está en la carpeta."]
+    },
+    {
+      "id": "R7",
+      "pregunta": "¿Debe ser rentable la agroecología?",
+      "respuesta": "Debe ser viable para las familias. La Res. 331 define la economía popular y solidaria como una dimensión económica que «trasciende la obtención de rentabilidad material» y promueve la calidad de vida. TAPE mide la dimensión económica con la productividad, el ingreso y el valor agregado. Giraldo y Rosset critican el economicismo que reduce la agroecología a productividad y competitividad.",
+      "parada": "P23",
+      "fuentes": ["res331:art. 3, num. 6, p. 3", "mottet:tabla 4", "giraldorosset:p. 14"],
+      "estado_texto": "borrador",
+      "nota": "Vocabulario de PLAN.md, sección 6.3: viabilidad económica y economía propia; «rentabilidad» solo dentro de la cita de la Res. 331. Giraldo y Rosset (2018, p. 14): defender la agroecología exige refutar el economicismo que la reduce a productividad, rendimientos y competitividad."
+    },
+    {
+      "id": "R8",
+      "pregunta": "¿La agroindustria no es el régimen?",
+      "respuesta": "La transformación agroindustrial puede servir al régimen o a la transición. Decide quién transforma y dónde queda el valor agregado. En S2, la organización de familias de la ladera transforma y vende, y el valor agregado queda en el territorio (economía propia). La literatura advierte la incorporación del campesinado a economías empresariales y la captura del valor agregado.",
+      "parada": "P21",
+      "fuentes": ["res331:art. 3, num. 3", "res331:lineamiento 3, p. 51", "giraldorosset:p. 7", "giraldorosset:p. 9"],
+      "estado_texto": "borrador",
+      "nota": "GUION, precaución 11, y PLAN.md, sección 6.3. Giraldo y Rosset (2018): p. 7, vínculo del campesinado con economías empresariales; p. 9, captura del valor agregado en el café orgánico de Chiapas. Mier y Terán et al. (2018, p. 653): los mercados como esfera de acción sociopolítica."
+    }
+  ]
+}

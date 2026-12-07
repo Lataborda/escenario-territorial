@@ -5,6 +5,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { bloquearExternas, vigilar } from './revisar-pagina.mjs';
+import { TITULO_BANCO } from './notas.mjs';
 
 export const CARPETA_RESPALDO = 'respaldo';
 const ESPERA_MS = 30000;
@@ -13,7 +14,7 @@ const CAPA_PANEL = 'teoria_cambio'; // capa del panel de condiciones (src/reglas
 // Huella de paradas.json, fuentes.json y condiciones.json: indica si el respaldo corresponde al contenido actual.
 export async function huellaContenido(raiz) {
   const h = createHash('sha256');
-  for (const nombre of ['paradas', 'fuentes', 'condiciones']) h.update(await readFile(path.join(raiz, 'contenido', `${nombre}.json`)));
+  for (const nombre of ['paradas', 'fuentes', 'condiciones', 'respuestas']) h.update(await readFile(path.join(raiz, 'contenido', `${nombre}.json`)));
   return h.digest('hex').slice(0, 12);
 }
 
@@ -32,6 +33,19 @@ export const estadosDe = (paradas, condiciones = null) =>
       ...(ultimo ? [{ parada: p.id, paso: 0, variante: 'diagrama', condiciones: ultimo.condiciones, diagrama: true }] : []),
     ];
   });
+
+// Banco de respuestas (etapa 14.a) al final de respaldo/notas.md: la sección y cada pregunta de contenido/respuestas.json.
+async function revisarBancoEnNotas(raiz) {
+  try {
+    const notas = await readFile(path.join(raiz, CARPETA_RESPALDO, 'notas.md'), 'utf8');
+    const lista = JSON.parse(await readFile(path.join(raiz, 'contenido', 'respuestas.json'), 'utf8')).respuestas ?? [];
+    const seccion = notas.includes(`## ${TITULO_BANCO}`);
+    const presentes = lista.filter((r) => notas.includes(`### ${r.id} · ${r.pregunta}`)).length;
+    return { seccion, presentes, esperadas: lista.length };
+  } catch (error) {
+    return { seccion: false, presentes: 0, esperadas: null, error: error.message.split('\n')[0] };
+  }
+}
 
 export async function revisarRespaldo(navegador, raiz, { paradas, condiciones = null, ventana = { width: 1600, height: 900 } }) {
   const archivo = path.join(raiz, CARPETA_RESPALDO, 'index.html');
@@ -95,5 +109,6 @@ export async function revisarRespaldo(navegador, raiz, { paradas, condiciones = 
   }
   r.huellaActual = await huellaContenido(raiz);
   r.actualizado = r.huella === r.huellaActual;
+  r.banco = await revisarBancoEnNotas(raiz);
   return r;
 }

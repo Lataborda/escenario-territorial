@@ -21,8 +21,29 @@ function paneles(p, contenido) {
   return l.flatMap((x) => [x, '']);
 }
 
-/** contenido: paradas.json; fuentes: objeto de fuentes.json; diapositivas: lista del respaldo. */
-export function notasPresentador({ contenido, fuentes, diapositivas, huella, fecha }) {
+const fuentesDe = (referencias, fuentes) =>
+  abreviar(referencias, fuentes).map((x) => (x.pendiente ? `${x.texto} (por verificar)` : x.texto)).join(' · ');
+
+// Banco de respuestas para el jurado (etapa 14.a, contenido/respuestas.json), al final de las notas.
+export const TITULO_BANCO = 'Banco de respuestas para el jurado';
+function banco(respuestas, fuentes) {
+  const lista = respuestas?.respuestas ?? [];
+  if (!lista.length) return [];
+  const l = [`## ${TITULO_BANCO}`, '', 'Respuestas breves a las preguntas previsibles del jurado, con su fuente (`contenido/respuestas.json`). En la vista del presentador, tecla R.', ''];
+  for (const r of lista) {
+    const datos = [r.parada ? `Parada de apoyo ${r.parada}` : null, r.estado_texto !== 'revisado' ? `texto en ${r.estado_texto}` : null].filter(Boolean);
+    l.push(`### ${r.id} · ${r.pregunta}`, '');
+    if (datos.length) l.push(`- ${datos.join(' · ')}`, '');
+    l.push(`**Respuesta.** ${r.respuesta}`, '');
+    if (r.nota) l.push(`**Apoyo.** ${r.nota}`, '');
+    if (r.verificar?.length) l.push(`**Por verificar.** ${r.verificar.join(' ')}`, '');
+    l.push(`**Fuentes.** ${fuentesDe(r.fuentes, fuentes)}`, '');
+  }
+  return l;
+}
+
+/** contenido: paradas.json; fuentes: objeto de fuentes.json; diapositivas: lista del respaldo; respuestas: respuestas.json. */
+export function notasPresentador({ contenido, fuentes, diapositivas, huella, fecha, respuestas = null }) {
   const { paradas, momentos } = contenido;
   const numero = (id, paso = 0) => diapositivas.findIndex((d) => d.parada === id && d.paso === paso) + 1;
   const ultima = (id) => diapositivas.findLastIndex((d) => d.parada === id) + 1;
@@ -56,10 +77,10 @@ export function notasPresentador({ contenido, fuentes, diapositivas, huella, fec
       l.push(`### ${p.id} · ${p.titulo}`, '', `- ${datos.join(' · ')}`);
       if (n > 1) l.push(`- Pasos: ${p.pasos.map((x) => x.rotulo).join(' · ')}`);
       l.push('', `**Notas.** ${p.notas}`, '', `**Ficha en pantalla.** ${p.ficha}`, '', ...paneles(p, contenido));
-      const f = abreviar(p.fuentes, fuentes).map((x) => (x.pendiente ? `${x.texto} (por verificar)` : x.texto));
-      l.push(`**Fuentes.** ${f.join(' · ')}`, '');
+      l.push(`**Fuentes.** ${fuentesDe(p.fuentes, fuentes)}`, '');
       inicio += p.minutos;
     }
   }
+  l.push(...banco(respuestas, fuentes));
   return l.join('\n');
 }
