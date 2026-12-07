@@ -1169,7 +1169,7 @@ Sesión nueva. Sigue el protocolo de CLAUDE.md con la etapa indicada en BITACORA
 - Desvíos del plan: ninguno. Sin desajustes entre `GUION.md` y las normas en las diez referencias.
 - Presupuesto gráfico: sin cambio (solo contenido).
 - Criterios de aceptación de la 14.b.a: cumplidos (detalle en `PLAN.md`, etapa 14, división). Los de la etapa 14 siguen para la 14.b.b.
-- Verificación: cierre correcto (detalle abajo).
+- Verificación: cierre correcto (informe del 2026-12-07T06:44Z, leído al terminar): cero errores de consola y cero solicitudes externas; 26 de 26 paradas con fuente; presentador 43 de 43; respaldo 46 de 46, contenido igual al de la generación y banco con 8 de 8 preguntas. Catorce capturas cambian. Ocho por la fuente nueva: los cuatro diagramas, `receptor-P19-diagrama.jpg` (H4), `paradas/P02.jpg`, `pregunta-P02.jpg` y `libre.jpg` (P02). Las demás, solo por la compresión. `vista-previa/escenario.html` actualizado. Contenido: 49 localizadores y 23 datos por verificar.
 - Pendientes:
   - Alejandro: revisar los localizadores (lista en «Decisiones pendientes»); prueba guiada de la 13.b; añadir a `Normative` la Ley 2294 de 2023 y el Decreto 780 de 2024.
 - Consumo aproximado (/cost): no disponible en la sesión en la nube.
