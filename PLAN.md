@@ -785,7 +785,14 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
       - [x] Datos de P02 y C10 resueltos (cifras de P02 iguales a las de la norma).
       - [x] `npm run validar` sin errores: 49 localizadores y 23 datos por verificar (antes 59 y 25).
       - [x] Respaldo regenerado y `npm run verificar` sin fallas.
-    - 14.b.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (artículos de `Transition`, Gliessman, León-Sicard; Ley 2294 de 2023 y Decreto 780 de 2024 por añadir a `Normative`), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
+    - 14.b.b, dividida al abrir la sesión en la nube del 2026-12-07 (aprobado por Alejandro): la 13.b sigue pendiente del MacBook Air.
+      - 14.b.b.a (en la nube): localizadores de los once artículos de `Transition` que están en Google Drive (Magrini, Padró, Wezel 2016 y 2020, Lamine, López-García y González de Molina 2021, López-García et al. 2025, Levidow, Duarte, Nehring y Zollet): 33 referencias en `escalas.json`, `paradas.json`, `escenarios.json`, `condiciones.json`, `actores.json` y `procesos.json`; año de Magrini y de Padró; datos por verificar de la situación de partida, P10 y R4. Los artículos en markdown no marcan páginas: localizador por sección numerada (`§2.1`) o por título de sección, con puntos suspensivos si pasa de 50 caracteres.
+        - [ ] 33 referencias con localizador, o el desajuste anotado en la bitácora.
+        - [ ] `magrini` y `padro` con año y en estado `en carpeta`.
+        - [ ] Datos de la situación de partida, P10 y R4 resueltos o con nota.
+        - [ ] `npm run validar` sin errores (localizadores de 49 a unos 16).
+        - [ ] Respaldo regenerado y `npm run verificar` sin fallas.
+      - 14.b.b.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta; Ley 2294 de 2023 y Decreto 780 de 2024 por añadir a `Normative`), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
 ## Ruta corta
