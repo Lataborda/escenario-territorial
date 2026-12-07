@@ -744,16 +744,21 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
   - Prueba con la plataforma de la notificación (o Meet si aún no se conoce) y un segundo dispositivo como receptor.
   - Video del recorrido completo como respaldo adicional; respaldo de imágenes actualizado.
 - Criterios de aceptación:
-  - [ ] 45 cuadros por segundo o más compartiendo pantalla.
-  - [ ] Texto legible en el receptor a 720p.
-  - [ ] Cero solicitudes de red en el informe.
+  - [x] 45 cuadros por segundo o más compartiendo pantalla (13.b, en la calidad media: reposo mínimo 59,7 y vuelo mínimo 55,1).
+  - [x] Texto legible en el receptor a 720p (13.b, pestaña compartida en Meet, en un teléfono y en un computador).
+  - [x] Cero solicitudes de red en el informe (13.b: 0 de 9 fuera de `localhost` en el MacBook Air).
 - División (2026-11-30, al abrir la sesión en la nube, aprobada por Alejandro):
   - 13.a (cerrada, 2026-11-30, en la nube): pantalla del MacBook Air (1440×900, 16:10) y herramientas de la prueba guiada. Encuadre horizontal de 16:9 en pantallas más altas (`src/escena/escena.js`: el ángulo vertical crece por debajo de 16:9; en 16:10 cuatro estados tenían rótulos bajo los paneles). Recorrido de medición `#medicion=S` (`src/ui/medicion.js`, `src/escena/medida.js`): vuelo, reposo sin tope, costo del cuadro con la tarjeta gráfica sincronizada, memoria, remedición en las calidades inferiores bajo 45 cuadros por segundo, y panel con el informe en Markdown para copiar o descargar. Recorrido automático `#recorrido=S` para el video (`src/navegacion/automatico.js`); `#paradas=` limita los dos. Revisión de los 42 estados a 1440×900 con contraste AA y la letra en un receptor a 720p (`scripts/lib/revisar-receptor.mjs`) y de las herramientas (`scripts/lib/revisar-videoconferencia.mjs`). Protocolo en `verificacion/prueba-videoconferencia.md`.
     - [x] Cero cruces, recortes y rótulos sobre paneles en los 42 estados a 1440×900 (y P19 con el diagrama en S3).
     - [x] Contraste AA en todos los textos; letra en el receptor a 720p informada: 16 px con una pestaña 16:9 y 14,4 px con la pantalla completa 16:10.
     - [x] Medición y recorrido automático verificados (terminan, se detienen, restauran la calidad y descargan el informe sin red).
     - [x] Cero solicitudes de red en el informe (en la nube; se confirma en la 13.b).
-  - 13.b (en el MacBook Air, sesión local o prueba guiada con el protocolo): medición compartiendo pantalla con `#medicion=3`, receptor a 720p en las formas A (pestaña) y B (pantalla completa), umbral de la detección (`DETECCION.umbral`, hoy 30), decisión sobre la letra en 16:10, video con `#recorrido=6` y los tres criterios de la etapa.
+  - 13.b (cerrada, 2026-12-07, prueba guiada en el MacBook Air desde una sesión en la nube): medición compartiendo pantalla en Meet, legibilidad en dos receptores y solicitudes de red. Compartir la pestaña suma unos 12 ms por cuadro: la calidad alta queda bajo 45 cuadros por segundo y la media los sostiene en los 42 estados. `npm run presentar` abre la vista principal en calidad media (`--calidad=` la cambia). Seis informes en `verificacion/mediciones/` y resultados en `verificacion/prueba-videoconferencia.md`.
+    - [x] Criterio de 45 cumplido en reposo y en vuelo compartiendo pantalla (calidad media, ventana de 1384×844).
+    - [x] Texto legible en la forma A (pestaña compartida); la forma B no se usa.
+    - [x] Cero solicitudes externas en el MacBook Air.
+    - [x] Decisiones: forma A, calidad media, umbral de la detección sin cambio (30) y letra en 16:10 sin cambio.
+    - [ ] Video con `#recorrido=6`: pasa a la 14.b.b.b.b.
 - Prompt de arranque: `Etapa 13 de PLAN.md. Sigue el protocolo de CLAUDE.md.`
 
 ## Etapa 14. Ensayo general y versión congelada
@@ -766,7 +771,7 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
   - Cierre de pendientes de fuente: cada dato en `verificar` o `falta` se resuelve o se retira de la pantalla.
   - Fichas en estado `revisado`.
   - Etiqueta git `version-prueba-oral` y copia del archivo único y del respaldo fuera del proyecto.
-  - Lista de chequeo del día de la prueba en la bitácora: equipo cargado, notificaciones apagadas, pestañas cerradas, `npm run presentar` probado, respaldo abierto en segundo plano, prototipo Hyperframes disponible.
+  - Lista de chequeo del día de la prueba en la bitácora: equipo cargado, notificaciones apagadas, pestañas cerradas, `npm run presentar` probado, respaldo abierto en segundo plano, prototipo Hyperframes disponible. Desde la 13.b: pantalla del MacBook sin monitor externo, zoom de Chrome al 100 % en la vista principal (Cmd+0), calidad media (la de `npm run presentar`), herramientas del desarrollador cerradas, pestaña compartida (forma A) y ventana flotante de Meet apartada de la maqueta.
 - Criterios de aceptación:
   - [ ] Cero fuentes `verificar` o `falta` en pantalla.
   - [ ] Cero fichas en `borrador`.
@@ -798,7 +803,7 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
           - [ ] R6 con localizador por artículo en las dos normas y sin datos por verificar.
           - [ ] `npm run validar` sin errores: 14 localizadores y 18 datos por verificar, con 5 fuentes en falta.
           - [ ] Respaldo regenerado y `npm run verificar` sin fallas.
-        - 14.b.b.b.b (después de la 13.b, en el MacBook Air): ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta, REDMAC), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
+        - 14.b.b.b.b (después de la 13.b, en el MacBook Air): video del recorrido con `#recorrido=6&calidad=media` (pendiente de la 13.b), ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta, REDMAC), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
 ## Ruta corta

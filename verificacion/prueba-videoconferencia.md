@@ -6,14 +6,16 @@ Procedimiento para comprobar en el MacBook Air los tres criterios de la etapa 13
 
 1. Equipo conectado a la corriente, modo Concentración activo (sin notificaciones) y las demás aplicaciones cerradas.
 2. Navegador: el mismo del día de la prueba. La memoria de JavaScript solo se informa en Chrome.
-3. En la carpeta del proyecto, traer la rama y ejecutar `npm run presentar`. Se abren la vista principal (por defecto `http://localhost:4320/`) y la del presentador. Usar la dirección que imprime la terminal si el puerto cambia.
-4. Reunión en la plataforma de la notificación (o Meet si aún no se conoce), con un segundo dispositivo unido como receptor (teléfono, tableta u otro computador). En el receptor, el contenido compartido a pantalla completa y, si la plataforma lo permite, la resolución en 720p.
+3. En la carpeta del proyecto, traer la rama y ejecutar `npm run presentar`. Se abren la vista principal (desde la 13.b, `http://localhost:4320/#calidad=media`) y la del presentador. Usar la dirección que imprime la terminal si el puerto cambia. Para medir la calidad alta, `npm run presentar -- --calidad=alta`.
+4. Zoom de Chrome al 100 % en la pestaña de la vista principal (Cmd+0). Chrome guarda el zoom por perfil y por sitio; con el 80 % la página se dibuja con un 56 % más de píxeles (13.b).
+5. Ventana de la vista principal en la pantalla del MacBook, sin monitor externo y con las herramientas del desarrollador cerradas durante la medición.
+6. Reunión en la plataforma de la notificación (o Meet si aún no se conoce), con un segundo dispositivo unido como receptor (teléfono, tableta u otro computador). En el receptor, el contenido compartido a pantalla completa y, si la plataforma lo permite, la resolución en 720p.
 
 ## Paso 1. Medición compartiendo pantalla (45 cuadros por segundo)
 
-1. Compartir la pestaña de la vista principal en la reunión.
-2. En la vista principal, escribir la dirección `http://localhost:4320/#medicion=3` y recargar (Cmd+R). La medición empieza sola al terminar la carga.
-3. No tocar el equipo durante unos 5 minutos. La medición recorre los 42 estados con sus vuelos: en cada uno mide el vuelo, 3 s en reposo y el costo del cuadro. Si un estado queda bajo 45 cuadros por segundo en la calidad alta, lo mide también en la media y la liviana. Esc la detiene.
+1. Compartir la pestaña de la vista principal en la reunión («Presentar ahora», «Una pestaña»). Chrome pasa solo a esa pestaña.
+2. En la pestaña compartida, escribir la dirección `http://localhost:4320/#medicion=3&calidad=media` (calidad del día desde la 13.b) y recargar (Cmd+R). La medición empieza sola al terminar la carga. Con `#medicion=3` sola, mide la calidad alta.
+3. No tocar el equipo durante unos 5 minutos ni cambiar de ventana: con la pestaña tapada o en segundo plano, Chrome deja de dibujar y el informe muestra pausas de varios segundos. La medición recorre los 42 estados con sus vuelos: en cada uno mide el vuelo, 3 s en reposo y el costo del cuadro. Si un estado queda bajo 45 cuadros por segundo en la calidad alta, lo mide también en la media y la liviana. Esc la detiene.
 4. Al terminar aparece el panel «Medición del rendimiento». Pulsar «Descargar informe»: guarda `medicion-AAAA-MM-DD-HHMM.md` en Descargas. Copiarlo a `verificacion/mediciones/` (carpeta nueva) o pegarlo en la sesión de Claude.
 5. Repetir la medición sin compartir pantalla, para comparar.
 6. Para medir un grupo de paradas: `#medicion=3&paradas=P06,P07,P19`. Para medir toda la calidad media: `#medicion=3&calidad=media`.
@@ -69,16 +71,21 @@ Anotar los textos que no se leen y en qué forma. Si en la forma A todo se lee, 
 
 ## Resultados
 
+Prueba del 2026-12-07 (etapa 13.b). Informes en `verificacion/mediciones/`.
+
 | Prueba | Resultado |
 |---|---|
-| Plataforma, navegador y receptor | |
-| Medición compartiendo pantalla (archivo, criterio, reposo y vuelo mínimos, costo máximo) | |
-| Medición sin compartir pantalla | |
-| Aviso de la detección con el umbral de 30 y con el de 45 | |
-| Legibilidad en la forma A (textos que no se leen) | |
-| Legibilidad en la forma B (textos que no se leen) | |
-| Solicitudes de red | |
-| Video (archivo y duración) | |
+| Plataforma, navegador y receptor | Google Meet; Chrome 158 en el MacBook Air M1 (perfil con la barra de pestañas a un lado); receptores: un teléfono y un computador unidos con otra cuenta |
+| Medición compartiendo pantalla, calidad media (`medicion-2026-12-07-1145.md`) | Criterio cumplido en reposo y en vuelo: reposo mínimo 59,7 (P02), vuelo mínimo 55,1 (P20), costo máximo 11,8 ms (mediana 10,2); ventana 1384×844 |
+| Medición compartiendo pantalla, calidad alta (`medicion-2026-12-07-1122.md`) | No cumplido: 24 estados en reposo y 23 vuelos bajo 45; costo mediano 29,5 ms; ventana 1730×1055 (zoom de Chrome al 80 %) |
+| Medición sin compartir pantalla, calidad alta (`medicion-2026-12-07-1057.md`, P01 a P16) | 60 en reposo y de 55 a 60 en vuelo, costo de 13 a 22 ms; ventana 1440×900. Desde P17 la pestaña pasó a compartirse y el costo subió a 25 a 35 ms |
+| Aviso de la detección con el umbral de 30 y con el de 45 | No probado. Con `#calidad=` en la dirección la detección no corre; con la alta compartiendo, P01 midió 54,7 en reposo, sobre los dos umbrales |
+| Legibilidad en la forma A (textos que no se leen) | Ninguno: rótulos, fichas y paneles legibles en el teléfono (nítido) y en el computador (algo más suave); letra en el receptor a 720p calculada en 14,8 px |
+| Legibilidad en la forma B (textos que no se leen) | No probada; el día de la prueba se comparte la pestaña |
+| Solicitudes de red | Ninguna externa: 0 de 9 con el filtro `-domain:localhost` en la pestaña «Network» |
+| Video (archivo y duración) | Pendiente; pasa a la etapa 14.b.b.b.b |
+
+Otros informes guardados: `medicion-2026-12-07-1033.md` (monitor externo de 2560×1080, pausas de hasta 70 s y uso compartido iniciado en P16) y `medicion-2026-12-07-1159.md` (herramientas del desarrollador abiertas, ventana de 829×844). No cuentan para el criterio.
 
 Decisiones que salen de la prueba:
 
