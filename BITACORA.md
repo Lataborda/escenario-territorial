@@ -1246,7 +1246,7 @@ Sesión nueva. Sigue el protocolo de CLAUDE.md con la etapa indicada en BITACORA
 - Desvíos del plan: el video con `#recorrido=6` pasa a la 14.b.b.b.b. La medición sin compartir completa no se repitió: vale la mitad sin compartir del informe de las 10:57.
 - Presupuesto gráfico: sin cambio en la escena. En la calidad media el dibujo va a ×1 y el cuadro cuesta 10 ms compartiendo pantalla en el MacBook Air.
 - Criterios de aceptación de la etapa 13: cumplidos (45 cuadros por segundo o más compartiendo pantalla, en la calidad media; texto legible en el receptor; cero solicitudes externas). Pendiente de la 13.b: el video, que pasa a la 14.b.b.b.b.
-- Verificación: `npm run verificar` de cierre en curso al registrar esta entrada.
+- Verificación: `npm run verificar` correcto al cierre (informe del 2026-12-07T17:20Z): sin errores de consola, sin solicitudes externas (9 en total) y vista previa actualizada. Cuatro capturas difieren solo por la compresión (máximo 11 niveles). En la nube los cuadros por segundo no son representativos; valen los informes del MacBook Air.
 - Pendientes:
   - Alejandro: video del recorrido con `#recorrido=6&calidad=media` (14.b.b.b.b); subir a `Prueba Oral/Normative` los tres PDF de la 14.b.b.b.a; opcional, confirmar el reparto de la caña cercana en la calidad media (P06).
   - Lista de chequeo del día (14.b.b.b.b, `PLAN.md`): pantalla del MacBook sin monitor externo, zoom de Chrome al 100 %, `npm run presentar` (calidad media), herramientas del desarrollador cerradas, pestaña compartida y ventana flotante de Meet apartada de la maqueta.
