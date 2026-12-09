@@ -803,7 +803,13 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
           - [x] R6 con localizador por artículo en las dos normas y sin datos por verificar.
           - [x] `npm run validar` sin errores: 14 localizadores y 18 datos por verificar, con 5 fuentes en falta.
           - [x] Respaldo regenerado y `npm run verificar` sin fallas.
-        - 14.b.b.b.b (después de la 13.b, en el MacBook Air): video del recorrido con `#recorrido=6&calidad=media` (pendiente de la 13.b), ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta, REDMAC), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
+        - 14.b.b.b.b (después de la 13.b, en el MacBook Air): video del recorrido con `#recorrido=6&calidad=media` (pendiente de la 13.b), ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta, REDMAC), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día. Dividida el 2026-12-09, al abrir la sesión (aprobado por Alejandro):
+          - 14.b.b.b.b.a (prueba guiada con el MacBook Air): procedimiento en `verificacion/ensayo.md`; video del recorrido, ensayo cronometrado con la vista del presentador, ajustes de tiempos y textos que pida Alejandro y lista de chequeo del día en la bitácora.
+            - [ ] Video grabado, guardado fuera del repositorio y registrado (archivo y duración).
+            - [ ] Ensayo entre 36 y 40 minutos, con el tiempo por momento registrado.
+            - [ ] Lista de chequeo del día en `BITACORA.md`.
+            - [ ] `npm run verificar` sin fallas.
+          - 14.b.b.b.b.b: cierre de las demás fuentes `verificar` y `falta` (con los textos en Drive), fichas y respuestas en `revisado` tras la revisión de Alejandro, etiqueta `version-prueba-oral` y copias del archivo único y del respaldo fuera del proyecto.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
 ## Ruta corta
