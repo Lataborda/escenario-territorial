@@ -52,10 +52,9 @@
       "pregunta": "¿Y los territorios campesinos agroalimentarios y las áreas de protección para la producción de alimentos?",
       "respuesta": "Son figuras de ordenamiento ligadas a la producción de alimentos. Los territorios campesinos agroalimentarios, reglamentados en 2024, buscan la permanencia campesina en el territorio, la soberanía alimentaria y la agroecología; la Res. 331 los incluye en la territorialización y la gobernanza de la política. Las áreas de protección para la producción de alimentos provienen del Plan Nacional de Desarrollo 2022-2026.",
       "parada": "P13",
-      "fuentes": ["res331:anexo, p. 30", "res331:art. 6, p. 6", "res331:anexo, p. 60", "dec780:verificar", "ley2294:verificar"],
+      "fuentes": ["res331:anexo, p. 30", "res331:art. 6, p. 6", "res331:anexo, p. 60", "dec780:art. 2.14.26.1.3", "ley2294:art. 32", "c3642026:§2"],
       "estado_texto": "borrador",
-      "nota": "Res. 331, anexo, p. 30: el Decreto 780 de 2024 reglamenta los TECAM de que trata el art. 359 de la Ley 2294 de 2023. Anexo, p. 60: delegados de TECAM y zonas de reserva campesina en la instancia departamental. Las APPA no aparecen en la Res. 331. GUION, precaución 4: el decreto del Sistema Nacional de Reforma Agraria no trata las APPA.",
-      "verificar": ["Artículo de la Ley 2294 de 2023 sobre las APPA (el paquete de correcciones remite al art. 32); la ley no está en la carpeta.", "Texto del Decreto 780 de 2024; no está en la carpeta."]
+      "nota": "Dec. 780 de 2024, art. 2.14.26.1.3: los TECAM buscan garantizar la permanencia en el territorio, la soberanía alimentaria y la agroecología; el decreto desarrolla el art. 359 de la Ley 2294 de 2023 (art. 2.14.26.1.1). Ley 2294, art. 32 (art. 10 de la Ley 388 de 1997, num. 2): las APPA, declaradas por el MADR con criterios de la UPRA, son determinantes del ordenamiento territorial de nivel 2. Sentencia C-364 de 2026: aparte condicionalmente exequible; la declaración exige concertación con los municipios y sus concejos, y el régimen detallado de usos del suelo queda en los planes de ordenamiento municipales. Res. 331, anexo, p. 60: delegados de TECAM y zonas de reserva campesina en la instancia departamental. Las APPA no aparecen en la Res. 331."
     },
     {
       "id": "R7",

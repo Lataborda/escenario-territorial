@@ -82,8 +82,10 @@ export function revisarTextos(datos) {
       const donde = `${archivo}.json · ${sitio} · ${ruta}`;
       if (typeof valor === 'string') {
         revisarCadena(valor, donde, ruta, r);
-        if (!textosPorLugar.has(sitio)) textosPorLugar.set(sitio, []);
-        textosPorLugar.get(sitio).push(valor);
+        // En fuentes.json cada fuente es un elemento propio (sin campo id).
+        const elemento = archivo === 'fuentes' ? ruta.split('.').slice(0, 2).join(' · ') : sitio;
+        if (!textosPorLugar.has(elemento)) textosPorLugar.set(elemento, []);
+        textosPorLugar.get(elemento).push(valor);
         return;
       }
       if (!Array.isArray(valor)) return;
