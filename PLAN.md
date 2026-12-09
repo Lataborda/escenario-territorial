@@ -802,7 +802,7 @@ Revisión del plan frente a dos insumos aportados por Alejandro: una conferencia
           - [x] `ley2294`, `dec780` y `al012023` en `en carpeta`, con la referencia completa, o el desajuste anotado en la bitácora.
           - [x] R6 con localizador por artículo en las dos normas y sin datos por verificar.
           - [x] `npm run validar` sin errores: 14 localizadores y 18 datos por verificar, con 5 fuentes en falta.
-          - [ ] Respaldo regenerado y `npm run verificar` sin fallas.
+          - [x] Respaldo regenerado y `npm run verificar` sin fallas.
         - 14.b.b.b.b (después de la 13.b, en el MacBook Air): video del recorrido con `#recorrido=6&calidad=media` (pendiente de la 13.b), ensayo cronometrado, cierre de las demás fuentes `verificar` y `falta` en pantalla y en el banco (Gliessman, León-Sicard, artículos que faltan en la carpeta, REDMAC), fichas y respuestas en `revisado`, etiqueta `version-prueba-oral`, copias fuera del proyecto y lista de chequeo del día.
 - Prompt de arranque: `Etapa 14 de PLAN.md. Sigue el protocolo de CLAUDE.md. Ejecuta /add-dir ../.. antes de buscar en las fuentes.`
 
