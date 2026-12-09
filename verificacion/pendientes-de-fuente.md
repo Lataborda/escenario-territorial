@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`; no se edita a mano. Reúne lo que debe cerrarse en una sesión local con acceso a las fuentes (etapa 14 a más tardar).
 
-## Fuentes en falta o por verificar (6)
+## Fuentes en falta o por verificar (5)
 
 | Clave | Referencia | Estado | Nota |
 |---|---|---|---|
@@ -11,7 +11,6 @@ Archivo generado por `npm run validar`; no se edita a mano. Reúne lo que debe c
 | sanchezprager | Sánchez de Prager (2018), Aportes de la biología del suelo a la agroecología | falta |  |
 | romero | Romero et al. (2023), MESMIS en Ayacucho (Palmira) | falta |  |
 | redmac | Fuentes sobre la Red de Mercados Agroecológicos (REDMAC) | falta | Datos consultados en línea en septiembre de 2026 (RESUMEN-prueba-oral, nota final). Citar antes de la prueba (GUION, precaución 9). |
-| al012023 | Acto Legislativo 01 de 2023 | falta | Verificar el texto sobre el campesinado como sujeto de derechos. |
 
 ## Localizadores por verificar (14 referencias en 5 fuentes)
 

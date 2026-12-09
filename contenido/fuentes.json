@@ -189,10 +189,11 @@
       "nota": "Texto compilado con notas de vigencia, en markdown. Art. 32 (modifica el art. 10 de la Ley 388 de 1997; APPA en el num. 2, determinantes de nivel 2) y art. 359 (territorialidades campesinas, TECAM); cotejo del 2026-12-09. El aparte del art. 32 sobre las APPA es condicionalmente exequible (Sentencia C-364 de 2026, fuente c3642026)."
     },
     "al012023": {
-      "referencia": "Acto Legislativo 01 de 2023",
+      "referencia": "Acto Legislativo 01 de 2023 (5 de julio), por medio del cual se reconoce al campesinado como sujeto de especial protección constitucional",
       "corta": "Acto Legislativo 01 de 2023",
-      "estado": "falta",
-      "nota": "Verificar el texto sobre el campesinado como sujeto de derechos."
+      "archivo": "../Normative/Acto_Legislativo_01_de_2023.pdf",
+      "estado": "en carpeta",
+      "nota": "Texto del Gestor Normativo de Función Pública. Art. 1: modifica el art. 64 de la Constitución (inciso 1, acceso progresivo a la propiedad de la tierra del campesinado; inciso 2, el campesinado es sujeto de derechos y de especial protección); cotejo del 2026-12-09. El PDF se entregó en la sesión y falta en la carpeta de Drive."
     },
     "dec780": {
       "referencia": "Decreto 780 de 2024, por el cual se reglamentan los Territorios Campesinos Agroalimentarios (TECAM)",
@@ -206,7 +207,7 @@
       "corta": "Sentencia C-364 de 2026",
       "archivo": "../Normative/comunicado-34-9-y-11-de-noviembre-de-2026.md",
       "estado": "en carpeta",
-      "nota": "Texto de la sentencia sin publicar; decisión y condiciones según el comunicado 34 de la Corte Constitucional (§2, «Decisión»); cotejo del 2026-12-09."
+      "nota": "Texto completo de la sentencia no consultado; decisión y condiciones según el comunicado 34 de la Corte Constitucional (§2, «Decisión»), que concuerdan con la nota de vigencia del art. 32 en el texto de la Ley 2294; cotejo del 2026-12-09. El archivo «C-364 de 2026 – Relatoria ANCP-CCE» de `Normative` es otro documento (concepto de Colombia Compra Eficiente sobre contratos de comodato)."
     }
   }
 }

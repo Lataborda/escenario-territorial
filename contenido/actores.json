@@ -308,7 +308,7 @@
         { "id": "zrc", "titulo": "Zona de reserva campesina", "texto": "Campesinado, sujeto de derechos", "en": "zrc" },
         { "id": "reserva", "titulo": "Reserva natural", "texto": "Finca faro (referencia El Hatico)", "en": "reserva", "lado": "abajo" }
       ],
-      "fuentes": ["calle:§11.7.3", "res331:línea 2.1", "dec1406:art. 2.14.23.3", "res331:art. 6, p. 6", "res331:considerandos, p. 1"],
+      "fuentes": ["calle:§11.7.3", "res331:línea 2.1", "dec1406:art. 2.14.23.3", "res331:art. 6, p. 6", "res331:considerandos, p. 1", "al012023:art. 1"],
       "verificar": [
         "Reserva natural de la sociedad civil: la Res. 331 de 2024 (línea 2.1) nombra las Reservas Naturales de la Sociedad Civil entre las figuras de áreas protegidas privadas. Calle et al. (2022) nombran la finca «El Hatico Nature Reserve» y, en §11.7.3, miembro fundador de Resnatur, «the Colombian Network of Private Nature Reserves»; la expresión «de la sociedad civil» no figura de forma literal para la finca. El rótulo dice «Reserva natural»."
       ]

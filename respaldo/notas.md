@@ -5,7 +5,7 @@ Archivo generado por `npm run respaldo` a partir de `contenido/paradas.json`; no
 - Guion: 40 min; ensayo objetivo: 36 min; tolerancia: 1 min.
 - Paradas saltables (decisión D6): P12, P15, P23.
 - Respaldo: 46 imágenes (una por parada y por paso, y en la actividad una por preajuste y otra con el diagrama, `#p=P19&v=S2`). Teclas: flechas, espacio, Av Pág y Re Pág; 0 a 6 para los momentos; Inicio y Fin; F para pantalla completa. El hash `#p=P14&paso=1` abre una diapositiva.
-- Generado: 2026-12-07; huella del contenido: `b26114045b3c`.
+- Generado: 2026-12-09; huella del contenido: `54e725ee0be1`.
 
 ## M0 · Encuadre (3 min, 0:00 a 3:00)
 
@@ -352,9 +352,9 @@ Respuestas breves a las preguntas previsibles del jurado, con su fuente (`conten
 
 **Respuesta.** La maqueta lo deja como supuesto H8: la reconversión del plano supone el acceso del campesinado a la tierra. El artículo 64 de la Constitución, modificado en 2023, ordena promover el acceso progresivo del campesinado a la propiedad de la tierra. En la fuente de las condiciones, ese acceso aparece dentro de las políticas favorables (C8) como condición necesaria.
 
-**Apoyo.** PLAN.md, sección 6.4: la tierra no entra como condición C11. Texto del art. 64 citado en la Res. 331 (anexo, p. 29); el Acto Legislativo 01 de 2023 no está en la carpeta (al012023). Giraldo y Rosset (2018, p. 14): los movimientos luchan por la tierra. Figura territorial de la ladera: zona de reserva campesina (Dec. 1406 de 2023, art. 2.14.23.3).
+**Apoyo.** PLAN.md, sección 6.4: la tierra no entra como condición C11. Acto Legislativo 01 de 2023, art. 1 (art. 64 de la Constitución): deber del Estado de promover el acceso progresivo a la propiedad de la tierra del campesinado y de los trabajadores agrarios, en forma individual o asociativa; el campesinado es sujeto de derechos y de especial protección. Texto citado en la Res. 331 (anexo, p. 29). Giraldo y Rosset (2018, p. 14): los movimientos luchan por la tierra. Figura territorial de la ladera: zona de reserva campesina (Dec. 1406 de 2023, art. 2.14.23.3).
 
-**Fuentes.** Res. 331 de 2024, anexo, p. 29 · Mier y Terán et al. (2018), p. 653 · Giraldo y Rosset (2018), p. 14
+**Fuentes.** Acto Legislativo 01 de 2023, art. 1 · Res. 331 de 2024, anexo, p. 29 · Mier y Terán et al. (2018), p. 653 · Giraldo y Rosset (2018), p. 14
 
 ### R6 · ¿Y los territorios campesinos agroalimentarios y las áreas de protección para la producción de alimentos?
 
@@ -362,11 +362,9 @@ Respuestas breves a las preguntas previsibles del jurado, con su fuente (`conten
 
 **Respuesta.** Son figuras de ordenamiento ligadas a la producción de alimentos. Los territorios campesinos agroalimentarios, reglamentados en 2024, buscan la permanencia campesina en el territorio, la soberanía alimentaria y la agroecología; la Res. 331 los incluye en la territorialización y la gobernanza de la política. Las áreas de protección para la producción de alimentos provienen del Plan Nacional de Desarrollo 2022-2026.
 
-**Apoyo.** Res. 331, anexo, p. 30: el Decreto 780 de 2024 reglamenta los TECAM de que trata el art. 359 de la Ley 2294 de 2023. Anexo, p. 60: delegados de TECAM y zonas de reserva campesina en la instancia departamental. Las APPA no aparecen en la Res. 331. GUION, precaución 4: el decreto del Sistema Nacional de Reforma Agraria no trata las APPA.
+**Apoyo.** Dec. 780 de 2024, art. 2.14.26.1.3: los TECAM buscan garantizar la permanencia en el territorio, la soberanía alimentaria y la agroecología; el decreto desarrolla el art. 359 de la Ley 2294 de 2023 (art. 2.14.26.1.1). Ley 2294, art. 32 (art. 10 de la Ley 388 de 1997, num. 2): las APPA, declaradas por el MADR con criterios de la UPRA, son determinantes del ordenamiento territorial de nivel 2. Sentencia C-364 de 2026: aparte condicionalmente exequible; la declaración exige concertación con los municipios y sus concejos, y el régimen detallado de usos del suelo queda en los planes de ordenamiento municipales. Res. 331, anexo, p. 60: delegados de TECAM y zonas de reserva campesina en la instancia departamental. Las APPA no aparecen en la Res. 331.
 
-**Por verificar.** Artículo de la Ley 2294 de 2023 sobre las APPA (el paquete de correcciones remite al art. 32); la ley no está en la carpeta. Texto del Decreto 780 de 2024; no está en la carpeta.
-
-**Fuentes.** Res. 331 de 2024, anexo, p. 30, art. 6, p. 6, anexo, p. 60 · Dec. 780 de 2024 (por verificar) · Ley 2294 de 2023 (por verificar)
+**Fuentes.** Res. 331 de 2024, anexo, p. 30, art. 6, p. 6, anexo, p. 60 · Dec. 780 de 2024, art. 2.14.26.1.3 · Ley 2294 de 2023, art. 32 · Sentencia C-364 de 2026, §2
 
 ### R7 · ¿Debe ser rentable la agroecología?
 
